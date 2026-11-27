@@ -1,4 +1,9 @@
-"""Sync the prospect list into a Google Sheet using a service account.
+"""Sync a prospect CSV into a Google Sheet tab using a service account.
+
+Works for any sheet layout: the header is read from the CSV, so the trade
+prospect list and the end-consumer list can each have their own columns. The
+tab is created if it does not exist, and rows are deduped by email (then by
+company name, when the sheet has one).
 
 Setup (one time):
   1. Google Cloud Console -> create a project (or pick one) -> enable the
@@ -14,7 +19,8 @@ Setup (one time):
 
 Then:
   .venv/bin/python scripts/sheet_sync.py --csv data/prospects_sheet.csv
-  .venv/bin/python scripts/sheet_sync.py --csv data/prospects_sheet.csv --replace
+  .venv/bin/python scripts/sheet_sync.py --csv data/end_consumer_sheet.csv \\
+      --tab "End Consumer"
 
 In GitHub Actions, add a repository secret named GOOGLE_SERVICE_ACCOUNT_JSON
 containing the full key JSON, then run the "sheet-sync" workflow.
@@ -42,11 +48,10 @@ SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 SHEETS_API = "https://sheets.googleapis.com/v4/spreadsheets"
 
 DEFAULT_SHEET_ID = "116BuWk9-R5UR4Gy6DeyxCs2ugbsqbnhlSVN9TwQHx4M"
-HEADER = ["sr no", "person name", "company name", "country", "city",
-          "address", "email address", "contact number", "instagram"]
-COL_COMPANY = HEADER.index("company name")
-COL_EMAIL = HEADER.index("email address")
-COL_PHONE = HEADER.index("contact number")
+
+# Column names that mean "the company" and "the email", when present.
+COMPANY_KEYS = ("company name", "company")
+EMAIL_KEYS = ("email address", "email")
 
 
 def _load_credentials(key_file: Path, key_json: str | None):
@@ -81,37 +86,56 @@ def access_token(key_file: Path, key_json: str | None = None) -> str:
     return creds.token
 
 
-def read_csv(path: Path) -> list[list[str]]:
+def read_csv(path: Path) -> tuple[list[str], list[list[str]]]:
+    """Return (header, rows) from the CSV, preserving its own columns."""
     with path.open(newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        rows = []
-        for row in reader:
-            rows.append([(row.get(col) or "").strip() for col in HEADER])
-        return rows
+        reader = csv.reader(f)
+        rows = [r for r in reader if any(cell.strip() for cell in r)]
+    if not rows:
+        return [], []
+    header = [h.strip() for h in rows[0]]
+    width = len(header)
+    data = [(r + [""] * width)[:width] for r in rows[1:]]
+    return header, data
 
 
-def plan_append(existing: list[list[str]],
-                new_rows: list[list[str]]) -> list[list[str]]:
-    """Return the rows to append, skipping companies already in the sheet.
+def _col(header: list[str], keys: tuple[str, ...]) -> int | None:
+    lowered = [h.lower() for h in header]
+    for key in keys:
+        if key in lowered:
+            return lowered.index(key)
+    return None
 
-    A row is a duplicate when its company name or its email already appears in
-    ``existing``. The returned rows carry a sequential "sr no" (column 0)
+
+def _dedupe_keys(header: list[str]) -> tuple[int | None, int | None]:
+    return _col(header, COMPANY_KEYS), _col(header, EMAIL_KEYS)
+
+
+def plan_append(existing: list[list[str]], new_rows: list[list[str]],
+                header: list[str]) -> list[list[str]]:
+    """Return the rows to append, skipping ones already in the sheet.
+
+    A row is a duplicate when its email, or its company name, already appears
+    in ``existing``. The returned rows carry a sequential "sr no" in column 0
     continuing from the existing row count.
     """
+    company_i, email_i = _dedupe_keys(header)
     seen: set[tuple[str, str]] = set()
     for row in existing[1:]:
-        name = (row[COL_COMPANY] if len(row) > COL_COMPANY else "").strip().lower()
-        email = (row[COL_EMAIL] if len(row) > COL_EMAIL else "").strip().lower()
-        if name:
-            seen.add(("name", name))
-        if email:
-            seen.add(("email", email))
+        if company_i is not None and company_i < len(row):
+            name = row[company_i].strip().lower()
+            if name:
+                seen.add(("name", name))
+        if email_i is not None and email_i < len(row):
+            email = row[email_i].strip().lower()
+            if email:
+                seen.add(("email", email))
 
     to_add: list[list[str]] = []
     next_no = _last_serial(existing)
     for row in new_rows:
-        name = row[COL_COMPANY].strip().lower()
-        email = row[COL_EMAIL].strip().lower()
+        name = row[company_i].strip().lower() if company_i is not None else ""
+        email = row[email_i].strip().lower() if email_i is not None else ""
         if ("name", name) in seen or (email and ("email", email) in seen):
             continue
         next_no += 1
@@ -133,6 +157,21 @@ def _last_serial(existing: list[list[str]]) -> int:
         except (ValueError, IndexError):
             continue
     return max(numbers) if numbers else len(data)
+
+
+def ensure_tab(client: httpx.Client, sheet_id: str, token: str, tab: str) -> None:
+    """Create the tab if it does not exist. Idempotent."""
+    url = f"{SHEETS_API}/{sheet_id}"
+    r = client.get(url, headers={"Authorization": f"Bearer {token}"},
+                   params={"fields": "sheets.properties.title"})
+    r.raise_for_status()
+    titles = {s["properties"]["title"] for s in r.json().get("sheets", [])}
+    if tab in titles:
+        return
+    body = {"requests": [{"addSheet": {"properties": {"title": tab}}}]}
+    r = client.post(f"{url}:batchUpdate",
+                    headers={"Authorization": f"Bearer {token}"}, json=body)
+    r.raise_for_status()
 
 
 def sheet_rows(client: httpx.Client, sheet_id: str, token: str,
@@ -163,7 +202,7 @@ def append_rows(client: httpx.Client, sheet_id: str, token: str, tab: str,
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Sync prospects into a Google Sheet.")
+    ap = argparse.ArgumentParser(description="Sync a CSV into a Google Sheet tab.")
     ap.add_argument("--csv", default=str(PROJECT_ROOT / "data" / "prospects_sheet.csv"),
                     help="CSV to upload (default: data/prospects_sheet.csv)")
     ap.add_argument("--key", default=(os.environ.get("GOOGLE_SERVICE_ACCOUNT_FILE")
@@ -178,7 +217,7 @@ def main() -> None:
                     help="Spreadsheet id (default: the Colour Diam sheet)")
     ap.add_argument("--tab", default="Sheet1", help="Tab name (default: Sheet1)")
     ap.add_argument("--replace", action="store_true",
-                    help="Overwrite the sheet instead of appending new companies")
+                    help="Overwrite the tab instead of appending new rows")
     ap.add_argument("--dry-run", action="store_true", help="Show what would change")
     args = ap.parse_args()
 
@@ -187,34 +226,35 @@ def main() -> None:
         sys.exit(f"\n  No such CSV: {csv_path}\n")
     if not args.sheet_id:
         sys.exit("\n  No spreadsheet id. Set GOOGLE_SHEET_ID or pass --sheet-id.\n")
-    new_rows = read_csv(csv_path)
-    if not new_rows:
-        sys.exit("\n  The CSV has no rows.\n")
+    header, new_rows = read_csv(csv_path)
+    if not header:
+        sys.exit("\n  The CSV has no header.\n")
 
     token = access_token(Path(args.key), args.key_json)
     with httpx.Client(timeout=30) as client:
+        if not args.dry_run:
+            ensure_tab(client, args.sheet_id, token, args.tab)
         existing = sheet_rows(client, args.sheet_id, token, args.tab)
         if args.replace:
-            payload = [HEADER] + new_rows
+            payload = [header] + new_rows
             print(f"  Replacing '{args.tab}' with {len(new_rows)} rows.")
             if not args.dry_run:
                 write_rows(client, args.sheet_id, token, args.tab, payload)
                 print("  Done.")
             return
 
-        # Append only companies not already present (by company name, then email).
-        to_add = plan_append(existing, new_rows)
-
+        to_add = plan_append(existing, new_rows, header)
         if not to_add:
             print("  Nothing new to add; the sheet is already up to date.")
             return
         print(f"  Adding {len(to_add)} new row(s) to '{args.tab}':")
         for row in to_add:
-            print(f"    {row[0]:>3}  {row[COL_COMPANY]}")
+            label = row[2] if len(row) > 2 else row[0]
+            print(f"    {row[0]:>3}  {label}")
         if args.dry_run:
             return
         if not existing:
-            write_rows(client, args.sheet_id, token, args.tab, [HEADER] + to_add)
+            write_rows(client, args.sheet_id, token, args.tab, [header] + to_add)
         else:
             append_rows(client, args.sheet_id, token, args.tab, to_add)
         print("  Done.")
