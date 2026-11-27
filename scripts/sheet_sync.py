@@ -163,14 +163,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Sync prospects into a Google Sheet.")
     ap.add_argument("--csv", default=str(PROJECT_ROOT / "data" / "prospects_sheet.csv"),
                     help="CSV to upload (default: data/prospects_sheet.csv)")
-    ap.add_argument("--key", default=os.environ.get("GOOGLE_SERVICE_ACCOUNT_FILE",
-                                                    str(DEFAULT_KEY)),
+    ap.add_argument("--key", default=(os.environ.get("GOOGLE_SERVICE_ACCOUNT_FILE")
+                                      or str(DEFAULT_KEY)),
                     help="Service account JSON file (default: data/service_account.json)")
     ap.add_argument("--key-json",
                     default=os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON"),
                     help="Service account JSON as a string (default: "
                          "$GOOGLE_SERVICE_ACCOUNT_JSON); used in CI")
-    ap.add_argument("--sheet-id", default=os.environ.get("GOOGLE_SHEET_ID", DEFAULT_SHEET_ID),
+    ap.add_argument("--sheet-id",
+                    default=(os.environ.get("GOOGLE_SHEET_ID") or DEFAULT_SHEET_ID),
                     help="Spreadsheet id (default: the Colour Diam sheet)")
     ap.add_argument("--tab", default="Sheet1", help="Tab name (default: Sheet1)")
     ap.add_argument("--replace", action="store_true",
@@ -181,6 +182,8 @@ def main() -> None:
     csv_path = Path(args.csv)
     if not csv_path.is_file():
         sys.exit(f"\n  No such CSV: {csv_path}\n")
+    if not args.sheet_id:
+        sys.exit("\n  No spreadsheet id. Set GOOGLE_SHEET_ID or pass --sheet-id.\n")
     new_rows = read_csv(csv_path)
     if not new_rows:
         sys.exit("\n  The CSV has no rows.\n")
