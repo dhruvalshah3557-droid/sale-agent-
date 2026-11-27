@@ -64,4 +64,7 @@ jobs:
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
-        run: python scripts/sheet_verify.py
+        run: |
+          python scripts/sheet_verify.py
+          python scripts/sheet_peek.py --tab "Sheet1" --rows 3
+          python scripts/sheet_peek.py --tab "End Consumer" --rows 3
