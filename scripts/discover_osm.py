@@ -23,7 +23,7 @@ import httpx
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = PROJECT_ROOT / "data" / "prospects_sheet.csv"
 HEADER = ["sr no", "person name", "company name", "country", "city",
-          "address", "email address", "contact number", "instagram"]
+          "address", "email address", "contact number", "instagram", "website"]
 COL_COMPANY = HEADER.index("company name")
 COL_EMAIL = HEADER.index("email address")
 COL_PHONE = HEADER.index("contact number")
@@ -37,7 +37,31 @@ CITIES: dict[str, tuple[str, float, float, float, float]] = {
     "Bangkok": ("Thailand", 13.72, 100.50, 13.76, 100.56),
     "Mumbai": ("India", 18.95, 72.81, 19.08, 72.90),
     "Dubai": ("United Arab Emirates", 25.20, 55.26, 25.29, 55.33),
-    "New York": ("United States", 40.74, -74.01, 40.78, -73.97),
+    "New York": ("United States", 40.70, -74.05, 40.82, -73.93),
+    "Los Angeles": ("United States", 33.95, -118.45, 34.15, -118.15),
+    "Miami": ("United States", 25.70, -80.30, 25.90, -80.10),
+    "Chicago": ("United States", 41.82, -87.72, 41.95, -87.58),
+    "Dallas": ("United States", 32.70, -96.90, 32.85, -96.72),
+    "Houston": ("United States", 29.68, -95.45, 29.83, -95.28),
+    "Atlanta": ("United States", 33.68, -84.48, 33.82, -84.32),
+    "San Francisco": ("United States", 37.72, -122.48, 37.82, -122.36),
+    "Philadelphia": ("United States", 39.88, -75.24, 39.99, -75.10),
+    "Boston": ("United States", 42.30, -71.12, 42.40, -71.00),
+    "Seattle": ("United States", 47.54, -122.40, 47.66, -122.28),
+    "Denver": ("United States", 39.68, -105.05, 39.80, -104.93),
+    "Phoenix": ("United States", 33.38, -112.14, 33.52, -112.00),
+    "San Diego": ("United States", 32.65, -117.22, 32.78, -117.10),
+    "Washington DC": ("United States", 38.85, -77.10, 38.95, -76.96),
+    "Detroit": ("United States", 42.28, -83.12, 42.40, -82.98),
+    "Cleveland": ("United States", 41.44, -81.76, 41.55, -81.62),
+    "Minneapolis": ("United States", 44.92, -93.34, 45.02, -93.20),
+    "St. Louis": ("United States", 38.56, -90.28, 38.68, -90.14),
+    "Las Vegas": ("United States", 36.05, -115.24, 36.18, -115.10),
+    "Austin": ("United States", 30.20, -97.82, 30.32, -97.68),
+    "Nashville": ("United States", 36.10, -86.86, 36.22, -86.72),
+    "Charlotte": ("United States", 35.16, -80.92, 35.28, -80.78),
+    "Portland": ("United States", 45.46, -122.76, 45.58, -122.62),
+    "Honolulu": ("United States", 21.24, -157.92, 21.36, -157.78),
     "Paris": ("France", 48.86, 2.32, 48.88, 2.35),
     "Antwerp": ("Belgium", 51.21, 4.39, 51.23, 4.42),
     "Geneva": ("Switzerland", 46.19, 6.13, 46.21, 6.16),
@@ -287,7 +311,7 @@ def collect_city(city: str, country: str, bbox: tuple[float, float, float, float
         if pk:
             seen_phones.add(pk)
         rows.append(["", "", name, country, city, address(tags), em, ph,
-                     instagram(tags)])
+                     instagram(tags), web])
         if limit and len(rows) >= limit:
             break
     return rows
