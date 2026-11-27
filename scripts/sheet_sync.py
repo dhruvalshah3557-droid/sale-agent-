@@ -42,8 +42,11 @@ SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 SHEETS_API = "https://sheets.googleapis.com/v4/spreadsheets"
 
 DEFAULT_SHEET_ID = "116BuWk9-R5UR4Gy6DeyxCs2ugbsqbnhlSVN9TwQHx4M"
-HEADER = ["sr no", "name", "company name", "country", "address",
-          "email address", "contact number", "instagram"]
+HEADER = ["sr no", "person name", "company name", "country", "city",
+          "address", "email address", "contact number", "instagram"]
+COL_COMPANY = HEADER.index("company name")
+COL_EMAIL = HEADER.index("email address")
+COL_PHONE = HEADER.index("contact number")
 
 
 def _load_credentials(key_file: Path, key_json: str | None):
@@ -91,14 +94,14 @@ def plan_append(existing: list[list[str]],
                 new_rows: list[list[str]]) -> list[list[str]]:
     """Return the rows to append, skipping companies already in the sheet.
 
-    A row is a duplicate when its company name (column 2) or its email
-    (column 5) already appears in ``existing``. The returned rows carry a
-    sequential "sr no" (column 0) continuing from the existing row count.
+    A row is a duplicate when its company name or its email already appears in
+    ``existing``. The returned rows carry a sequential "sr no" (column 0)
+    continuing from the existing row count.
     """
     seen: set[tuple[str, str]] = set()
     for row in existing[1:]:
-        name = (row[2] if len(row) > 2 else "").strip().lower()
-        email = (row[5] if len(row) > 5 else "").strip().lower()
+        name = (row[COL_COMPANY] if len(row) > COL_COMPANY else "").strip().lower()
+        email = (row[COL_EMAIL] if len(row) > COL_EMAIL else "").strip().lower()
         if name:
             seen.add(("name", name))
         if email:
@@ -107,8 +110,8 @@ def plan_append(existing: list[list[str]],
     to_add: list[list[str]] = []
     next_no = _last_serial(existing)
     for row in new_rows:
-        name = row[2].strip().lower()
-        email = row[5].strip().lower()
+        name = row[COL_COMPANY].strip().lower()
+        email = row[COL_EMAIL].strip().lower()
         if ("name", name) in seen or (email and ("email", email) in seen):
             continue
         next_no += 1
@@ -207,7 +210,7 @@ def main() -> None:
             return
         print(f"  Adding {len(to_add)} new row(s) to '{args.tab}':")
         for row in to_add:
-            print(f"    {row[0]:>3}  {row[2]}")
+            print(f"    {row[0]:>3}  {row[COL_COMPANY]}")
         if args.dry_run:
             return
         if not existing:
