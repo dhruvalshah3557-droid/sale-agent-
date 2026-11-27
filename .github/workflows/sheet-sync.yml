@@ -59,3 +59,9 @@ jobs:
             python scripts/sheet_sync.py --csv data/end_consumer_sheet.csv --tab "End Consumer" $ARGS
             echo "::endgroup::"
           fi
+      - name: Verify tabs
+        if: always()
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
+        run: python scripts/sheet_verify.py
