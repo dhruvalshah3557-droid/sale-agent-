@@ -16,7 +16,9 @@ on:
         options:
           - trade
           - end-consumer
+          - private-client
           - both
+          - all
         default: both
       replace:
         description: "Overwrite the tab instead of appending new rows"
@@ -49,14 +51,19 @@ jobs:
           if [ "${{ inputs.replace }}" = "true" ]; then ARGS="$ARGS --replace"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           SHEET="${{ inputs.sheet }}"
-          if [ "$SHEET" = "trade" ] || [ "$SHEET" = "both" ]; then
+          if [ "$SHEET" = "trade" ] || [ "$SHEET" = "both" ] || [ "$SHEET" = "all" ]; then
             echo "::group::Trade prospects"
             python scripts/sheet_sync.py --csv data/prospects_sheet.csv --tab "Sheet1" $ARGS
             echo "::endgroup::"
           fi
-          if [ "$SHEET" = "end-consumer" ] || [ "$SHEET" = "both" ]; then
+          if [ "$SHEET" = "end-consumer" ] || [ "$SHEET" = "both" ] || [ "$SHEET" = "all" ]; then
             echo "::group::End consumer"
             python scripts/sheet_sync.py --csv data/end_consumer_sheet.csv --tab "End Consumer" $ARGS
+            echo "::endgroup::"
+          fi
+          if [ "$SHEET" = "private-client" ] || [ "$SHEET" = "all" ]; then
+            echo "::group::Private client channel"
+            python scripts/sheet_sync.py --csv data/private_client_sheet.csv --tab "Private Client Channel" $ARGS
             echo "::endgroup::"
           fi
       - name: Verify tabs
@@ -68,3 +75,4 @@ jobs:
           python scripts/sheet_verify.py
           python scripts/sheet_peek.py --tab "Sheet1" --rows 3
           python scripts/sheet_peek.py --tab "End Consumer" --rows 3
+          python scripts/sheet_peek.py --tab "Private Client Channel" --rows 3
