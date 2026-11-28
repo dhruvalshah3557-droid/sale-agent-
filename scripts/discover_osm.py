@@ -455,7 +455,9 @@ MIRRORS = [
 HEADERS = {"User-Agent": "ColourDiam-prospect-research/1.0 (sales@colourdiam.com)"}
 
 
-def fetch(bbox: tuple[float, float, float, float]) -> list[dict]:
+def fetch(bbox: tuple[float, float, float, float]) -> list[dict] | None:
+    """Return OSM elements, or None when every mirror failed (so the caller
+    does not mark the city done and it retries next run)."""
     q = overpass_query(bbox)
     for url in MIRRORS:
         for attempt in range(2):
@@ -467,7 +469,7 @@ def fetch(bbox: tuple[float, float, float, float]) -> list[dict]:
             except Exception as e:  # noqa: BLE001 - network flakiness is expected
                 print(f"    {url} -> {type(e).__name__}", file=sys.stderr)
             time.sleep(3)
-    return []
+    return None
 
 
 def is_chain(name: str) -> bool:
@@ -591,10 +593,17 @@ def load_existing(path: Path) -> tuple[list[list[str]], set[str], set[str], set[
 def collect_city(city: str, country: str, bbox: tuple[float, float, float, float],
                  seen_names: set[str], seen_emails: set[str],
                  seen_phones: set[str], require_email: bool,
-                 limit: int) -> list[list[str]]:
-    """Return new, deduped rows for one city (does not touch the CSV)."""
+                 limit: int) -> list[list[str]] | None:
+    """Return new, deduped rows for one city (does not touch the CSV).
+
+    Returns None when every mirror failed, so the caller knows not to mark the
+    city done and it will be retried next run.
+    """
     print(f"  {city}: querying OSM ...", file=sys.stderr)
     elements = fetch(bbox)
+    if elements is None:
+        print("    (all mirrors failed; will retry next run)", file=sys.stderr)
+        return None
     print(f"    {len(elements)} raw elements", file=sys.stderr)
     rows: list[list[str]] = []
     for el in elements:
@@ -693,6 +702,10 @@ def main() -> None:
         remaining = (args.limit - total) if args.limit else 0
         rows = collect_city(city, country, tuple(bbox), seen_names, seen_emails,
                             seen_phones, args.require_email, remaining)
+        if rows is None:
+            # Mirror failure: leave the city out of the progress file so the
+            # next run retries it.
+            continue
         if rows:
             print(f"    +{len(rows)} new:")
             for row in rows:
