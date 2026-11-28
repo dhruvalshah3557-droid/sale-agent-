@@ -18,3 +18,24 @@ Frankfurt
 Naples
 Milan
 Rome
+Los Angeles
+Beverly Hills
+Santa Monica
+Pasadena
+Newport Beach
+Miami
+Boca Raton
+Fort Lauderdale
+Sarasota
+Chicago
+Dallas
+Fort Worth
+Plano
+Houston
+San Antonio
+Austin
+Charleston
+Charlotte
+Raleigh
+Richmond
+San Francisco

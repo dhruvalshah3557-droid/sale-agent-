@@ -5,3 +5,25 @@ Geneva
 Zurich
 Dubai
 Miami
+Los Angeles
+Beverly Hills
+Santa Monica
+Pasadena
+Newport Beach
+Boca Raton
+Fort Lauderdale
+Naples
+Sarasota
+Chicago
+Plano
+Houston
+San Antonio
+Austin
+Atlanta
+Savannah
+Charleston
+Raleigh
+San Francisco
+Philadelphia
+Boston
+Seattle
