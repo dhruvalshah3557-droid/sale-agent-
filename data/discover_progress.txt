@@ -39,3 +39,29 @@ Charlotte
 Raleigh
 Richmond
 San Francisco
+Atlanta
+Savannah
+La Jolla
+Philadelphia
+Pittsburgh
+Boston
+Denver
+Phoenix
+Scottsdale
+Tucson
+Las Vegas
+Washington DC
+Baltimore
+Detroit
+Cleveland
+Columbus
+Cincinnati
+Indianapolis
+Minneapolis
+St. Louis
+Kansas City
+Nashville
+Memphis
+New Orleans
+Portland
+Sacramento

@@ -27,3 +27,24 @@ San Francisco
 Philadelphia
 Boston
 Seattle
+Dallas
+Fort Worth
+Charlotte
+San Diego
+La Jolla
+Denver
+Phoenix
+Scottsdale
+Tucson
+Washington DC
+Baltimore
+Detroit
+Cleveland
+Columbus
+Cincinnati
+Indianapolis
+Minneapolis
+St. Louis
+Kansas City
+Memphis
+New Orleans
