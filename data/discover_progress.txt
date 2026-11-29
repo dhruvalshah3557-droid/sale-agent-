@@ -65,3 +65,24 @@ Memphis
 New Orleans
 Portland
 Sacramento
+San Diego
+Seattle
+Salt Lake City
+Honolulu
+Orlando
+Birmingham
+Louisville
+Oklahoma City
+Omaha
+Hartford
+Providence
+Jersey City
+Boise
+Spokane
+Des Moines
+El Paso
+Anchorage
+Toronto
+Vancouver
+Montreal
+Calgary

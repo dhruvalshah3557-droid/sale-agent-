@@ -48,3 +48,25 @@ St. Louis
 Kansas City
 Memphis
 New Orleans
+Richmond
+Pittsburgh
+Las Vegas
+Nashville
+Portland
+Sacramento
+Salt Lake City
+Honolulu
+Tampa
+Orlando
+Birmingham
+Louisville
+Oklahoma City
+Albuquerque
+Omaha
+Buffalo
+Providence
+Newark
+Jersey City
+Boise
+Spokane
+Des Moines
