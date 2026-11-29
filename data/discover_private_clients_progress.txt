@@ -70,3 +70,19 @@ Jersey City
 Boise
 Spokane
 Des Moines
+Hartford
+El Paso
+Anchorage
+Toronto
+Vancouver
+Calgary
+Ottawa
+Edmonton
+Winnipeg
+Victoria
+Manchester
+Leeds
+Glasgow
+Edinburgh
+Liverpool
+Bristol
