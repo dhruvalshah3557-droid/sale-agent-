@@ -86,3 +86,36 @@ Glasgow
 Edinburgh
 Liverpool
 Bristol
+Montreal
+Halifax
+Sheffield
+Nottingham
+Cardiff
+Belfast
+Newcastle
+Dublin
+Cork
+Galway
+Sydney
+Melbourne
+Brisbane
+Perth
+Gold Coast
+Canberra
+Hobart
+Wellington
+Christchurch
+Abu Dhabi
+Sharjah
+Riyadh
+Jeddah
+Dammam
+Doha
+Kuwait City
+Manama
+Muscat
+Jerusalem
+Haifa
+Istanbul
+Ankara
+Izmir

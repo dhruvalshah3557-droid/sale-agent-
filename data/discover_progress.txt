@@ -109,3 +109,44 @@ Dublin
 Cork
 Galway
 Sydney
+Albuquerque
+Ottawa
+Halifax
+Melbourne
+Brisbane
+Perth
+Adelaide
+Gold Coast
+Canberra
+Hobart
+Auckland
+Wellington
+Christchurch
+Jeddah
+Dammam
+Doha
+Kuwait City
+Manama
+Muscat
+Tel Aviv
+Jerusalem
+Haifa
+Mumbai
+Delhi
+Bangalore
+Chennai
+Kolkata
+Hyderabad
+Jaipur
+Ahmedabad
+Surat
+Pune
+Kochi
+Coimbatore
+Chandigarh
+Lucknow
+Nagpur
+Indore
+Vadodara
+Rajkot
+Bangkok
