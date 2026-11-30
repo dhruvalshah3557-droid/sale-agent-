@@ -150,3 +150,49 @@ Indore
 Vadodara
 Rajkot
 Bangkok
+Riyadh
+Chiang Mai
+Phuket
+Pattaya
+Singapore
+Kuala Lumpur
+Penang
+Johor Bahru
+Jakarta
+Surabaya
+Denpasar
+Bandung
+Manila
+Cebu
+Davao
+Ho Chi Minh City
+Hanoi
+Da Nang
+Hong Kong
+Macau
+Shanghai
+Beijing
+Guangzhou
+Chengdu
+Taipei
+Kaohsiung
+Taichung
+Tokyo
+Osaka
+Kyoto
+Nagoya
+Yokohama
+Fukuoka
+Seoul
+Busan
+Incheon
+Daegu
+Monaco
+Florence
+Venice
+Turin
+Bologna
+Genoa
+Verona
+Vicenza
+Geneva
