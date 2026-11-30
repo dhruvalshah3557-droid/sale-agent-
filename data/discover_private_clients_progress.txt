@@ -184,3 +184,17 @@ Monaco
 Rome
 Florence
 Venice
+Surat
+Hong Kong
+Milan
+Turin
+Bologna
+Genoa
+Verona
+Vicenza
+Basel
+Bern
+Lucerne
+Lugano
+St. Moritz
+Vienna

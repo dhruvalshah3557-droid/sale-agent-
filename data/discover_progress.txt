@@ -196,3 +196,10 @@ Genoa
 Verona
 Vicenza
 Geneva
+Shenzhen
+Hangzhou
+Zurich
+Basel
+Bern
+Lucerne
+Vienna
