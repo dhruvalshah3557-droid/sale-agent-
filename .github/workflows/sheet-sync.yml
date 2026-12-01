@@ -17,6 +17,7 @@ on:
           - trade
           - end-consumer
           - private-client
+          - lab-grown
           - both
           - all
         default: both
@@ -66,6 +67,13 @@ jobs:
             python scripts/sheet_sync.py --csv data/private_client_sheet.csv --tab "Private Client Channel" $ARGS
             echo "::endgroup::"
           fi
+          if [ "$SHEET" = "lab-grown" ] || [ "$SHEET" = "all" ]; then
+            echo "::group::Lab grown"
+            if [ -f data/lab_grown_sheet.csv ]; then
+              python scripts/sheet_sync.py --csv data/lab_grown_sheet.csv --tab "Lab Grown" $ARGS
+            fi
+            echo "::endgroup::"
+          fi
       - name: Verify tabs
         if: always()
         env:
@@ -76,3 +84,4 @@ jobs:
           python scripts/sheet_peek.py --tab "Sheet1" --rows 3
           python scripts/sheet_peek.py --tab "End Consumer" --rows 3
           python scripts/sheet_peek.py --tab "Private Client Channel" --rows 3
+          python scripts/sheet_peek.py --tab "Lab Grown" --rows 3 || true
