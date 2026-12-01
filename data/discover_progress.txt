@@ -223,3 +223,24 @@ Ghent
 Culver City
 Irvine
 Lugano
+Salzburg
+Hamburg
+Cologne
+Dusseldorf
+Stuttgart
+Dresden
+Leipzig
+Ghent
+Bruges
+Amsterdam
+Rotterdam
+The Hague
+Utrecht
+Eindhoven
+Luxembourg
+Madrid
+Barcelona
+Valencia
+Seville
+Bilbao
+Palma

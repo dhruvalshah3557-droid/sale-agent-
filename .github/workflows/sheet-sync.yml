@@ -18,6 +18,7 @@ on:
           - end-consumer
           - private-client
           - lab-grown
+          - luxury
           - both
           - all
         default: both
@@ -71,6 +72,13 @@ jobs:
             echo "::group::Lab grown"
             if [ -f data/lab_grown_sheet.csv ]; then
               python scripts/sheet_sync.py --csv data/lab_grown_sheet.csv --tab "Lab Grown" $ARGS
+            fi
+            echo "::endgroup::"
+          fi
+          if [ "$SHEET" = "luxury" ] || [ "$SHEET" = "all" ]; then
+            echo "::group::Luxury channel"
+            if [ -f data/luxury_channel_sheet.csv ]; then
+              python scripts/sheet_sync.py --csv data/luxury_channel_sheet.csv --tab "Luxury Channel" $ARGS
             fi
             echo "::endgroup::"
           fi

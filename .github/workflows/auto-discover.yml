@@ -61,6 +61,12 @@ jobs:
           python scripts/discover_private_clients.py \
             --limit "${{ github.event.inputs.channel_limit || 80 }}" || true
 
+      - name: Discover luxury channel (cars and prime property)
+        continue-on-error: true
+        run: |
+          python scripts/discover_luxury.py \
+            --limit "${{ github.event.inputs.luxury_limit || 60 }}" || true
+
       - name: Classify lab-grown dealers
         continue-on-error: true
         run: |
