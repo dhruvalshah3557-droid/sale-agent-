@@ -259,10 +259,30 @@ def _file_copy(env, msg: EmailMessage) -> None:
     conn = imaplib.IMAP4_SSL(host, port)
     try:
         conn.login(user, password)
-        for folder in ("INBOX", "Sent", "INBOX.Sent", "Sent Items"):
+        # Prefer the folder flagged \Sent; fall back to common names, then INBOX.
+        candidates = []
+        try:
+            _, listing = conn.list()
+            for item in listing or []:
+                text = item.decode(errors="replace") if isinstance(item, bytes) else str(item)
+                if "\\Sent" in text:
+                    parts = text.rsplit('"', 2)
+                    if len(parts) >= 2:
+                        candidates.append(parts[-2])
+        except Exception:
+            pass
+        candidates += ["Sent Items", "Sent", "INBOX.Sent", "INBOX"]
+        seen_folders = set()
+        for folder in candidates:
+            if not folder or folder in seen_folders:
+                continue
+            seen_folders.add(folder)
+            quoted = f'"{folder}"' if " " in folder and not folder.startswith('"') else folder
             try:
-                conn.append(folder, "\\Seen", imaplib.Time2Internaldate(time.time()), raw)
-                break
+                typ, _ = conn.append(quoted, "\\Seen",
+                                     imaplib.Time2Internaldate(time.time()), raw)
+                if typ == "OK":
+                    break
             except Exception:
                 continue
     finally:
