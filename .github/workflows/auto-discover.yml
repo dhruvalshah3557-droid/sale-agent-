@@ -64,8 +64,7 @@ jobs:
       - name: Classify lab-grown dealers
         continue-on-error: true
         run: |
-          python scripts/find_labgrown.py \
-            --limit "${{ github.event.inputs.labgrown_limit || 60 }}" || true
+          python scripts/verify_labgrown.py || true
 
       - name: Sync all tabs to the sheet
         env:
