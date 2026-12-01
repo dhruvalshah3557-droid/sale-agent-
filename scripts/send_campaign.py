@@ -20,19 +20,44 @@ import argparse
 import asyncio
 import csv
 import imaplib
+import os
 import sys
 import time
 from datetime import datetime, date, timezone
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 from pathlib import Path
+from types import SimpleNamespace
 
 import aiosmtplib
 
-from sellbird.config import load_env
-from sellbird.email_style import words
-
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_env():
+    """SMTP/IMAP from the process env (and .env if present). No sellbird import."""
+    env_file = PROJECT_ROOT / ".env"
+    if env_file.is_file():
+        for ln in env_file.read_text(encoding="utf-8").splitlines():
+            if not ln or ln.startswith("#") or "=" not in ln:
+                continue
+            k, v = ln.split("=", 1)
+            os.environ.setdefault(k, v)
+    return SimpleNamespace(
+        smtp_host=os.getenv("SMTP_HOST", "").strip(),
+        smtp_port=int(os.getenv("SMTP_PORT", "587").strip() or 587),
+        smtp_username=os.getenv("SMTP_USERNAME", "").strip(),
+        smtp_password=os.getenv("SMTP_PASSWORD", "").strip(),
+        imap_host=os.getenv("IMAP_HOST", "").strip(),
+        imap_port=int(os.getenv("IMAP_PORT", "993").strip() or 993),
+        imap_username=os.getenv("IMAP_USERNAME", "").strip(),
+        imap_password=os.getenv("IMAP_PASSWORD", "").strip(),
+    )
+
+
+def words(text: str) -> int:
+    return len((text or "").split())
+
 CSV_PATH = PROJECT_ROOT / "data" / "prospects_sheet.csv"
 STATE_PATH = PROJECT_ROOT / "data" / "send_state.csv"
 TEMPLATE_HTML = PROJECT_ROOT / "templates" / "newsletter_intro.html"
