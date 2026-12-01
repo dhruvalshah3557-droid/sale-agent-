@@ -203,3 +203,20 @@ Basel
 Bern
 Lucerne
 Vienna
+Long Beach
+Glendale
+Burbank
+Downtown Los Angeles
+West Hollywood
+Sherman Oaks
+Woodland Hills
+Anaheim
+Huntington Beach
+St. Moritz
+Salzburg
+Hamburg
+Cologne
+Stuttgart
+Dresden
+Leipzig
+Ghent

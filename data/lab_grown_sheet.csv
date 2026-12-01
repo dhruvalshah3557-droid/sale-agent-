@@ -1,20 +1,20 @@
 sr no,person name,company name,country,city,address,email address,contact number,instagram,website
 1,,Brilliant Earth,United States,San Francisco,,,,,https://www.brilliantearth.com
 2,,Clean Origin,United States,New York,,,,,https://www.cleanorigin.com
-3,,Vrai,United States,Los Angeles,,,,,https://www.vrai.com
+3,,Vrai,United States,Los Angeles,,help@vrai.com,,,https://www.vrai.com
 4,,Lightbox Jewelry,United States,Portland,,,,,https://lightboxjewelry.com
 5,,Diamond Foundry,United States,San Francisco,,,,,https://www.diamondfoundry.com
 6,,Ada Diamonds,United States,San Francisco,,hello@adadiamonds.com,,,https://www.adadiamonds.com
 7,,MiaDonna,United States,Portland,,help@miadonna.com,,,https://www.miadonna.com
 8,,Ritani,United States,New York,,,,,https://www.ritani.com
 9,,James Allen,United States,New York,,,,,https://www.jamesallen.com
-10,,Blue Nile,United States,Seattle,,,,,https://www.bluenile.com
+10,,Blue Nile,United States,Seattle,,service@bluenile.com,,,https://www.bluenile.com
 11,,12FIFTEEN Diamonds,United States,Los Angeles,,,,,https://www.12fifteen.com
-12,,Frank Darling,United States,San Francisco,,,,,https://frankdarling.com
+12,,Frank Darling,United States,San Francisco,,hello@frankdarling.com,,,https://frankdarling.com
 13,,Grown Brilliance,United States,New York,,,,,https://grownbrilliance.com
 14,,With Clarity,United States,New York,,,,,https://www.withclarity.com
-15,,Rare Carat,United States,New York,,,,,https://www.rarecarat.com
-16,,Angara,United States,Los Angeles,,,,,https://www.angara.com
+15,,Rare Carat,United States,New York,,help@rarecarat.com,,,https://www.rarecarat.com
+16,,Angara,United States,Los Angeles,,customer.service@angara.com,,,https://www.angara.com
 17,,Do Amore,United States,Houston,,,,,https://doamore.com
 18,,Aether Diamonds,United States,New York,,,,,https://aetherdiamonds.com
 19,,Kimaï,United Kingdom,London,,,,,https://kimaidiamonds.com
@@ -27,4 +27,33 @@ sr no,person name,company name,country,city,address,email address,contact number
 26,,Luminesce Lab Grown Diamonds,Australia,Sydney,,,,,https://www.luminesce.com.au
 27,,Novita Diamonds,Australia,Sydney,,contact@novitadiamonds.com,,,https://novitadiamonds.com
 28,,Cullen Jewellery,Australia,Melbourne,,sales@cullenjewellery.com,,,https://cullenjewellery.com
-29,,Michael Hill,Australia,Brisbane,,,,,https://www.michaelhill.com.au
+29,,Michael Hill,Australia,Brisbane,,online@michaelhill.com.au,,,https://www.michaelhill.com.au
+30,,Aurate,United States,New York,,care@auratenewyork.com,,,https://auratenewyork.com
+31,,Mejuri,United States,New York,,contact@mejuri.com,,,https://mejuri.com
+32,,VRAI Created Diamonds,United States,Los Angeles,,help@vrai.com,,,https://www.vrai.com
+33,,Pandora Lab Grown,Denmark,Copenhagen,,,,,https://www.pandora.net
+34,,Swarovski Created Diamonds,Austria,Wattens,,,,,https://www.swarovski.com
+35,,Courbet,France,Paris,,bonjour@courbet.com,,,https://courbet.com
+36,,Diamanterie de Paris,France,Paris,,,,,https://www.diamanteriedeparis.com
+37,,Madestones,Belgium,Antwerp,,info@madestones.com,,,https://www.madestones.com
+38,,Diamond Tree,India,Mumbai,,,,,https://www.diamondtree.com
+39,,Limelight Diamonds,India,Mumbai,,contact@limelightdiamonds.com,,,https://limelightdiamonds.com
+40,,J'EVAR,India,Mumbai,,,,,https://www.jevar.com
+41,,Fenix Diamonds,India,Mumbai,,naman@fenixdiamonds.com,,,https://www.fenixdiamonds.com
+42,,Greenlab Diamonds,India,Surat,,,,,https://www.greenlabdiamonds.com
+43,,Ethereal Diamonds,India,Mumbai,,,,,https://etherealdiamonds.com
+44,,Kira Jewels,United States,New York,,care@kirajewels.com,,,https://www.kirajewels.com
+45,,Soho Gem,United States,New York,,sales@sohogem.com,,,https://sohogem.com
+46,,Lauren B Fine Jewelry,United States,New York,,,,,https://laurenbjewelry.com
+47,,Kyle Chan Design,United States,Los Angeles,,info@kylechandesign.com,,,https://kylechandesign.com
+48,,Overnight Mountings,United States,New York,,,,,https://www.overnightmountings.com
+49,,Gabriel & Co,United States,New York,,cs@gabrielny.com,,,https://www.gabrielny.com
+50,,Star Gems,United States,New York,,,,,https://www.stargems.com
+51,,Paramount Gems,United States,New York,,orders@paramountgems.com,,,https://paramountgems.com
+52,,New World Diamonds,United States,New York,,hello@newworlddiamonds.com,,,https://newworlddiamonds.com
+53,,D.NEA,United States,New York,,,,,https://www.dnea.com
+54,,Pure Grown Diamonds,United States,New York,,customerservice@puregrowndiamonds.com,,,https://puregrowndiamonds.com
+55,,Rosy Blue,Belgium,Antwerp,,antwerp@rosyblue.com,,,https://www.rosyblue.com
+56,,Chatham Created Gems,United States,San Francisco,,sales@chatham.com,,,https://www.chatham.com
+57,,Better Than Diamond,United States,Los Angeles,,,,,https://betterthandiamond.com
+58,,MiaDonna Lab Grown,United States,Portland,,help@miadonna.com,,,https://www.miadonna.com

@@ -198,3 +198,17 @@ Lucerne
 Lugano
 St. Moritz
 Vienna
+Long Beach
+Glendale
+Burbank
+Torrance
+Downtown Los Angeles
+West Hollywood
+Culver City
+Woodland Hills
+Anaheim
+Huntington Beach
+Johor Bahru
+Chengdu
+Berlin
+Munich
