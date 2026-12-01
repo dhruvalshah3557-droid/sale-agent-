@@ -1,0 +1,189 @@
+# Colour Diam — Brand & Business Brief
+
+> Auto-saved so every session starts with this context. Read this before doing
+> anything for Colour Diam.
+
+## The business
+
+- **Brand:** Colour Diam (also written "Colour Diam Ltd", "ColourDiam")
+- **Website:** https://www.colourdiam.com
+- **What it is:** A family diamond house run by the Shah family. Supplies loose
+  fancy colour diamonds and makes its own fine jewellery around them.
+- **History:** Vijay Shah entered the diamond trade in 1984 as a rough diamond
+  supplier. The next generation, both GIA (Carlsbad) trained, joined the
+  business. Colour Diam began producing its own jewellery in 2018.
+- **Specialism:** Fancy colour diamonds. Pink, blue, yellow, green, orange,
+  violet, purple, red, brown, grey, black, white. Every cut: round brilliant,
+  oval, pear, marquise, cushion, emerald, heart, radiant, Asscher, princess,
+  trillion, baguette, and modified cuts.
+- **Certification:** GIA, IGI, HRD, AGT, Argyle.
+- **Product range:** Loose coloured diamonds plus made-to-order rings, earrings,
+  pendants, necklaces and bracelets. Also a "Design Your Own" custom service.
+- **Price bands:** up to $5,000 / $5,000-$10,000 / $10,000-$20,000 /
+  $20,000-$30,000 / $30,000-$40,000 / $40,000-$50,000 / $50,000+.
+- **Promises on site:** free shipping and returns, 100% money back, lifetime
+  warranty, 30-day free return, secure payment, 24/7 support.
+
+## Offices
+
+- **Hong Kong:** Unit 505, 5th Floor, Winfield Commercial Building, 6-8A Prat
+  Avenue, Tsim Sha Tsui, Kowloon. Tel +852 96440155.
+- **Mumbai:** CC 4082, Bharat Diamond Bourse, Bandra Kurla Complex, Bandra East,
+  Mumbai 400051. Tel +91 9699995566. Email sales@colourdiam.com.
+- **Bangkok:** 1249/94E Floor 9A, Gems Tower Building, Suriyawongse Rd Soi 47/3,
+  Charoen Krung Road, Bangrak, Bangkok 10500. Tel +66 823384811.
+
+## Social
+
+- Facebook: facebook.com/colourdiamonds
+- Instagram: instagram.com/colourdiamonds
+- X/Twitter: twitter.com/Colourdiamltd
+- Pinterest: pinterest.com/colourdiamonds
+- TikTok: tiktok.com/@colourdiamondsbkk
+
+## Who buys (ICP)
+
+Trade first. The repeat buyer is a jeweller, not an end client.
+
+1. Independent jewellers and boutiques
+2. Custom and bespoke engagement ring studios
+3. Jewellery designers and small luxury brands
+4. Watch and luxury accessory brands (coloured stones for bezels and dials)
+5. Private collectors and high-net-worth buyers (B2C, lower priority for cold email)
+
+**Titles:** Owner, Founder, Director, Managing Director, Buyer, Head of Buying,
+Head of Merchandising, Creative Director, Head of Design, Jewellery Designer,
+Gemologist.
+
+**Size:** 1-200 employees.
+
+**Geography (first):** Hong Kong, India, Thailand, Singapore, United States,
+United Kingdom, United Arab Emirates.
+
+## The offer (what every first email ends with)
+
+A free curated selection of 5-10 matched fancy colour stones in the colour and
+budget the jeweller sells, each with its GIA certificate and trade price, sent
+as a short album they can show a client.
+
+Alternates, if a prospect's situation fits better:
+
+- A free sourcing audit: tell us the colour and size your clients keep asking
+  for and we send three specific stones that would sell in your market.
+- A free design mockup of one custom piece built around a coloured stone.
+- A short daylight video walkthrough of a matched pair or parcel, with
+  certificates and pricing.
+
+## The pain we solve
+
+- Their current supplier cannot find the specific colour or size a client asked
+  for.
+- Photos do not match the stone, so they cannot commit without seeing it.
+- Certification is vague or missing on a high-value sale.
+- They sit on a loose coloured stone with no design or setting to sell it in.
+- They lose a custom commission because sourcing a matched pair takes too long.
+- They want to offer colour but do not know how to buy it confidently.
+
+## Positioning
+
+The rare-colour specialist for the trade. A family house since 1984 that can
+find the stone, certify it and set it, at trade pricing, without a middle layer.
+Not a general diamond catalogue. Not a lab-grown seller.
+
+## Voice
+
+Warm, expert, understated, family-business. Plain language. No hype, no
+exclamation marks. Speak to a fellow professional who knows stones.
+
+## Sellbird setup (current state)
+
+- Config: `sellbird.local.yaml` (trained; wins over `sellbird.yaml`)
+- Product knowledge: `skills/product_knowledge.md`
+- Battle cards: `skills/competitive_intel.md`
+- Sender identity: Colour Diam team, marketing@colourdiam.com (the
+  sending address for all email marketing; sales@colourdiam.com remains the
+  general sales inbox)
+- Provider: smtp via Brevo (smtp-relay.brevo.com:587, login
+  c60b56001@smtp-brevo.com). From header is marketing@colourdiam.com.
+  This host IP 8.215.86.73 is on the Brevo authorised-IP list. SMTP key lives
+  in `.env` as SMTP_PASSWORD (xsmtpsib-). Keep this account; it is the live
+  sending pipe.
+- Brevo plan: Free. Hard cap 300 recipients/day; the queue holds 1,000 then
+  drops. 2026-12-01 we attempted 661 with SMTP BCC to marketing@ (~1,300
+  recipients); Brevo delivered ~300, queued 1,000, dropped the rest.
+- Sending rule (user's choice): keep a copy of every email visible in
+  marketing@, but do NOT use SMTP BCC (it counts as a second recipient and
+  halves the Free-plan reach). The campaign files each sent message into
+  marketing@ over IMAP instead, so 300 real prospects go out per day AND every
+  send is visible. Target 300/day, automated by .github/workflows/daily-send.yml
+  (02:00 UTC = 10:00 HKT). Order: USA, Hong Kong, Bangkok/Thailand, rest;
+  custom domains first, then free-provider inboxes. TrulyInbox for warmup.
+- Inbox: marketing@colourdiam.com on mail.colourdiam.com (IMAP 993). IMAP
+  password is in `.env`. BCC every campaign send to this mailbox so sent mail
+  is visible. Keep this mailbox.
+- Warmup: TrulyInbox workspace 21899 ("dhruval's Workspace"), daily warmup
+  budget 100. Personal API key (`ti_pk_`) is in `.env` as TRULYINBOX_API_KEY.
+  Keep this account. A workspace key with accounts:read, warmup:read,
+  analytics:read, workspace:read is still needed before Sellbird can read
+  mailbox health.
+- Verifier: needs Reoon / ZeroBounce / Hunter key in `.env`
+- Daily cap: 30 cold emails, approval required, office hours 09:00-17:30 in the
+  recipient's time zone, Mon-Fri. First live day 2026-12-01: 243 custom-domain
+  HTML sends (see data/send_state.csv). Order: USA, Hong Kong, Bangkok, rest.
+- Quiet hours: 20:00-08:00 Asia/Hong_Kong
+
+## First prospect list (Hong Kong, researched 2026-11-27)
+
+Real businesses found by search, not invented. Only details published on their
+own sites are recorded. Verify each one before sending.
+
+| Business | Site | Why they fit | Published contact |
+|---|---|---|---|
+| Kothari Trading | kotharitradinghk.com | Colored diamonds and rare gems, 35 years, HK HQ with Tokyo/Bangkok/Taiwan offices | Contact form only |
+| Legrand Jewellery | legrandjew.com | HK fine jewellery specialising in diamond and coloured-stone pieces | Contact form only (site blocks bots) |
+| Wills Jewellery | wills.hk | HK high-end coloured gemstone specialist, Central (Lan Kwai Fong) | Contact form only |
+| Valentina Fine Jewellery | valentinafine.com | Fancy colour and antique diamonds, ships US/AU/SG/CN | info@valentinafine.com, +852 9542 0034 |
+| Rainbow Gems | rainbowgems.hk | Natural fancy colour diamonds since 1997 | info@rainbowgems.hk, +852 2366 2312 |
+| Diamond ICQ | diamondicq.com | GIA certified diamonds, HK | Contact form only |
+| Patrea Jewelry | via sassyhongkong.com | Bespoke engagement rings, coloured gemstones | Contact form only |
+
+Note: Kothari and Rainbow Gems are also dealers, so they are competitors as
+much as prospects. Treat them as partnership or referral conversations, not
+cold email. The jewellers and design studios (Legrand, Wills, Valentina,
+Patrea) are the real cold-email targets.
+
+## Prospect sheet (Google Sheet, filled 2026-11-27)
+
+The user's Google Sheet
+(`docs.google.com/spreadsheets/d/116BuWk9-R5UR4Gy6DeyxCs2ugbsqbnhlSVN9TwQHx4M`)
+has these columns: sr no, name, company name, country, address, email address,
+contact number, instagram. A ready-to-paste version is saved at
+`data/prospects_sheet.csv`. Every row below is a real business with details
+taken from its own site; blanks mean the site publishes no such detail.
+
+| # | Company | Country | Address | Email | Phone | Instagram |
+|---|---|---|---|---|---|---|
+| 1 | Valentina Fine Jewellery | Hong Kong | Bespoke studio, no street address published | info@valentinafine.com | +852 9542 0034 | valentinafinejewellery |
+| 2 | Rainbow Gems | Hong Kong | 806, 8/F, Chevalier House, 45-51 Chatham Road South, Tsim Sha Tsui, Kowloon | info@rainbowgems.hk | +852 2366 2312 | rainbowgemshk |
+| 3 | Kothari Trading | Hong Kong | HQ Hong Kong (Tokyo, Bangkok, Taiwan offices); form only | (form) | | kotharitradinghk |
+| 4 | Wills Jewellery | Hong Kong | Room 1003, 10/F, Dehe Building, 17-19 Tseuk Luk St (1 Wo On Lane), Central | | +852 3571 9629 | willsjewellery |
+| 5 | H. Sena | Singapore | The Fullerton Hotel, 1 Fullerton Square #01-06, Singapore 049178 | hsena@singnet.com.sg | +65 67320721 | hsenajewellers |
+| 6 | Windsor Gems | Singapore | 14 Scotts Rd, Far East Plaza, #04-145 Orchard, Singapore 228213 | (form) | +6598350804 | windsorgems |
+| 7 | Hirsh London | United Kingdom | 46 Conduit Street, London W1S 2YW | email@hirshlondon.com | +44 20 7499 6814 | hirshlondon |
+| 8 | Durrants London | United Kingdom | 15 Greville Street, Hatton Garden, London EC1N 8SQ | info@durrantslondon.com | +44 20 7242 2888 | durrantsoflondon |
+| 9 | Mouza | United Kingdom | Unit 4, 99 Hatton Garden, London EC1N 8NX | info@mouza.co.uk | | mouzafinejewellery |
+| 10 | Maximilian London | United Kingdom | London (UAE number listed) | contact@maximilianlondon.com | +971 50 919 6339 | maximilianlondon |
+| 11 | Adamas Fine Jewellery | Thailand | 34 Meyer Park, Chaeng Watthana Rd, Thung Song Hong, Lak Si, Bangkok 10210 | care@adamasfinejewellery.com | +66 82 896 8686 | adamasfinejewellery |
+| 12 | Jewealth | Thailand | Jewelry Trade Center, Bangkok | jewealth.official@gmail.com | | jewealth |
+| 13 | Nishi Atelier | Thailand | Jewelry Trade Center, Bangkok; form only | (form) | | |
+
+## Still to do
+
+1. Add Gmail OAuth client id/secret to `.env`, run `sellbird gmail auth`
+2. Add a verifier key (Reoon is the best free tier: 600/month)
+3. Connect warmup (TrulyInbox) so the mailbox is warmed before cold email
+4. Run discovery for the first city, review the list, then write and approve
+   the first batch by hand
+5. Write `data/prospects_sheet.csv` into the Google Sheet (needs a Google
+   OAuth token or a service account with edit access; the API returns 401
+   without one)

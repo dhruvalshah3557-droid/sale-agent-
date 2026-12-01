@@ -1,0 +1,79 @@
+# Daily cold-email send: up to 300 approved HTML emails per day on Brevo Free.
+#
+# Brevo Free counts 300 recipients per day. A per-message SMTP BCC to
+# marketing@ would count as a second recipient and halve the reach, so the
+# campaign files a copy into marketing@ over IMAP instead (no quota cost).
+#
+# Each run:
+#   1. sends the newsletter_intro.html template to up to 300 unsent prospects,
+#      USA first, then Hong Kong, then Bangkok/Thailand, then the rest;
+#      custom domains first, free-provider inboxes after
+#   2. appends every attempt to data/send_state.csv so nobody is emailed twice
+#   3. commits the updated state back so the next day resumes correctly
+#
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   SMTP_HOST  SMTP_PORT  SMTP_USERNAME  SMTP_PASSWORD
+#   IMAP_HOST  IMAP_PORT  IMAP_USERNAME  IMAP_PASSWORD
+name: daily-send
+
+on:
+  schedule:
+    # 02:00 UTC = 10:00 Asia/Hong_Kong, inside the send window.
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Emails to send this run (cap 300)"
+        default: "300"
+      dry_run:
+        description: "Dry run (true = send nothing)"
+        default: "false"
+
+concurrency:
+  group: daily-send
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sheet-sync
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --upgrade pip aiosmtplib
+
+      - name: Send (300/day)
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+          IMAP_PORT: ${{ secrets.IMAP_PORT }}
+          IMAP_USERNAME: ${{ secrets.IMAP_USERNAME }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+        run: |
+          EXTRA=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          python scripts/send_campaign.py \
+            --limit "${{ github.event.inputs.limit || 300 }}" \
+            --daily-cap 300 $EXTRA
+
+      - name: Commit send state back
+        run: |
+          git config user.name "colourdiam-autopilot"
+          git config user.email "sales@colourdiam.com"
+          git add -f data/send_state.csv 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No state change."
+          else
+            git commit -m "data: daily send $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push origin sheet-sync
+          fi
