@@ -1,0 +1,664 @@
+timestamp,email,company,status,note
+2026-12-01T09:13:02.889743+00:00,info@valentinafine.com,Valentina Fine Jewellery,sent,
+2026-12-01T09:13:04.742886+00:00,hsena@singnet.com.sg,H. Sena,sent,
+2026-12-01T09:13:06.217854+00:00,email@hirshlondon.com,Hirsh London,sent,
+2026-12-01T09:13:08.015749+00:00,info@durrantslondon.com,Durrants London,sent,
+2026-12-01T09:13:10.077253+00:00,info@mouza.co.uk,Mouza,sent,
+2026-12-01T09:13:11.513006+00:00,contact@maximilianlondon.com,Maximilian London,sent,
+2026-12-01T09:13:13.178109+00:00,care@adamasfinejewellery.com,Adamas Fine Jewellery,sent,
+2026-12-01T09:13:14.661293+00:00,info@vivazluxury.com,Vivaz Fine Jewelry,sent,
+2026-12-01T09:13:16.485659+00:00,sales@chakradiamonds.com,Chakra,sent,
+2026-12-01T09:13:17.957729+00:00,sirensilver@btconnect.com,Twice The Siren,sent,
+2026-12-01T09:18:14.645342+00:00,allen@aajewelry.com,A&A Jewelry Supply,sent,
+2026-12-01T09:18:16.117466+00:00,shop@alexandramarksjewelry.com,Alexandra Marks,sent,
+2026-12-01T09:18:17.895312+00:00,sales@amedeo.shop,Amedeo,sent,
+2026-12-01T09:18:19.717636+00:00,love@analuisa.com,Ana Luisa,sent,
+2026-12-01T09:18:21.565093+00:00,sales@bassanojewelry.com,Bassano Jewelry,sent,
+2026-12-01T09:18:23.288037+00:00,info@bloombodyart.com,Bloom Body Art,sent,
+2026-12-01T09:18:25.154847+00:00,breguetboutiquenyc@swatchgroup.com,Breguet,sent,
+2026-12-01T09:18:26.775846+00:00,info@justbrickandmortar.com,Brick and Mortar,sent,
+2026-12-01T09:18:28.432100+00:00,info@brodney.com,Brodney Antiques and Jewelry,sent,
+2026-12-01T09:18:30.224824+00:00,ecom@crmjewelers.com,CRM Jewelers,sent,
+2026-12-01T09:18:31.765077+00:00,info@croghansjewelbox.com,Croghan's Jewel Box,sent,
+2026-12-01T09:18:33.260914+00:00,dacubas@comcast.net,Dacuba's Fine Jewelry,sent,
+2026-12-01T09:22:28.904526+00:00,info@bijutcollection.com,BIJUT Collection Permanent Jewelry,sent,html
+2026-12-01T09:22:30.720676+00:00,info@earthodysseynola.com,Earth Odyssey,sent,html
+2026-12-01T09:22:32.388690+00:00,info@erminenewyork.com,Ermine New York,sent,html
+2026-12-01T09:22:34.041672+00:00,losangeles@fpjourne.com,F.P. Journe,sent,html
+2026-12-01T09:22:35.754941+00:00,contact@fankhauserjewelry.com,Fankhauser Jewelry,sent,html
+2026-12-01T09:22:37.430889+00:00,scottsdale@finer.jewelry,Finer Custom Engagement Rings and Diamonds,sent,html
+2026-12-01T09:22:39.067543+00:00,info@firestoneandparson.com,Firestone and Parson,sent,html
+2026-12-01T09:22:40.751635+00:00,concierge@fredleighton.com,Fred Leighton,sent,html
+2026-12-01T09:22:42.284675+00:00,info@fromnashvillewithlove.com,From Nashville With Love,sent,html
+2026-12-01T09:22:43.781253+00:00,info@gallery2052.com,Gallery 2052,sent,html
+2026-12-01T09:22:45.574463+00:00,admin@gemsetlove.com,Gem Set Love,sent,html
+2026-12-01T09:22:47.094867+00:00,info@goldbugpasadena.com,Gold Bug,sent,html
+2026-12-01T09:22:48.656426+00:00,arthur@grand.jewelry,Grand Jewelry,sent,html
+2026-12-01T09:22:50.417718+00:00,providence@greenriversilver.com,Green River Silver Co.,sent,html
+2026-12-01T09:22:51.986895+00:00,gb.dc@grownbrilliance.com,Grown Brilliance,sent,html
+2026-12-01T09:33:30.164831+00:00,support@shophart.com,HART,sent,html
+2026-12-01T09:33:31.934233+00:00,hello@hermosajewelry.com,Hermosa Jewelry,sent,html
+2026-12-01T09:33:33.439109+00:00,sales@jackieabraham.com,Jackie Abraham,sent,html
+2026-12-01T09:33:35.111025+00:00,jm@jademoran.com,Jade Moran Jewelry,sent,html
+2026-12-01T09:33:36.808410+00:00,deals@jennifermiller.com,Jennifer Miller Jewelry,sent,html
+2026-12-01T09:33:38.294946+00:00,contact@tjbnyc.com,Jewel Boutique,sent,html
+2026-12-01T09:33:39.810757+00:00,info@jkdesignsjewelry.com,JK Designs Jewelry,sent,html
+2026-12-01T09:33:53.243650+00:00,shesaidyes@johnthomasjewelers.com,John Thomas Jewelers,sent,html
+2026-12-01T09:33:55.088889+00:00,design@josephjewelry.com,Joseph Jewelry,sent,html
+2026-12-01T09:33:56.749389+00:00,info@kathesjewelry.com,Kathe's Jewelry,sent,html
+2026-12-01T09:33:58.307301+00:00,info@kimphuocjewelry.com,Kim Phuoc Jewelry,sent,html
+2026-12-01T09:33:59.826722+00:00,hello@kolektojewelry.com,Kolekto,sent,html
+2026-12-01T09:34:01.488331+00:00,info@ktcollection.com,KT Collection Jewelry,sent,html
+2026-12-01T09:34:03.255568+00:00,lalaounisnewyork@lalaounis.com,LALAoUNIS,sent,html
+2026-12-01T09:34:04.756062+00:00,info@lamsdesign.com,Lam's Design Jewelry,sent,html
+2026-12-01T09:34:06.669064+00:00,lgilley@luganodiamonds.com,Lugano,sent,html
+2026-12-01T09:34:08.157506+00:00,info@magnoliajewelers.com,Magnolia Jewelers,sent,html
+2026-12-01T09:34:10.091375+00:00,info@mariatash.com,Maria Tash,sent,html
+2026-12-01T09:34:11.585645+00:00,hello@mati-jewelry.com,Mati Jewelry,sent,html
+2026-12-01T09:34:13.180642+00:00,info@mush.co,Mush,sent,html
+2026-12-01T09:37:06.342428+00:00,contact@nikkismithdesigns.com,Nikki Smith Designs,sent,html
+2026-12-01T09:37:08.025368+00:00,info@pageo.com,Pageo Fine Jewelers,sent,html
+2026-12-01T09:37:09.686703+00:00,info@palazzowatches.com,Palazzo Watches & Gems,sent,html
+2026-12-01T09:37:11.454875+00:00,info@payneanthony.com,Payne Anthony,sent,html
+2026-12-01T09:37:12.918425+00:00,info@peacelovebling.com,Peace Love Bling,sent,html
+2026-12-01T09:37:14.612836+00:00,max@plvendome.com,Place Vendôme,sent,html
+2026-12-01T09:37:16.268888+00:00,info@regentjewelers.net,Regent Jewelers,sent,html
+2026-12-01T09:37:17.867255+00:00,info@ricardobasta.com,Ricardo Basta Fine Jewelry,sent,html
+2026-12-01T09:37:19.347648+00:00,mike@richmondjeweler.com,Richmond Jeweler,sent,html
+2026-12-01T09:37:21.046709+00:00,robin@robinhancock.jewelry,Robin Hancock Fine Jewelry,sent,html
+2026-12-01T09:37:22.769163+00:00,studio.nola@heyrowan.com,Rowan,sent,html
+2026-12-01T09:37:24.311835+00:00,info@seyahan.com,Seyahan Jewelry,sent,html
+2026-12-01T09:37:25.956893+00:00,shreve@shrevecrumpandlow.com,"Shreve, Crump & Low",sent,html
+2026-12-01T09:37:27.537523+00:00,hello@shwjewelry.com,SHW,sent,html
+2026-12-01T09:37:28.993055+00:00,info@silvercity.com,Silver City Jewelry,sent,html
+2026-12-01T09:37:30.510325+00:00,info@skaletjewelers.com,Skalet Family Jewelers,sent,html
+2026-12-01T09:37:31.963545+00:00,info@sohnandmclure.com,Sohn & McClure Jewelers,sent,html
+2026-12-01T09:37:33.619240+00:00,clientservices@templestclair.com,Temple St. Clair,sent,html
+2026-12-01T09:37:35.270940+00:00,contact@thegemstudio.com,The Gem Studio,sent,html
+2026-12-01T09:37:36.715254+00:00,nyc@thegreatfroglondon.com,The Great Frog,sent,html
+2026-12-01T09:37:38.218464+00:00,contact@themjewelersny.com,The M Jewelers,sent,html
+2026-12-01T09:37:39.769124+00:00,thea@theagrant.com,Thea Grant,sent,html
+2026-12-01T09:37:41.510432+00:00,michael@valiasjewelers.com,Valia's Jewelers,sent,html
+2026-12-01T09:37:43.003464+00:00,martha@wickedheathens.com,Wicked Heathens,sent,html
+2026-12-01T09:37:44.502081+00:00,info@worthmorejewelers.com,"Worthmore Jewelers, Inc.",sent,html
+2026-12-01T09:37:54.012325+00:00,oded@aarachminov.com.hk,Aarachminov,sent,html
+2026-12-01T09:37:55.590953+00:00,info@angelstar.hk,Angelstar,sent,html
+2026-12-01T09:37:57.126675+00:00,sunny@apexdiamonds.hk,Apexdiamonds,sent,html
+2026-12-01T09:37:58.642721+00:00,info@aspeco.hk,Aspeco Diamonds,sent,html
+2026-12-01T09:38:00.306527+00:00,contact@excellentdiamonds.com.hk,Excellentdiamonds,sent,html
+2026-12-01T09:38:01.815786+00:00,enquiry@jewelry.org.hk,Hong Kong Jewelry Manufacturers' Association (HKJMA),sent,html
+2026-12-01T09:38:03.757761+00:00,lee_ayh@yahoo.com.hk,Yahoo,sent,html
+2026-12-01T09:38:05.367680+00:00,aniwat@aurora.co.th,Aurora,sent,html
+2026-12-01T09:38:06.982019+00:00,pattama@ausiris.co.th,Ausiris,sent,html
+2026-12-01T09:38:08.614582+00:00,pranee@changpowder.co.th,Changpowder,sent,html
+2026-12-01T09:38:10.474098+00:00,cgccare@christy-gem.co.th,Christy Gem Jewelry,sent,html
+2026-12-01T09:38:12.184644+00:00,pgrima@ckcjewellery.co.th,Ckcjewellery,sent,html
+2026-12-01T09:38:13.959851+00:00,teerapat@crafart.co.th,Crafart,sent,html
+2026-12-01T09:38:15.644652+00:00,craftart@craftart.co.th,Craftart,sent,html
+2026-12-01T09:38:17.265591+00:00,marketing@dermond.co.th,Dermond,sent,html
+2026-12-01T09:38:18.961647+00:00,dermond@dermond.co.th,Dermond,sent,html
+2026-12-01T09:38:20.515685+00:00,office@efasia.co.th,E&amp;F Asia,sent,html
+2026-12-01T09:38:22.003749+00:00,service@ets.co.th,"E.T.S. GROUP IT CO.,LTD. ( Thailand )",sent,html
+2026-12-01T09:38:23.688519+00:00,info@ets.co.th,"E.T.S. GROUP IT CO.,LTD. ( Thailand )",sent,html
+2026-12-01T09:38:25.452392+00:00,divid@elladiamonds.co.th,Elladiamonds,sent,html
+2026-12-01T09:38:26.998985+00:00,info@facets.co.th,Facets,sent,html
+2026-12-01T09:38:28.538410+00:00,harjs@facets.co.th,Facets,sent,html
+2026-12-01T09:38:30.425453+00:00,marketing@fcj.co.th,Fcj,sent,html
+2026-12-01T09:38:32.197004+00:00,top@galassia.co.th,galassia.co.th,sent,html
+2026-12-01T09:38:33.662636+00:00,marketing@gcap.co.th,GCAP GOLD,sent,html
+2026-12-01T09:38:35.477522+00:00,geo@geointer.co.th,Geointer,sent,html
+2026-12-01T09:38:37.145126+00:00,thap@georgjensen.co.th,Georgjensen,sent,html
+2026-12-01T09:38:38.854203+00:00,jinhai@jinhaipearls.co.th,"Jinhai Pearls Co,.Ltd &#8211; จินไฮ่ ไข่มุก เราคือผู้ผลิตไข่มุกรายใหญ่ที่สุดในปร",sent,html
+2026-12-01T09:38:40.571920+00:00,info@monera-design.com,"Monera-Design Co., Ltd",sent,html
+2026-12-01T09:38:42.069233+00:00,info@nova-collection.com,Nova Collection Jewelry,sent,html
+2026-12-01T09:38:43.553398+00:00,info@ojgold.co.th,Ojgold,sent,html
+2026-12-01T09:38:45.224028+00:00,thanutchaya@orogems.co.th,Orogems,sent,html
+2026-12-01T09:38:46.708666+00:00,charl@mastersilver.com,"S.Charl Jewelry co.,ltd",sent,html
+2026-12-01T09:38:48.256527+00:00,bct.yr@bctgtoup.net,Siam Gold Gallery,sent,html
+2026-12-01T09:38:49.746889+00:00,n.r@tbs-solution.co.th,Tbs Solution,sent,html
+2026-12-01T09:38:51.263474+00:00,info@emil.co.th,บริษัท เอมมิล พรีเซียส จำกัด,sent,html
+2026-12-01T09:39:14.070682+00:00,berlin@123gold.de,123 Gold,sent,html
+2026-12-01T09:39:15.756819+00:00,office@4cs.co.il,4cs,sent,html
+2026-12-01T09:39:17.508531+00:00,contact@5bagues2bouclesdor.com,5 Bagues 2 Boucles d'Or,sent,html
+2026-12-01T09:39:19.035272+00:00,mail@alkemissalla.com,A.M. Alke Missalla Jewellery,sent,html
+2026-12-01T09:39:20.723545+00:00,info@aboucharsa.ch,Abouchar Glacier (Kopie) (Kopie),sent,html
+2026-12-01T09:39:22.354299+00:00,info@beeniimpex.com,Account Actived,sent,html
+2026-12-01T09:39:24.013053+00:00,info@acejewelleryonline.co.uk,Ace Jewellery,sent,html
+2026-12-01T09:39:25.920953+00:00,ratsuwee.t@aeginc.co,AEG,sent,html
+2026-12-01T09:39:27.467198+00:00,info@ajaydiamltd.com,AjayDiam,sent,html
+2026-12-01T09:39:29.152058+00:00,chirag.mehta@ajmehtaco.com,Ajmehtaco,sent,html
+2026-12-01T09:39:30.794549+00:00,bespoke@alexmonroe.com,Alex Monroe,sent,html
+2026-12-01T09:39:32.445262+00:00,info@alexisjewels.com,Alexis Jewels,sent,html
+2026-12-01T09:39:34.205575+00:00,info@juwelier-alice.de,Alice Juwelier,sent,html
+2026-12-01T09:39:35.693010+00:00,info@amwaj.ae,Amwaj,sent,html
+2026-12-01T09:39:37.231299+00:00,info@anaisrose.com,Anaisrosejewellery,sent,html
+2026-12-01T09:39:38.708834+00:00,info@andremessika.com,Andremessika,sent,html
+2026-12-01T09:39:40.229509+00:00,info@angeletti-roma.it,Angeletti,sent,html
+2026-12-01T09:39:41.753783+00:00,hk@ankitgems.com,Ankit Gems Pvt. Ltd.,sent,html
+2026-12-01T09:39:43.399047+00:00,info@annacastiello.com,Anna Castiello,sent,html
+2026-12-01T09:39:45.054457+00:00,anna@annaloucah.com,Anna Loucah,sent,html
+2026-12-01T09:39:46.594501+00:00,as@anna-schmid-schmuck.ch,Anna Schmid Schmuck,sent,html
+2026-12-01T09:39:48.117140+00:00,anneleen@anneleenk.be,Anneleen K,sent,html
+2026-12-01T09:39:49.624276+00:00,customerservices@annoushka.com,Annoushka,sent,html
+2026-12-01T09:39:51.127023+00:00,info@antwerpcut.be,Antwerpcut,sent,html
+2026-12-01T09:39:52.653878+00:00,consulatations@appleby.ie,Appleby Jewellers Dublin,sent,html
+2026-12-01T09:39:54.168171+00:00,info@aquahk.com,Aquahk,sent,html
+2026-12-01T09:39:55.854573+00:00,goldschmied@beat-lehmann.ch,Arbeiten : Beat Lehmann Goldschmied,sent,html
+2026-12-01T09:39:57.356567+00:00,info@oceanicjewellers.com,Are you human?,sent,html
+2026-12-01T09:39:58.854183+00:00,kondratenko@aretediamond.cz,Arete Diamond,sent,html
+2026-12-01T09:40:00.532872+00:00,info@argentjewellery.com,Argent,sent,html
+2026-12-01T09:40:02.202398+00:00,argo@argodiam.com,Argodiam,sent,html
+2026-12-01T09:40:04.132760+00:00,sales@arihantstarhk.com,Arihant HK,sent,html
+2026-12-01T09:40:06.042947+00:00,inquiry@arihantg.com,Arihantg,sent,html
+2026-12-01T09:40:07.891101+00:00,info@ashajewelry.com.au,Asha Jewelry,sent,html
+2026-12-01T09:40:09.609753+00:00,personalshopper@astleyclarke.com,Astley Clarke,sent,html
+2026-12-01T09:40:11.610753+00:00,m.weber@atelier-berghoff.de,Atelier Berghoff,sent,html
+2026-12-01T09:40:13.283665+00:00,hello@atelierhinterindien.de,Atelier hinter Indien,sent,html
+2026-12-01T09:40:15.106590+00:00,info@atelier-maithe.com,Atelier Maïthé,sent,html
+2026-12-01T09:40:16.791695+00:00,info@atelier-oezkan.de,Atelier Özkan,sent,html
+2026-12-01T09:40:18.667919+00:00,magasin.paris@aubry-cadoret.com,Aubry-Cadoret,sent,html
+2026-12-01T09:40:42.726648+00:00,koeln@auronia.de,Auronia Trauringe,sent,html
+2026-12-01T09:40:44.377564+00:00,info@aurostargroup.com,Aurostar Diamonds,sent,html
+2026-12-01T09:40:46.087138+00:00,sales@australiandiamondvalley.com.au,Australian Diamond Valley,sent,html
+2026-12-01T09:40:47.863633+00:00,online@avakan.com,Avakan,sent,html
+2026-12-01T09:40:49.622092+00:00,manoj@baanbanchi.com,Baan Banchi.com,sent,html
+2026-12-01T09:40:51.090412+00:00,addmin@baanbanchi.com,Baan Banchi.com,sent,html
+2026-12-01T09:40:52.972855+00:00,admin@baanbanchi.com,Baan Banchi.com,sent,html
+2026-12-01T09:40:54.465043+00:00,contact@bijouterie-babylone.fr,Babylon,sent,html
+2026-12-01T09:40:56.104487+00:00,gems@bangkok.com,Bangkok,sent,html
+2026-12-01T09:40:57.872595+00:00,info@beautygems.com,Beautygems.com - We design and manufacture jewelry all over the world.,sent,html
+2026-12-01T09:40:59.370966+00:00,info@bedetti.it,Bedetti Roma 1882,sent,html
+2026-12-01T09:41:00.889750+00:00,info@beladamas.com,Beladamas,sent,html
+2026-12-01T09:41:02.407787+00:00,claudia@benevolenti.com,bene volenti,sent,html
+2026-12-01T09:41:04.307757+00:00,info@bernardinimilano.com,Bernardini luxury vintage,sent,html
+2026-12-01T09:41:05.811021+00:00,customerservice@berrys22commercialstreet.co.uk,Berry's,sent,html
+2026-12-01T09:41:07.557758+00:00,info@bespokegoldsmith.com,Bespoke Goldsmith,sent,html
+2026-12-01T09:41:09.193248+00:00,enquiries@blackacreldn.com,Bespoke Jewellery & engagement ring designer in London,sent,html
+2026-12-01T09:41:10.895619+00:00,ashish@bfgems.com,BFGems,sent,html
+2026-12-01T09:41:12.641633+00:00,mail@bhandarijewellers.com,Bhandari Jewellers,sent,html
+2026-12-01T09:41:14.334034+00:00,info@mosele.net,BIGPOT88,sent,html
+2026-12-01T09:41:16.165562+00:00,zagasarl@hotmail.fr,Bijoux en Jade & Perles de culture ZAGA,sent,html
+2026-12-01T09:41:17.955051+00:00,smithst@bodyvisionpiercing.com.au,Body Vision,sent,html
+2026-12-01T09:41:19.739277+00:00,info@bonebakker.nl,Bonebakker,sent,html
+2026-12-01T09:41:21.580353+00:00,info.bangkok@ferrarigroup.net,Bot Verification,sent,html
+2026-12-01T09:41:23.064075+00:00,hello@boutique-gelatine.ch,Boutique Gélatine,sent,html
+2026-12-01T09:41:24.698776+00:00,floor.debock@student.hogent.be,Bouverne,sent,html
+2026-12-01T09:41:26.504874+00:00,contact@breslauerwarren.com,Breslauer & Warren,sent,html
+2026-12-01T09:41:28.018920+00:00,gilad@bright-elite.com,Bright Elite International Trading,sent,html
+2026-12-01T09:41:29.532816+00:00,bern@bucherer.com,Bucherer,sent,html
+2026-12-01T09:41:31.038335+00:00,sales@bvkgems.com,BVK Gems & Jewellery Your Satisfaction is Our Promise,sent,html
+2026-12-01T09:41:32.591400+00:00,info@bvkgems.com,BVK Gems & Jewellery Your Satisfaction is Our Promise,sent,html
+2026-12-01T09:41:34.076032+00:00,info@by-b.be,By B,sent,html
+2026-12-01T09:41:35.552185+00:00,info@bypariah.com,By Pariah,sent,html
+2026-12-01T09:41:37.060381+00:00,info@byartcrystals.com,Byart,sent,html
+2026-12-01T09:41:38.722849+00:00,info@calgaryjewellery.com,Calgary Jewellery,sent,html
+2026-12-01T09:41:40.372578+00:00,hello@camilled.com,Camille D.,sent,html
+2026-12-01T09:41:42.033253+00:00,info@caram.de,Caram,sent,html
+2026-12-01T09:41:43.798797+00:00,info@carlthomass.de,Carl Thomass,sent,html
+2026-12-01T09:41:45.678551+00:00,carmenvecamonili@libero.it,Carmen Veca monili,sent,html
+2026-12-01T09:41:47.370637+00:00,cs@casajewels.com,Casa Jewels,sent,html
+2026-12-01T09:41:58.781062+00:00,customerservice@begolden.nl,Be Golden,sent,html
+2026-12-01T09:42:00.267468+00:00,ittamar@castinghouse.com,Castinghouse,sent,html
+2026-12-01T09:42:02.195879+00:00,info@castinghouse.com,Castinghouse,sent,html
+2026-12-01T09:42:04.096486+00:00,info@caterg.com,Caterg,sent,html
+2026-12-01T09:42:06.031591+00:00,info@ccssgems.com,Ccssgems,sent,html
+2026-12-01T09:42:07.690453+00:00,info@claudiadaniel.de,CD Schmuck,sent,html
+2026-12-01T09:42:09.396229+00:00,info@cdc.live,Cdc,sent,html
+2026-12-01T09:42:11.244343+00:00,contact@chaithaisilp.com,CHAI THAI SILP EXPORT,sent,html
+2026-12-01T09:42:12.915943+00:00,clp1@chalermpholgems.com,chalermpholgems,sent,html
+2026-12-01T09:42:14.596554+00:00,bourke@charlesrose.com.au,Charles Rose,sent,html
+2026-12-01T09:42:16.043688+00:00,info@charlottedekoomen.com,Charlotte de Koomen,sent,html
+2026-12-01T09:42:17.664234+00:00,sales@chayananjewelry.com,Chayananjewelry,sent,html
+2026-12-01T09:42:19.419355+00:00,shun@chocol.in,Chocol,sent,html
+2026-12-01T09:42:20.891518+00:00,info@chonglerdlum.com,Chonglerdlum,sent,html
+2026-12-01T09:42:22.363897+00:00,sales@choonjewelry.com,choonjewelry,sent,html
+2026-12-01T09:42:23.860981+00:00,choon@choonjewelry.com,choonjewelry,sent,html
+2026-12-01T09:42:25.406655+00:00,dubai@chorongroup.com,Choron Group,sent,html
+2026-12-01T09:42:26.996023+00:00,hallo@christianheyden.de,Christian Heyden Goldschmiede LITHARION,sent,html
+2026-12-01T09:42:28.675837+00:00,info@cielo.it,Cielo,sent,html
+2026-12-01T09:42:30.221524+00:00,narongkod@ciengems.com,Cien,sent,html
+2026-12-01T09:42:31.808262+00:00,citipan@citipancollection.com,Citipan Collection,sent,html
+2026-12-01T09:42:33.346213+00:00,claire@claire-naa.com,Claire Naa,sent,html
+2026-12-01T09:42:34.985611+00:00,seenu@classicceylon.com,Classic Ceylon - World Class Gems - Source Exclusive Collection of N,sent,html
+2026-12-01T09:42:36.511303+00:00,ct@claudiatrossen.de,Claudia Trossen,sent,html
+2026-12-01T09:42:38.119194+00:00,hello@clljewelry.com,Clljewelry,sent,html
+2026-12-01T09:42:39.771225+00:00,info@completedworks.com,COMPLETEDWORKS,sent,html
+2026-12-01T09:42:41.261881+00:00,info@continigioielli.com,Contini Gioielli,sent,html
+2026-12-01T09:42:42.926362+00:00,cs@cosmostones.net,Cosmostones,sent,html
+2026-12-01T09:42:44.446964+00:00,klothilde@courbet.com,Courbet,sent,html
+2026-12-01T09:42:45.924730+00:00,marylebone@coxandpower.com,Cox & Power,sent,html
+2026-12-01T09:42:47.487065+00:00,info@creationbijoux.com,Creationbijoux,sent,html
+2026-12-01T09:42:49.025285+00:00,accounts@creativejm.com,Creativejm,sent,html
+2026-12-01T09:42:50.586906+00:00,info@crimsonjewels.com,Crimsonjewels,sent,html
+2026-12-01T09:42:52.076024+00:00,info@curiosa-co.be,Curiosa & co,sent,html
+2026-12-01T09:42:53.723055+00:00,diamondorder@daiei-hoshoku.co.jp,Daiei Hoshoku,sent,html
+2026-12-01T09:42:55.236804+00:00,chanan@daniavlas.com,Daniavlas,sent,html
+2026-12-01T09:42:56.896721+00:00,sales@danjewellers.co.uk,Danjewellers,sent,html
+2026-12-01T09:42:58.435046+00:00,info@dassykahan.com,Dassykahan,sent,html
+2026-12-01T09:43:00.147520+00:00,david@davidlawjeweller.com,David Law – Your Personal Jeweller,sent,html
+2026-12-01T09:43:01.789846+00:00,info@maisondewitte.be,De Witte,sent,html
+2026-12-01T09:43:03.312619+00:00,naveen@decentstone.com,Decent Group,sent,html
+2026-12-01T09:43:04.830560+00:00,sales@decentstone.com,Decent Group,sent,html
+2026-12-01T09:43:06.321132+00:00,info@defactoasia.com,Defactoasia,sent,html
+2026-12-01T09:43:07.967205+00:00,hamburg@degussa-goldhandel.de,Degussa Goldhandel,sent,html
+2026-12-01T09:43:10.260269+00:00,info@dehresthai.com,Dehresthai,sent,html
+2026-12-01T09:43:29.540856+00:00,contacte@234plata.com,234 Joies en Plata de Llei,sent,html
+2026-12-01T09:43:31.284873+00:00,info@mirelojeria.com,CENI,sent,html
+2026-12-01T09:43:32.809026+00:00,info@degussa-mp.es,Degussa,sent,html
+2026-12-01T09:43:34.279764+00:00,north@delatori.com,Delatori,sent,html
+2026-12-01T09:43:35.779524+00:00,contact@delphinebehin.com,Delphine Béhin,sent,html
+2026-12-01T09:43:37.436302+00:00,info@denise-boutellier.ch,"Denise Boutellier, Goldschmiedeatelier",sent,html
+2026-12-01T09:43:39.100042+00:00,info@designerjewellery.com,Designerjewellery,sent,html
+2026-12-01T09:43:40.619578+00:00,hk@ddpl.com,Dharmanandan Diamonds Pvt. Ltd.,sent,html
+2026-12-01T09:43:42.209393+00:00,nigam@diaminter.biz,Diaminter,sent,html
+2026-12-01T09:43:43.695191+00:00,jonathan@diamondbuyernyc.com,Diamond Buyer NYC,sent,html
+2026-12-01T09:43:45.333281+00:00,info@diamondsbymanee.com,Diamonds by Manee Co. Ltd.,sent,html
+2026-12-01T09:43:46.987998+00:00,sales@diamondshouse.com,Diamonds House,sent,html
+2026-12-01T09:43:48.488099+00:00,info@diamondsoncall.com,Diamonds On Call,sent,html
+2026-12-01T09:43:50.296183+00:00,info@diamorjuweliers.nl,Diamor,sent,html
+2026-12-01T09:43:51.966363+00:00,nazma@shaw.ca,Dian Creations,sent,html
+2026-12-01T09:43:53.459320+00:00,sales@goldajewelry.com,Diana M Jewels,sent,html
+2026-12-01T09:43:55.235032+00:00,info@diaroughhk.com,Diaroughhk,sent,html
+2026-12-01T09:43:56.974607+00:00,info@diasqua.net,Diasqua,sent,html
+2026-12-01T09:43:58.617718+00:00,info@halsbandaffaire.de,Die Halsbandaffaire,sent,html
+2026-12-01T09:44:00.266434+00:00,rik.verkaart@shop.dimexon.com,Dimexon,sent,html
+2026-12-01T09:44:02.186889+00:00,customercare@dinnyhall.com,Dinny Hall,sent,html
+2026-12-01T09:44:03.977197+00:00,islington@dinnyhall.co.uk,Dinnyhall,sent,html
+2026-12-01T09:44:05.596151+00:00,ankur@dirghdiamond.com,Dirghdiamond,sent,html
+2026-12-01T09:44:07.320050+00:00,fah@distellthailand.com,Distellthailand,sent,html
+2026-12-01T09:44:08.883053+00:00,contact@ladivini.com,Divini Kreol,sent,html
+2026-12-01T09:44:10.530714+00:00,info@pjdix.ie,Dix Jewellery Tools & Equipment,sent,html
+2026-12-01T09:44:12.292594+00:00,contact@diyora.one,Diyora,sent,html
+2026-12-01T09:44:13.854930+00:00,tan@dj-manufacturing.com,Dj Manufacturing,sent,html
+2026-12-01T09:44:15.567406+00:00,info@dominiquehaefeli.ch,Dominique H.,sent,html
+2026-12-01T09:44:17.262889+00:00,info@donatigioielli.com,Donatigioielli,sent,html
+2026-12-01T09:44:18.844351+00:00,alex@donnagemma.com,Donnagemma,sent,html
+2026-12-01T09:44:20.460085+00:00,info@donnagemma.com,Donnagemma,sent,html
+2026-12-01T09:44:21.967705+00:00,info@dorotheaschippel.de,Dorothea Schippel,sent,html
+2026-12-01T09:44:23.560314+00:00,stefaniefischer@schmuckdrindran.de,DRIN & DRAN JEWELRY,sent,html
+2026-12-01T09:44:25.352524+00:00,info@diamrusa.com,DRS,sent,html
+2026-12-01T09:44:26.837556+00:00,info@ds-schmuckkultur.com,DS Schmuckkultur,sent,html
+2026-12-01T09:44:28.360779+00:00,dinesh@dsdthaigems.com,Dsdthaigems,sent,html
+2026-12-01T09:44:30.000850+00:00,bkk@dtndiamonds.com,Dtndiamonds,sent,html
+2026-12-01T09:44:31.487636+00:00,gds@dxl.ru,Dxl,sent,html
+2026-12-01T09:44:33.123931+00:00,info@eluda.ch,E Luda,sent,html
+2026-12-01T09:44:34.779154+00:00,account1@eclatsjewelry.com,Eclats Jewelry Co. Ltd,sent,html
+2026-12-01T09:44:36.438884+00:00,info@edelmetallaurum-argentum.de,"Edelmetallhandel Aurum & Argentum,",sent,html
+2026-12-01T09:44:37.957996+00:00,info-fr@edenly.com,Edenly,sent,html
+2026-12-01T09:44:39.519742+00:00,frankfurt@ehinger-schwarz.de,Ehinger Schwarz 1876,sent,html
+2026-12-01T09:44:41.203885+00:00,shop@elisalee.be,Elisa Lee,sent,html
+2026-12-01T09:44:42.736949+00:00,bern@elizza.ch,ELIZZA™,sent,html
+2026-12-01T09:44:44.359768+00:00,info@elpajewellery.com,Elpajewellery,sent,html
+2026-12-01T09:44:46.092781+00:00,contact@emeraldminesgroup.com,Emerald Mines,sent,html
+2026-12-01T09:44:47.589734+00:00,info@emeraldminesgroup.com,Emerald Mines,sent,html
+2026-12-01T09:44:49.242174+00:00,office@emrusa.net,EMRUSA,sent,html
+2026-12-01T09:49:47.832871+00:00,info@argimirojoyero.com,Argimiro Joyero,sent,html
+2026-12-01T09:49:49.604562+00:00,account@ennovie.com,Ennovie,sent,html
+2026-12-01T09:49:51.263464+00:00,hello@ennovie.com,Ennovie,sent,html
+2026-12-01T09:49:52.918385+00:00,info@eppli.com,Eppli am Markt,sent,html
+2026-12-01T09:49:54.534843+00:00,info@habmann.koeln,Erich Habmann,sent,html
+2026-12-01T09:49:56.181785+00:00,sales@escoco.com,Escoco,sent,html
+2026-12-01T09:49:57.703138+00:00,info@esphera.nl,Esphera,sent,html
+2026-12-01T09:49:59.333875+00:00,bermondsey@estellabartlett.com,Estella Bartlett,sent,html
+2026-12-01T09:50:00.851302+00:00,eurosilver24@orange.fr,Euro Silver,sent,html
+2026-12-01T09:50:02.504169+00:00,contact@eurocubic.com,Eurocubic,sent,html
+2026-12-01T09:50:04.223285+00:00,info@evelinekoehler-schmuckdesign.de,Eveline Köhler,sent,html
+2026-12-01T09:50:05.938155+00:00,hello@evershinyjewelry.com,Evershiny Jewelry,sent,html
+2026-12-01T09:50:07.597447+00:00,info@fabiolissi.com,Fabio Lissi,sent,html
+2026-12-01T09:50:09.331665+00:00,faidee@faidee.com,Faidee,sent,html
+2026-12-01T09:50:11.018802+00:00,info@fallers.ie,Fallers Jewellers,sent,html
+2026-12-01T09:50:12.512600+00:00,mr@farogold.de,Faro Goldschmiede & Galerie,sent,html
+2026-12-01T09:50:14.164482+00:00,mail@fayasjewellery.com,Fayasjewellery,sent,html
+2026-12-01T09:50:15.674293+00:00,info@fedgoldlimited.com,Fedgoldlimited,sent,html
+2026-12-01T09:50:17.138772+00:00,info@feliciadesign.com,Felicia Design,sent,html
+2026-12-01T09:50:18.624499+00:00,me@felicious.com,Felicitas Seidler,sent,html
+2026-12-01T09:50:20.306461+00:00,mail@fellowgoldschmiede.com,Fellow Jewels,sent,html
+2026-12-01T09:50:21.927378+00:00,info@feminine-jewelry.com,Feminine Jewelry - Feminine Jewelry with more than 40 years of experience,sent,html
+2026-12-01T09:50:23.552134+00:00,jamaree.leeladpai@fieldgemologist.com,Field Gemologist International,sent,html
+2026-12-01T09:50:25.456734+00:00,bulimba@fiera.com.au,Fiera Boutique,sent,html
+2026-12-01T09:50:27.044963+00:00,fili@filiadelaide.com.au,Fili Jewellery,sent,html
+2026-12-01T09:50:28.570404+00:00,pattanapong.j@fineline-jewelry.com,Fineline Jewelry,sent,html
+2026-12-01T09:50:30.482254+00:00,namtip.k@fineline-jewelry.com,Fineline Jewelry,sent,html
+2026-12-01T09:50:32.024970+00:00,teera.s@fineline-jewelry.com,Fineline Jewelry,sent,html
+2026-12-01T09:50:33.691464+00:00,sales@finestardiamonds.com,Finestar Jewellery & Diamonds Pvt. Ltd.,sent,html
+2026-12-01T09:50:35.332326+00:00,finance@finkeljewelry.com,Finkeljewelry,sent,html
+2026-12-01T09:50:37.211902+00:00,info@finkeljewelry.com,Finkeljewelry,sent,html
+2026-12-01T09:50:38.711211+00:00,contact@flavparis.com,Flav Joaillerie Paris,sent,html
+2026-12-01T09:50:40.369966+00:00,flawless@flawlesscompany.com,Flawlesscompany,sent,html
+2026-12-01T09:50:41.872716+00:00,contact@flibustierparis.com,Flibustier,sent,html
+2026-12-01T09:50:43.701035+00:00,info@form-werk-koeln.de,Form-Werk,sent,html
+2026-12-01T09:50:45.274671+00:00,info@formicagem.com,Formicagem,sent,html
+2026-12-01T09:50:46.962990+00:00,info@freeformjewellery.com,Freeform Jewellery,sent,html
+2026-12-01T09:50:48.712538+00:00,mss@excessories.de,Freudenschmuck by Excessories,sent,html
+2026-12-01T09:50:50.552389+00:00,info@schmuck-froesch.ch,Frösch,sent,html
+2026-12-01T09:50:52.324970+00:00,daga@galaxyusahk.com,Galaxyusahk,sent,html
+2026-12-01T09:50:53.810554+00:00,info@galerie-az.com,Galerie Annick Zufferey,sent,html
+2026-12-01T09:50:55.593347+00:00,gabrielle@gallianacreations.com,Gallianacreations,sent,html
+2026-12-01T09:50:57.375655+00:00,info@galtsgoldsmith.com,Galt's Goldsmith,sent,html
+2026-12-01T09:50:59.103838+00:00,support@gandharagems.com,Gandhara Gems,sent,html
+2026-12-01T09:51:00.579567+00:00,jearanai@garaude.com,Garaude,sent,html
+2026-12-01T09:51:02.378664+00:00,info@garderobegent.com,Garderobe,sent,html
+2026-12-01T09:51:04.371983+00:00,accounting@garnjewelry.com,Garnjewelry,sent,html
+2026-12-01T09:51:06.241815+00:00,info@garofalo-orologi.it,Garofalo Gioielli,sent,html
+2026-12-01T09:51:07.977772+00:00,info@gautamdiamondsandgold.com,Gautam Diamonds,sent,html
+2026-12-01T09:51:09.691080+00:00,info@gcilab.com,Gcilab,sent,html
+2026-12-01T09:51:19.457154+00:00,d.nimlaoo@gdljewellery.com,gdljewellery.com,sent,html
+2026-12-01T09:51:20.971239+00:00,aayush@gdpimpex.com,gdp-impex,sent,html
+2026-12-01T09:51:22.600007+00:00,pat@gemstonehk.com,Gem Stone Company,sent,html
+2026-12-01T09:51:24.105096+00:00,sales@gemasiahk.com,Gemasiahk,sent,html
+2026-12-01T09:51:25.739334+00:00,rakesh@gemfine.com,Gemfine,sent,html
+2026-12-01T09:51:27.253464+00:00,sales1@gemgoldintl.com,Gemgoldintl,sent,html
+2026-12-01T09:51:28.779580+00:00,gemparadise@gemparadise.lk,Gemparadise,sent,html
+2026-12-01T09:51:30.407247+00:00,jeab@geodisth.com,Geodisth,sent,html
+2026-12-01T09:51:32.054592+00:00,hello@ginadebona.com,Gina Debona,sent,html
+2026-12-01T09:51:33.682902+00:00,info@ginajewellers.com,Ginajewellers,sent,html
+2026-12-01T09:51:35.353708+00:00,info@gioielleriabelloni.it,Gioielleria Belloni,sent,html
+2026-12-01T09:51:36.981904+00:00,gioielleriagallotti@hotmail.it,Gioielleria Gallotti,sent,html
+2026-12-01T09:51:38.538025+00:00,info@gioielleriavintage.com,Gioielleria Vintage,sent,html
+2026-12-01T09:51:40.241164+00:00,gioielliunici@yahoo.it,Gioielli Unici,sent,html
+2026-12-01T09:51:41.877626+00:00,info@armandogentile.it,Giolleria Armando Gentile,sent,html
+2026-12-01T09:51:43.482873+00:00,laetizia@globodelaetizia.com,Globo de LaetiZia,sent,html
+2026-12-01T09:51:45.157452+00:00,salesteam@gloradiamonds.com,Glora Diamonds,sent,html
+2026-12-01T09:51:46.843971+00:00,sales@diamarthk.com,Glowstar Diamond,sent,html
+2026-12-01T09:51:48.418653+00:00,patek@goeres.lu,Goeres,sent,html
+2026-12-01T09:51:50.214669+00:00,anil@gol.com,Gol,sent,html
+2026-12-01T09:51:51.845503+00:00,sales@goldreserves.co.uk,Gold Reserves Jewellers,sent,html
+2026-12-01T09:51:53.312738+00:00,mail@elenahommen.de,Gold&Silver Market,sent,html
+2026-12-01T09:51:54.834424+00:00,info@goldankauf-pro24-salzburg.at,Goldankauf Pro24 Salzburg,sent,html
+2026-12-01T09:51:56.353949+00:00,kontakt@goldenerosen.de,Goldenerosen,sent,html
+2026-12-01T09:51:57.872216+00:00,mail@simons-goldschmiede.ch,Goldschmied by Simon Etter,sent,html
+2026-12-01T09:51:59.674231+00:00,mail@runde-ringe.de,Goldschmied Runde Ringe,sent,html
+2026-12-01T09:52:01.338459+00:00,info@goldschmiedscherrer.ch,Goldschmied Scherrer,sent,html
+2026-12-01T09:52:03.090246+00:00,christin.weber@vtxfree.ch,Goldschmiede Atelier Christin Weber,sent,html
+2026-12-01T09:52:04.973010+00:00,gold@amersdorffer.com,Goldschmiede Carolin Amersdorffer,sent,html
+2026-12-01T09:52:06.633891+00:00,post@catherine-muller.de,Goldschmiede Catherine Muller,sent,html
+2026-12-01T09:52:08.560834+00:00,info@goldschmiede-koch-koeln.de,Goldschmiede Karl-Ludwig Koch,sent,html
+2026-12-01T09:52:10.353910+00:00,info@schmuckgut.de,Goldschmiede Schmuck Gut,sent,html
+2026-12-01T09:52:11.845738+00:00,katl@goldvogerl.de,Goldvogerl,sent,html
+2026-12-01T09:52:13.369718+00:00,info@dkbkk.com,Green Host Green Web : www.oaweb.com,sent,html
+2026-12-01T09:52:15.089179+00:00,info@greenlandruby.gl,Greenlandruby,sent,html
+2026-12-01T09:52:16.605308+00:00,info@gemresearch.ch,GRS GemResearch Swisslab AG,sent,html
+2026-12-01T09:52:18.053035+00:00,cherry@gtlthai.com,Gtlthai,sent,html
+2026-12-01T09:52:19.552360+00:00,info@bijouxguggisberg.ch,Guggisberg,sent,html
+2026-12-01T09:52:21.009309+00:00,fabienne@galschmuck.ch,GÅL Schmuck,sent,html
+2026-12-01T09:52:22.719835+00:00,wholesale@hamilton.com,Hamilton Communications,sent,html
+2026-12-01T09:52:24.230830+00:00,atelier@goldschmied-strebel.ch,Hansruedi Strebel,sent,html
+2026-12-01T09:52:25.761066+00:00,hello@harpertait.com,Harper Tait,sent,html
+2026-12-01T09:52:27.272823+00:00,info@hattierickards.com,Hattie Rickards Jewellery,sent,html
+2026-12-01T09:52:28.799147+00:00,office@haus-des-goldes.com,Haus des Goldes by Juwelier Laatsch,sent,html
+2026-12-01T09:52:30.303538+00:00,info@hemmerle.com,Hemmerle,sent,html
+2026-12-01T09:52:31.782698+00:00,goto@hgnbkk.com,Hgnbkk,sent,html
+2026-12-01T09:52:33.262762+00:00,info@hilarydruxman.com,Hilary Druxman,sent,html
+2026-12-01T09:52:35.093080+00:00,warit@thaisarco.com,Home Page,sent,html
+2026-12-01T09:52:36.593042+00:00,info@hoover-th.com,hoover,sent,html
+2026-12-01T09:52:38.104067+00:00,info@beads.ch,House of Beads,sent,html
+2026-12-01T09:52:48.120921+00:00,dorry@hsujewellery.com,Hsu Art & Jewellery,sent,html
+2026-12-01T09:52:49.665779+00:00,info@icagemlab.com,ICA,sent,html
+2026-12-01T09:52:51.178184+00:00,cs@iceleajewel.com,Icelea Jewel - Custom Jewelry Manufacturing for Global Brands,sent,html
+2026-12-01T09:52:52.837316+00:00,carol@icgems.com,Icgems,sent,html
+2026-12-01T09:52:54.490850+00:00,info@ilmercantedeisogni.it,Il Mercante dei Sogni,sent,html
+2026-12-01T09:52:56.124057+00:00,info@il-mio-gioiello.it,Il mio gioiello,sent,html
+2026-12-01T09:52:57.617358+00:00,fareast@ilinksys.com,Ilinksys,sent,html
+2026-12-01T09:52:59.158510+00:00,info@iojewelry.com,Iojewelry,sent,html
+2026-12-01T09:53:00.771232+00:00,islergoldschmied@bluewin.ch,Isler Gold- & Silberschmied,sent,html
+2026-12-01T09:53:02.418272+00:00,info@ivyjewellers.com,Ivy Jewellers,sent,html
+2026-12-01T09:53:03.933329+00:00,office@jacobjewelry.net,Jacob's Jewelry,sent,html
+2026-12-01T09:53:05.432789+00:00,info@jadejewellers.co.uk,Jade Wedding Rings UK,sent,html
+2026-12-01T09:53:07.101194+00:00,info@japanhaus.ch,"Japanhaus GASSER & CO. S.A., 3001 Bern/Berne; Gastro-Geschirr, Japanporzella",sent,html
+2026-12-01T09:53:08.821624+00:00,enquiries@jessicamccormack.com,Jessica McCormack UK,sent,html
+2026-12-01T09:53:10.488427+00:00,info@jew9k.com,jew9k.com,sent,html
+2026-12-01T09:53:12.008914+00:00,matt@jewelarc.com,Jewelarc,sent,html
+2026-12-01T09:53:13.499176+00:00,info@jewelcraft.co.com,Jewelcraft,sent,html
+2026-12-01T09:53:15.186057+00:00,sakai@jewel-sakai.com,jewellery-sakai,sent,html
+2026-12-01T09:53:16.697000+00:00,accounting@jewelryprincess.com,jewelryprincess,sent,html
+2026-12-01T09:53:18.366402+00:00,admin@jeweltechinter.com,Jeweltechinter,sent,html
+2026-12-01T09:53:20.012429+00:00,darunee@jewlawilla.com,Jewlawilla,sent,html
+2026-12-01T09:53:21.659632+00:00,jintai@jintaijewelry.com,Jintaijewelry,sent,html
+2026-12-01T09:53:23.176141+00:00,contact@montres-john-nathan.fr,John Nathan,sent,html
+2026-12-01T09:53:24.672032+00:00,prunyu@joliedesigns.com,Jolie Designs,sent,html
+2026-12-01T09:53:26.220359+00:00,info@jonga.one,Jonga Jewels,sent,html
+2026-12-01T09:53:27.755200+00:00,hr1@joonchee.com,Joonchee,sent,html
+2026-12-01T09:53:29.424559+00:00,info@joyeverley.co.uk,Joy Everley,sent,html
+2026-12-01T09:53:30.928417+00:00,info@joyeriagarrote.es,Joyería Relojería Fernando Garrote,sent,html
+2026-12-01T09:53:32.486606+00:00,info@julien-jewelry.com,Julien Jewelry,sent,html
+2026-12-01T09:53:33.967323+00:00,juwelen@haasmann.com,Juwelen Haasmann,sent,html
+2026-12-01T09:53:35.435801+00:00,info@juwelier-dresden.com,Juwelier Heinrich,sent,html
+2026-12-01T09:53:36.929604+00:00,info@juwelierhoffmann.de;altmarkt@juwelierhoffmann.de,Juwelier Hoffmann,sent,html
+2026-12-01T09:53:38.397112+00:00,juwelier@nadler.at,Juwelier Nadler,sent,html
+2026-12-01T09:53:40.119927+00:00,rbrodowsky@t-online.de,Juwelier R. Brodowsky,sent,html
+2026-12-01T09:53:41.603177+00:00,info@trauringe-gaertnerplatz.de,Juwelier Stöckle,sent,html
+2026-12-01T09:53:43.107038+00:00,uhren.juwelen@theuerer.at,Juwelier Theuerer,sent,html
+2026-12-01T09:53:44.783664+00:00,info@juwelier-thielbier.de,Juwelier Thielbier,sent,html
+2026-12-01T09:53:46.276815+00:00,info@jwls-utrecht.nl,JWLS,sent,html
+2026-12-01T09:53:47.769884+00:00,info@karenhandmade.com,Karen Handmade,sent,html
+2026-12-01T09:53:49.282012+00:00,account_ap@karensilverdesign.com,Karen Silver Design,sent,html
+2026-12-01T09:53:50.789698+00:00,info@goldschmied-karlen.ch,Karlen,sent,html
+2026-12-01T09:53:52.446320+00:00,schmuck@schlegelschmuck.de,katja schlegel schmuck - contemporary jewellery · katja schlegel · münchen,sent,html
+2026-12-01T09:53:53.935884+00:00,contact@kavyajewels.com,Kavya Jewels,sent,html
+2026-12-01T09:53:55.607865+00:00,info@kenzagold.com,Kenza Gold,sent,html
+2026-12-01T09:53:57.089364+00:00,sales@kettleclub.co.uk,Kettle Club,sent,html
+2026-12-01T09:53:58.592191+00:00,acc@keygems.net,Key Gems International,sent,html
+2026-12-01T09:54:00.372222+00:00,chiltern.store@kimai.com,Kimai,sent,html
+2026-12-01T09:54:01.874202+00:00,info@kingdomfinejewelry.com,Kingdom Jewelry,sent,html
+2026-12-01T09:54:03.373422+00:00,info@kiranthailand.com,Kiranthailand,sent,html
+2026-12-01T09:54:05.018273+00:00,info@kirumakata.com,KirumaKata,sent,html
+2026-12-01T09:54:14.699657+00:00,contact@klaritylondon.com,KLARITY LONDON,sent,html
+2026-12-01T09:54:16.180356+00:00,mail@kosae.de,KOSAE,sent,html
+2026-12-01T09:54:17.694155+00:00,kourosh@unheatedgems.com,Kourosh,sent,html
+2026-12-01T09:54:19.174470+00:00,info@ks-piercing.com,Ks Piercing,sent,html
+2026-12-01T09:54:20.663171+00:00,info@goldschmiede-kurfuerstin.de,Kurfürstin,sent,html
+2026-12-01T09:54:22.121737+00:00,info@kutter1825.de,Kutter 1825,sent,html
+2026-12-01T09:54:23.621576+00:00,info@kylescollection.com,Kylescollection,sent,html
+2026-12-01T09:54:24.852601+00:00,ronny@köln-gold.de,Köln-Gold by Ronny,failed,"SMTPNotSupported: An address containing non-ASCII characters was provided, but SMTPUTF8 is not supported by this server"
+2026-12-01T09:54:26.565793+00:00,contact@lechoppedormarseille.com,L Echoppe D Or,sent,html
+2026-12-01T09:54:28.246540+00:00,info@lacaramelladoro.com,La Caramella d'Oro,sent,html
+2026-12-01T09:54:30.012619+00:00,contact@la2l.com,LA2L,sent,html
+2026-12-01T09:54:31.528358+00:00,glasgow.store@laingsuk.com,Laings,sent,html
+2026-12-01T09:54:33.029523+00:00,info@lodhagemsgroup.com,Landing Home,sent,html
+2026-12-01T09:54:34.758906+00:00,langes-ufer@t-online.de,Langes & Ufer,sent,html
+2026-12-01T09:54:36.288568+00:00,info@laveradiamond.com,Lavera Diamond,sent,html
+2026-12-01T09:54:37.863853+00:00,schmuck@juwelier-leinfelder.de,Leinfelder,sent,html
+2026-12-01T09:54:39.562454+00:00,lertoramichela@libero.it,Lertora,sent,html
+2026-12-01T09:54:41.082142+00:00,contact@lery.com,Lery,sent,html
+2026-12-01T09:54:42.744607+00:00,info@littleluxuriesmunich.com,Little Luxuries,sent,html
+2026-12-01T09:54:44.333769+00:00,info@lotusgemology.com,Lotus Gemology,sent,html
+2026-12-01T09:54:45.841972+00:00,info@lovenesslee.com,Loveness Lee,sent,html
+2026-12-01T09:54:47.569976+00:00,contact@lyonbijoux.fr,Lyon Bijoux,sent,html
+2026-12-01T09:54:49.055463+00:00,contact@bylea.com,Léa,sent,html
+2026-12-01T09:54:50.539088+00:00,info@macedoniajewelpiercing.com,Macedonia jewels piercing,sent,html
+2026-12-01T09:54:52.092128+00:00,kontakt@mackrodt.com,Mackrodt Schmuck Manufaktur München,sent,html
+2026-12-01T09:54:53.831880+00:00,info@macorinigioielli.it,Macorini Gioielli,sent,html
+2026-12-01T09:54:55.534357+00:00,fred@mouawad.com,Magnificent Jewelry and Watches since 1890,sent,html
+2026-12-01T09:54:57.189172+00:00,contact@maier-joaillier.fr,Maier Joailler,sent,html
+2026-12-01T09:54:58.857877+00:00,info@mailchinastone.com,Mailchinastone,sent,html
+2026-12-01T09:55:00.484574+00:00,sservice8361@birks.com,Maison Birks,sent,html
+2026-12-01T09:55:02.208904+00:00,boutiquelyon@herzo.fr,Maison Romain Herzo,sent,html
+2026-12-01T09:55:03.856799+00:00,sales@mamiyadiamonds.com,Mamiya Jewellery,sent,html
+2026-12-01T09:55:05.583735+00:00,contact@mansano.fr,Mansano,sent,html
+2026-12-01T09:55:07.285648+00:00,paris@marcobicego.com,Marco Bicego,sent,html
+2026-12-01T09:55:09.071528+00:00,info@marialutz.ch,Maria Lutz,sent,html
+2026-12-01T09:55:10.711047+00:00,muenchen@marrying.de,Marrying GmbH,sent,html
+2026-12-01T09:55:12.478810+00:00,mail@martinzuber.de,Martin Zuber,sent,html
+2026-12-01T09:55:14.268303+00:00,info@maryloujewellery.com,Maryloujewellery,sent,html
+2026-12-01T09:55:15.948036+00:00,info@masterintl.com,Masterintl,sent,html
+2026-12-01T09:55:17.745034+00:00,nlefevre@mauboussin.com,Mauboussin,sent,html
+2026-12-01T09:55:19.402441+00:00,info@maxdiamonds.co.uk,Max Diamonds,sent,html
+2026-12-01T09:55:21.223085+00:00,boutique@maximilian.com,Maximilian,sent,html
+2026-12-01T09:55:22.913200+00:00,info@mayamagal.co.uk,Maya Magal London,sent,html
+2026-12-01T09:55:24.437580+00:00,contact@mazetparis.com,Mazet,sent,html
+2026-12-01T09:55:25.919965+00:00,sales@mcdowellsjewellers.com,McDowells - the Happy Ring House,sent,html
+2026-12-01T09:55:27.517588+00:00,info@meezjewelry.vn,Meez Jewelry,sent,html
+2026-12-01T09:55:29.119926+00:00,info@metalurges.com.au,Metal Urges Fine Jewellery & Diamonds,sent,html
+2026-12-01T09:55:30.613606+00:00,info@metallo-nobile.com,Metallo Nobile scuola di oreficeria,sent,html
+2026-12-01T09:55:32.295520+00:00,account@midastouchjewelry.com,Midas Touch Jewelry ( Thailand ),sent,html
+2026-12-01T09:55:34.136263+00:00,checkieieong@mingsongjewellery.com,Mingsongjewellery,sent,html
+2026-12-01T09:55:44.784602+00:00,ronny@köln-gold.de,Köln-Gold by Ronny,failed,"SMTPNotSupported: An address containing non-ASCII characters was provided, but SMTPUTF8 is not supported by this server"
+2026-12-01T09:55:46.314923+00:00,info@mirabilefinejwels.com,Mirabilefinejwels,sent,html
+2026-12-01T09:55:47.949341+00:00,mirma@mail.de,Mirma e.K.,sent,html
+2026-12-01T09:55:49.649788+00:00,shop@missoma.com,Missoma,sent,html
+2026-12-01T09:55:51.367829+00:00,mary@mist.net.au,Mist Jewellery,sent,html
+2026-12-01T09:55:53.017314+00:00,info@modanidiamonds.com,Modani,sent,html
+2026-12-01T09:55:54.536475+00:00,info@moderneves.de,Modern Eves,sent,html
+2026-12-01T09:55:56.281373+00:00,thaigems@mogha.com,Mogha,sent,html
+2026-12-01T09:55:57.748581+00:00,molly@mollyandsons.com,Mollyandsons,sent,html
+2026-12-01T09:55:59.290010+00:00,customercare@monicavinader.com,Monicavinader,sent,html
+2026-12-01T09:56:00.910502+00:00,leeds@montblanc.co.uk,Montblanc Boutique Leeds,sent,html
+2026-12-01T09:56:02.456817+00:00,sales@montpellierjewellers.com,Montpellier Jewellers,sent,html
+2026-12-01T09:56:04.134025+00:00,mail@mvh.berlin,MVH,sent,html
+2026-12-01T09:56:05.863063+00:00,csadmin01@icandidus.com,My Site,sent,html
+2026-12-01T09:56:07.466441+00:00,contact@icandidus.com,My Site,sent,html
+2026-12-01T09:56:09.091004+00:00,accounts@highendcollection.com,Mysite,sent,html
+2026-12-01T09:56:10.609672+00:00,info@mwatches.de,Móric Watches,sent,html
+2026-12-01T09:56:12.463906+00:00,nikunj@nicediam.com,Nice Diam,sent,html
+2026-12-01T09:56:14.105026+00:00,muenchen@niessing.com,Niessing,sent,html
+2026-12-01T09:56:15.719318+00:00,bologna@nove25.net,Nove25,sent,html
+2026-12-01T09:56:17.400577+00:00,rungvit@oldmoon-th.com,Oldmoon Th,sent,html
+2026-12-01T09:56:19.303170+00:00,contact@ordumonde.com,Or du Monde,sent,html
+2026-12-01T09:56:20.949102+00:00,info@webjewels.it,Oreficeria Gioielleria Dogale,sent,html
+2026-12-01T09:56:22.587608+00:00,info@brinkmann.it,Orologi di lusso e gioielli di lusso,sent,html
+2026-12-01T09:56:24.433990+00:00,satoko.hirata@outliok.com,Outliok,sent,html
+2026-12-01T09:56:26.095606+00:00,info@pacificjewellery.ca,Pacific Jewellery,sent,html
+2026-12-01T09:56:27.572153+00:00,pjauckland@partridgejewellers.co.nz,Partridge Jewellers,sent,html
+2026-12-01T09:56:29.210459+00:00,info@patriceparisotto.com,Patrice Parisotto Design,sent,html
+2026-12-01T09:56:31.027250+00:00,info@paulaabril.com,Paula Abril,sent,html
+2026-12-01T09:56:32.888534+00:00,pearl.paris@wanadoo.fr,Pearl International Paris,sent,html
+2026-12-01T09:56:34.451202+00:00,margherita@pellini.it,pellini,sent,html
+2026-12-01T09:56:35.963004+00:00,info@pepperchocolate.com,Pepper chocolate,sent,html
+2026-12-01T09:56:37.792968+00:00,gbijoux@libero.it,Perlaconme Bijoux,sent,html
+2026-12-01T09:56:39.379241+00:00,kontakt@bley-juwelier.de,Peter Bley,sent,html
+2026-12-01T09:56:41.025782+00:00,service@peterpuetz.com,Peter Pütz,sent,html
+2026-12-01T09:56:42.842952+00:00,abidakamar@piercebody.com,Piercebody,sent,html
+2026-12-01T09:56:44.345310+00:00,info@piercercharliescreations.ie,Piercer Charlie's Creations,sent,html
+2026-12-01T09:56:46.017859+00:00,pbdiffusion@pbdiffusion.it,Pierre Bonnet,sent,html
+2026-12-01T09:56:47.650865+00:00,info@pracht.nl,Pracht.nl,sent,html
+2026-12-01T09:56:49.142137+00:00,contact@pjewellers.co.uk,Prestigious Jewellers,sent,html
+2026-12-01T09:56:51.099280+00:00,oh@prologueworld.com,Prologueworld,sent,html
+2026-12-01T09:56:52.617727+00:00,nigol@prologueworld.com,Prologueworld,sent,html
+2026-12-01T09:56:54.129955+00:00,info@punctum-aureum.ch,Punctum Aureum Bern,sent,html
+2026-12-01T09:56:55.762598+00:00,info@punte-juwelier.nl,Punte,sent,html
+2026-12-01T09:56:57.320011+00:00,me@purejee.com,Purejee,sent,html
+2026-12-01T09:56:58.847797+00:00,info@rachelboston.co.uk,Rachel Boston,sent,html
+2026-12-01T09:57:00.541667+00:00,enquiries@rachelscottaccessories.co.uk,Rachel Scott Accessories,sent,html
+2026-12-01T09:57:02.367634+00:00,info@ralphtaut.de,Ralph Taut,sent,html
+2026-12-01T09:57:04.063954+00:00,info@rawpearls.com.au,Raw Pearls,sent,html
+2026-12-01T09:57:05.838152+00:00,reds@redsandco.it,Reds & Co.,sent,html
+2026-12-01T09:57:23.443452+00:00,info@reemjewellery.com,Reemjewellery,sent,html
+2026-12-01T09:57:25.057471+00:00,re@ilcesellatore.it,Reversi,sent,html
+2026-12-01T09:57:26.765452+00:00,asraf@rightgems.com,Right Gems Supplier,sent,html
+2026-12-01T09:57:28.410911+00:00,ask@ringleaders.com.au,Ringleaders,sent,html
+2026-12-01T09:57:30.261949+00:00,muenchen@robbeberking.com,Robbe & Berking,sent,html
+2026-12-01T09:57:31.896046+00:00,customercare@rocca1794.com,Rocca 1794,sent,html
+2026-12-01T09:57:33.588474+00:00,hello@romanticoromanticostudios.com,Romantico Romantico,sent,html
+2026-12-01T09:57:35.414713+00:00,office@juwelier-roneli.at,Roneli,sent,html
+2026-12-01T09:57:36.926857+00:00,diagonal@rosbel.es,Rosbel Joiers,sent,html
+2026-12-01T09:57:38.539930+00:00,rubinia@rubinia.com,Rubinia Gioielli,sent,html
+2026-12-01T09:57:40.208171+00:00,info@ruthtomlinson.com,Ruth Tomlinson,sent,html
+2026-12-01T09:57:41.688544+00:00,contact@revedejade.com,Rêve de Jade,sent,html
+2026-12-01T09:57:43.172460+00:00,info@ruethy.ch,Rüthy Goldschmiede,sent,html
+2026-12-01T09:57:44.646607+00:00,info@sabbadini.com,Sabbadini,sent,html
+2026-12-01T09:57:46.154372+00:00,art@ateliervondensteinen.de,Sabine von den Steinen,sent,html
+2026-12-01T09:57:47.793834+00:00,poonlap.c@safegold.com,Safegold,sent,html
+2026-12-01T09:57:49.435294+00:00,contact@salmonparis.com,Salmon,sent,html
+2026-12-01T09:57:50.895974+00:00,gm.kcd@saraffglobal.com,Saraff Global,sent,html
+2026-12-01T09:57:52.378242+00:00,rotterdam@schaapcitroen.nl,Schaap + Citroen,sent,html
+2026-12-01T09:57:54.018016+00:00,info@schmuck-sibyllekreutz.de,Schmuck-Atlier Sibylle Kreutz,sent,html
+2026-12-01T09:57:55.535263+00:00,kontakt@schmuckgraefin.de,SchmuckGraefin,sent,html
+2026-12-01T09:57:57.003146+00:00,office@schmuckladen.org,SCHMUCKLADEN,sent,html
+2026-12-01T09:57:58.525636+00:00,geschaeft@schmuckwerk-berlin.de,Schmuckwerk Sabine Dubbers,sent,html
+2026-12-01T09:58:00.210419+00:00,contact@scrives.com,Scrives,sent,html
+2026-12-01T09:58:01.713911+00:00,shailesh@sgoldi.com,Sgoldi,sent,html
+2026-12-01T09:58:03.360030+00:00,edinburgh@sheilafleet.com,Sheila Fleet,sent,html
+2026-12-01T09:58:05.350449+00:00,info@shininggold.com,Shininggold,sent,html
+2026-12-01T09:58:06.890276+00:00,shree@shreejidiamond.com,Shreeji Diamonds,sent,html
+2026-12-01T09:58:08.409882+00:00,siebel182@siebeljuweliers.nl,Siebel,sent,html
+2026-12-01T09:58:10.044173+00:00,info@siegfrieddebuck.be,Siegfried De Buck,sent,html
+2026-12-01T09:58:11.554016+00:00,pimpon@doisilver-factory.com,SILVER BY DOI SILVER -เครื่องเงิน เครื่องเงินแท้ เครื่องเงินสวย เครื่องเงินน่าน,sent,html
+2026-12-01T09:58:13.046836+00:00,info@silverlotus.co,Silver Lotus,sent,html
+2026-12-01T09:58:14.583357+00:00,bhcthai@bhcdiamonds.com,"Since 1970 Earth Minded, Natural Polish Diamonds, Melee",sent,html
+2026-12-01T09:58:16.110969+00:00,kontakt@sio-due.de,SIO DUE,sent,html
+2026-12-01T09:58:17.889531+00:00,koon@sirustanya.com,Sirustanya -,sent,html
+2026-12-01T09:58:19.391385+00:00,boutique@messikalyon.com,Site Officiel Messika,sent,html
+2026-12-01T09:58:21.015002+00:00,info@skyjuwelier.nl,Sky Juwelier,sent,html
+2026-12-01T09:58:22.517787+00:00,info@sluijsmans.eu,Sluijsmans,sent,html
+2026-12-01T09:58:24.203251+00:00,mail@sonjabischur.com,Sonja Bischur,sent,html
+2026-12-01T09:58:25.751248+00:00,eshop@sophiedagon.com,Sophie d'Agon,sent,html
+2026-12-01T09:58:27.404920+00:00,createurs@souslespaves.ch,Sous les Pavés,sent,html
+2026-12-01T09:58:28.929195+00:00,info@bijouxstadelmann.ch,Stadelmann,sent,html
+2026-12-01T09:58:30.565357+00:00,stef_pauli@bluewin.ch,Stefan Pauli,sent,html
+2026-12-01T09:58:32.021728+00:00,info@steindiamonds.com,Stein Diamonds,sent,html
+2026-12-01T09:58:33.708152+00:00,info@stephenwebster.com,Stephen Webster,sent,html
+2026-12-01T09:58:35.386514+00:00,sales@stevenstone.co.uk,Stevenstone,sent,html
+2026-12-01T09:58:36.995725+00:00,info@stijlbyamilcar.nl,STIJL by Amilcar,sent,html
+2026-12-01T09:58:38.486298+00:00,shop@stonechatjewellers.ie,Stonechat,sent,html
+2026-12-01T09:58:40.294610+00:00,admin@stonesdiamonds.com,Stones Diamonds,sent,html
+2026-12-01T09:58:41.814121+00:00,info@staehli-goldschmied.ch,Stähli,sent,html
+2026-12-01T09:58:43.402935+00:00,service@sucre-jewelry.de,Sucre - Fine jewelry,sent,html
+2026-12-01T09:58:45.063071+00:00,info@susgoudsmeden.nl,Sus Goudsmeden,sent,html
+2026-12-01T09:58:46.719780+00:00,samir@sukhadiagroup.com,"Swadi Stit Co., Ltd",sent,html
+2026-12-01T09:58:48.378002+00:00,kontakt@sevigne.de,SÉVIGNÉ,sent,html
+2026-12-01T09:58:50.001185+00:00,sales@tairus.com,Tairus,sent,html
+2026-12-01T09:58:51.488605+00:00,templier.lyon@wanadoo.fr,Templier,sent,html
+2026-12-01T09:58:52.970729+00:00,tjm@thaijewelrymfr.com,THAI JEWELRY MFR,sent,html
+2026-12-01T09:58:54.656543+00:00,info@thaigemcentregroup.com,Thaigemcentregroup,sent,html
+2026-12-01T09:58:56.153627+00:00,marketing@thailink2012.com,Thailink 2012 International,sent,html
+2026-12-01T09:58:57.691442+00:00,thaisilp@thaisilpjewel.com,Thaisilpjewel,sent,html
+2026-12-01T09:59:13.732226+00:00,info@thecollectivedublin.ie,The Collective,sent,html
+2026-12-01T09:59:15.251486+00:00,info@thegreatfroglondon.com,The Great Frog London,sent,html
+2026-12-01T09:59:16.918566+00:00,brussel@the-house.be,The House,sent,html
+2026-12-01T09:59:18.429919+00:00,info@ojco.com.au,The Online Jewellery Company (OJCo),sent,html
+2026-12-01T09:59:20.245684+00:00,shop@the-urbanista.com,The Urbanista,sent,html
+2026-12-01T09:59:21.927629+00:00,info@theloniousjewels.com,Thelonious,sent,html
+2026-12-01T09:59:23.632257+00:00,customerservice@theofennell.com,Theo Fennell,sent,html
+2026-12-01T09:59:25.314148+00:00,export@thompson-brothers.com,Thompson Brothers,sent,html
+2026-12-01T09:59:27.023029+00:00,joaillerie@tiaramilo.com,Tiara Milo,sent,html
+2026-12-01T09:59:28.493903+00:00,delphinebedos@wanadoo.fr,Tilly,sent,html
+2026-12-01T09:59:30.152642+00:00,info@tillysveaas.co.uk,Tilly Sveaas,sent,html
+2026-12-01T09:59:31.631607+00:00,sales@timelesstreasureco.ltd,Timelesstreasureco,sent,html
+2026-12-01T09:59:33.249727+00:00,info@tomfoolerylondon.co.uk,Tomfoolerylondon,sent,html
+2026-12-01T09:59:34.752540+00:00,info@topjewellery.co.uk,Top Jewellery UK,sent,html
+2026-12-01T09:59:36.285336+00:00,info@totstotweens.ie,Tots to Tweens,sent,html
+2026-12-01T09:59:37.935081+00:00,lyoncentre@philippetournaire.com,Tournaire,sent,html
+2026-12-01T09:59:39.690050+00:00,muenchen@trauringschmiede.de,Trauring Schmiede,sent,html
+2026-12-01T09:59:41.207155+00:00,info@trucchiorologeria.it,Trucchi Orologeria,sent,html
+2026-12-01T09:59:42.742289+00:00,info@trudi-chevre.ch,Trudi Chèvre,sent,html
+2026-12-01T09:59:44.267645+00:00,info@tukadu.com,TUKADU Jewellery,sent,html
+2026-12-01T09:59:45.771415+00:00,sales@tulja.co.uk,Tulja Jewellers,sent,html
+2026-12-01T09:59:47.419673+00:00,william@twakgems.eu,TWAK Gems,sent,html
+2026-12-01T09:59:48.952453+00:00,contact@ugo-cesare.com,Ugo Cesare,sent,html
+2026-12-01T09:59:50.615482+00:00,info@uhren-shop.ch,UHREN-shop.ch,sent,html
+2026-12-01T09:59:52.407747+00:00,barcelona@unode50.com,Uno de 50,sent,html
+2026-12-01T09:59:54.077253+00:00,commerce@cdsgems.com,Untitled Document,sent,html
+2026-12-01T09:59:55.632058+00:00,info@cdsgems.com,Untitled Document,sent,html
+2026-12-01T09:59:57.272297+00:00,info@grebe-schmuck.de,Uwe Grebe,sent,html
+2026-12-01T09:59:58.801391+00:00,mail@goudsmederijvanbruggen.nl,Van Bruggen,sent,html
+2026-12-01T10:00:00.425689+00:00,vanitamilano@libero.it,Vanità,sent,html
+2026-12-01T10:00:02.218884+00:00,info@vazon.es,Vazón,sent,html
+2026-12-01T10:00:03.960437+00:00,info@raiwingems.com,Verification,sent,html
+2026-12-01T10:00:05.825282+00:00,milano@vhernier.it,Vhernier,sent,html
+2026-12-01T10:00:07.569471+00:00,info@violetaizquierdojewellery.com,Violeta Izquierdo,sent,html
+2026-12-01T10:00:09.329332+00:00,venkat@anjudiamonds.com,Web Hosting by InMotion Hosting,sent,html
+2026-12-01T10:00:11.022640+00:00,bern@carat.ch,Wedding Carat,sent,html
+2026-12-01T10:00:12.945519+00:00,infobk@gemporium.net,"Wholesale Ruby, Sapphire, Emerald and other fine cut gemstones by Gandhi in Cali",sent,html
+2026-12-01T10:00:14.628928+00:00,suchada@elf925.com,Wholesale Sterling Silver Jewelry Manufacturer in Thailand,sent,html
+2026-12-01T10:00:16.618221+00:00,jasper@elf925.com,Wholesale Sterling Silver Jewelry Manufacturer in Thailand,sent,html
+2026-12-01T10:00:18.335168+00:00,info@williamcheshire.com,Williamcheshire,sent,html
+2026-12-01T10:00:20.083553+00:00,info@juwelier-wirnshofer.de,Wirnshofer,sent,html
+2026-12-01T10:00:22.203760+00:00,info@wirtz-cologne.de,Wirtz,sent,html
+2026-12-01T10:00:23.980319+00:00,info@wolfandmoon.com,Wolfandmoon,sent,html
+2026-12-01T10:00:25.633725+00:00,studio@wrightandteague.com,Wright & Teague,sent,html
+2026-12-01T10:00:27.450137+00:00,wolf@d4uweb.com,www.d4uweb.com,sent,html
+2026-12-01T10:00:29.228834+00:00,info@wyattjewellery.com,Wyattjewellery,sent,html
+2026-12-01T10:00:31.106313+00:00,enquires@youngsjewellers.co.nz,Youngs Jewellers,sent,html
+2026-12-01T10:00:33.087718+00:00,info@yurikogioielli.com,Yuriko,sent,html
+2026-12-01T10:00:35.111921+00:00,info@yuthog-mineralien.ch,Yuthog,sent,html
+2026-12-01T10:00:36.721947+00:00,info@yvans.be,Yvan's,sent,html
+2026-12-01T10:00:38.560136+00:00,info@zabarjadjewelry.com,Zabarjad Jewelry Gold Souq,sent,html
+2026-12-01T10:00:40.391707+00:00,elena.tognasso@libero.it,Zen gioielli,sent,html
+2026-12-01T10:00:42.222063+00:00,info@zigerli-iff.ch,Zigerli+Iff,sent,html
+2026-12-01T10:00:43.933897+00:00,kae@zultgems.com,Zultanite,sent,html
+2026-12-01T10:00:45.572100+00:00,zuzana@zuzanajewellery.com,Zuzanajewellery,sent,html
+2026-12-01T10:00:47.340962+00:00,info@cassoutojewels.com,קסוטו,sent,html
+2026-12-01T10:00:49.145886+00:00,hiran@gloriousdiamonds.net,เพชรแท้ ราคาถูก 100% พร้อม GIA,sent,html
+2026-12-01T10:00:50.960429+00:00,sales@ddgems.com,九游j9官方网页版入口-九游(中国),sent,html
+2026-12-01T10:00:52.680833+00:00,export@hsinyigems.com,"新藝寶石亞洲最大的鋯石,人造寶石的生產製造和批發商",sent,html
+2026-12-01T10:00:54.477725+00:00,chingng@chowtaifook.com,首頁,sent,html
