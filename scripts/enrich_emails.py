@@ -45,7 +45,8 @@ JUNK_EMAIL = re.compile(
     r"squarespace|godaddy|wordpress\.com|noreply|no-reply|donotreply|"
     r"hostmaster@|postmaster@|webmaster@|privacy@|legal@|abuse@|"
     r"support@wix|users\.wix|myshopify|"
-    r"^xxx@|^test@|@xxx\.|placeholder|noreply@|no_reply)",
+    r"^xxx@|^test@|@xxx\.|placeholder|noreply@|no_reply|"
+    r"example@mysite|email@example|you@|name@|user@domain)",
     re.I,
 )
 PREFERRED_LOCAL = (
