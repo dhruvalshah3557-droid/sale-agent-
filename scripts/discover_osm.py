@@ -557,6 +557,7 @@ JUNK_WORDS = [
     "gifts center", "gift centre", "hussein", "eye candy", "jovial",
     "apprais", "engrav", "costume", "watch repair", "tattoo", "salon",
     "spa", "restaurant", "hotel", "casino", "trade-in", "cash for gold",
+    "residence", "residences", "condo", "apartment", "booking",
 ]
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
@@ -576,6 +577,12 @@ def overpass_query(bbox: tuple[float, float, float, float]) -> str:
   way["craft"="jeweller"]({box});
   node["shop"="gold"]({box});
   way["shop"="gold"]({box});
+  node["shop"="gems"]({box});
+  way["shop"="gems"]({box});
+  node["craft"="goldsmith"]({box});
+  way["craft"="goldsmith"]({box});
+  node["shop"="pawnbroker"]({box});
+  way["shop"="pawnbroker"]({box});
 );
 out center tags;
 """
@@ -586,6 +593,8 @@ MIRRORS = [
     "https://overpass.kumi.systems/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.osm.ch/api/interpreter",
+    "https://lz4.overpass-api.de/api/interpreter",
 ]
 HEADERS = {"User-Agent": "ColourDiam-prospect-research/1.0 (sales@colourdiam.com)"}
 
@@ -630,7 +639,9 @@ def is_chain(name: str) -> bool:
 
 def is_jeweller(name: str, tags: dict) -> bool:
     """Keep jewellery shops; drop pure watch dealers and unrelated brands."""
-    if tags.get("shop") == "jewelry":
+    shop = tags.get("shop") or ""
+    craft = tags.get("craft") or ""
+    if shop in {"jewelry", "gems", "gold"} or craft in {"jeweller", "goldsmith"}:
         return True
     low = name.lower()
     return any(w in low for w in JEWELLER_WORDS)
@@ -745,6 +756,10 @@ ISO_AREAS: dict[str, str] = {
     "US": "United States",
     "HK": "Hong Kong",
     "TH": "Thailand",
+    "GB": "United Kingdom",
+    "AE": "United Arab Emirates",
+    "SG": "Singapore",
+    "IN": "India",
 }
 
 

@@ -51,10 +51,10 @@ jobs:
 
       - name: Send (300/day)
         env:
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          BREVO_SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          BREVO_SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          BREVO_SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          BREVO_SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           IMAP_HOST: ${{ secrets.IMAP_HOST }}
           IMAP_PORT: ${{ secrets.IMAP_PORT }}
           IMAP_USERNAME: ${{ secrets.IMAP_USERNAME }}
@@ -63,6 +63,7 @@ jobs:
           EXTRA=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
           PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py \
+            --via brevo \
             --limit "${{ github.event.inputs.limit || 300 }}" \
             --daily-cap 300 $EXTRA
 

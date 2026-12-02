@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour Diam CRM</title>
+<style>
+:root {
+  --ink: #1a1a1a;
+  --gold: #b8935a;
+  --gold-dim: #8c6d3f;
+  --cream: #f4f1ec;
+  --paper: #fbf8f3;
+  --line: #e7e1d6;
+  --mute: #7a7368;
+  --ok: #3d6b4f;
+  --warn: #9a5b2a;
+  --bad: #8a3a32;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+.shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+nav {
+  background: var(--ink);
+  color: #f4f1ec;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.brand {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 15px;
+  text-align: center;
+  padding: 8px 0 4px;
+}
+.brand-sub {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 28px;
+}
+nav button {
+  background: transparent;
+  border: 0;
+  color: #d8d0c4;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 13px;
+  letter-spacing: .4px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+nav button:hover, nav button.active { background: #2a2a2a; color: #fff; }
+nav button.active { border-left: 2px solid var(--gold); padding-left: 10px; }
+.badge-pause {
+  margin-top: auto;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid #3a3328;
+  padding: 10px;
+  text-align: center;
+}
+main { padding: 28px 32px 48px; overflow: auto; }
+h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 28px;
+  margin: 0 0 6px;
+}
+.lede { color: var(--mute); font-size: 13px; margin: 0 0 24px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+}
+.card .n { font-family: Georgia, serif; font-size: 28px; }
+.card .l { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-top: 6px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+input, select, textarea {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+}
+textarea { width: 100%; min-height: 180px; font-family: Georgia, serif; line-height: 1.5; }
+button.act, a.act {
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  padding: 8px 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button.ghost { background: transparent; border: 1px solid var(--ink); color: var(--ink); }
+button.gold { background: var(--gold); color: #fff; }
+button.bad { background: var(--bad); }
+table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 13px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+tr:hover td { background: var(--paper); }
+.click { cursor: pointer; }
+.score { font-family: Georgia, serif; }
+.pill {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  color: var(--mute);
+}
+.pill.ok { color: var(--ok); border-color: #c9ddd0; }
+.pill.warn { color: var(--warn); border-color: #ead3bc; }
+.pill.bad { color: var(--bad); border-color: #e4c7c4; }
+.drawer {
+  position: fixed; top: 0; right: 0; width: min(560px, 100%); height: 100%;
+  background: var(--white); border-left: 1px solid var(--line);
+  padding: 24px; overflow: auto; box-shadow: -12px 0 40px rgba(0,0,0,.08);
+  display: none;
+}
+.drawer.open { display: block; }
+.muted { color: var(--mute); font-size: 13px; }
+.preview {
+  border: 1px solid var(--line);
+  background: var(--cream);
+  min-height: 280px;
+  width: 100%;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+ul.plain { padding-left: 18px; line-height: 1.7; }
+.hidden { display: none; }
+.pager { margin-top: 12px; display: flex; gap: 8px; align-items: center; font-size: 13px; }
+@media (max-width: 860px) {
+  .shell { grid-template-columns: 1fr; }
+  nav { flex-direction: row; flex-wrap: wrap; }
+  .brand-sub, .badge-pause { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav>
+    <div class="brand">Colour Diam</div>
+    <div class="brand-sub">Trade CRM</div>
+    <button class="active" data-view="overview">Overview</button>
+    <button data-view="prospects">Prospects</button>
+    <button data-view="qualify">Qualification</button>
+    <button data-view="approval">Approval desk</button>
+    <button data-view="sent">Sent log</button>
+    <button data-view="discovery">Discovery</button>
+    <button data-view="activity">Activity</button>
+    <button data-view="suppress">Suppressions</button>
+    <button data-view="rules">Sending rules</button>
+    <div class="badge-pause">Sending paused<br>approval only</div>
+  </nav>
+  <main id="main"></main>
+</div>
+<div class="drawer" id="drawer"></div>
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+let state = { view: "overview", page: 1, q: "", country: "", status: "", min_score: 0 };
+
+function pill(status) {
+  const warn = ["failed","pending","drafted"].includes(status);
+  const bad = ["rejected","suppressed"].includes(status);
+  const ok = ["sent","approved","qualified"].includes(status);
+  const cls = ok ? "ok" : bad ? "bad" : warn ? "warn" : "";
+  return `<span class="pill ${cls}">${status || "new"}</span>`;
+}
+
+async function api(path, opts) {
+  const r = await fetch(path, Object.assign({ headers: { "Content-Type": "application/json" } }, opts));
+  return r.json();
+}
+
+function navTo(view) {
+  state.view = view;
+  state.page = 1;
+  $$("nav button").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  render();
+}
+
+$$("nav button").forEach(b => b.addEventListener("click", () => navTo(b.dataset.view)));
+
+async function render() {
+  const v = state.view;
+  if (v === "overview") return overview();
+  if (v === "prospects") return prospects();
+  if (v === "qualify") return qualify();
+  if (v === "approval") return approval();
+  if (v === "sent") return sent();
+  if (v === "discovery") return discovery();
+  if (v === "activity") return activity();
+  if (v === "suppress") return suppress();
+  if (v === "rules") return rules();
+}
+
+async function overview() {
+  const s = await api("/api/stats");
+  $("#main").innerHTML = `
+    <h1>Overview</h1>
+    <p class="lede">Colour Diam trade CRM. Nothing leaves this desk until you approve it.</p>
+    <div class="cards">
+      <div class="card"><div class="n">${s.prospects}</div><div class="l">Prospects</div></div>
+      <div class="card"><div class="n">${s.with_email}</div><div class="l">Published emails</div></div>
+      <div class="card"><div class="n">${s.qualified}</div><div class="l">Qualified</div></div>
+      <div class="card"><div class="n">${s.drafts_pending}</div><div class="l">Awaiting review</div></div>
+      <div class="card"><div class="n">${s.drafts_approved}</div><div class="l">Approved</div></div>
+      <div class="card"><div class="n">${s.sent}</div><div class="l">Sent from CRM</div></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>By country</h3>
+        <table><thead><tr><th>Country</th><th>Count</th></tr></thead>
+        <tbody>${(s.by_country||[]).map(r => `<tr><td>${r.country}</td><td>${r.n}</td></tr>`).join("")}</tbody></table>
+      </div>
+      <div>
+        <h3>By status</h3>
+        <table><thead><tr><th>Status</th><th>Count</th></tr></thead>
+        <tbody>${(s.by_status||[]).map(r => `<tr><td>${pill(r.status)}</td><td>${r.n}</td></tr>`).join("")}</tbody></table>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:24px">Sending mode: ${s.sending}. Historic Gmail/Brevo sends live in the sheet send_state; new mail only goes after Approval desk.</p>
+  `;
+}
+
+function filters() {
+  return `
+    <div class="toolbar">
+      <input id="q" placeholder="Search company, email, city" value="${state.q||""}">
+      <input id="country" placeholder="Country" value="${state.country||""}">
+      <select id="status">
+        <option value="">Any status</option>
+        ${["new","qualified","drafted","approved","rejected","sent","failed","suppressed"].map(s =>
+          `<option ${state.status===s?"selected":""}>${s}</option>`).join("")}
+      </select>
+      <input id="min_score" type="number" min="0" max="100" placeholder="Min score" value="${state.min_score||""}" style="width:110px">
+      <button class="act" id="go">Filter</button>
+    </div>`;
+}
+
+function bindFilters(reload) {
+  $("#go").onclick = () => {
+    state.q = $("#q").value.trim();
+    state.country = $("#country").value.trim();
+    state.status = $("#status").value;
+    state.min_score = parseInt($("#min_score").value || "0", 10);
+    state.page = 1;
+    reload();
+  };
+}
+
+async function prospects() {
+  const qs = new URLSearchParams({
+    q: state.q||"", country: state.country||"", status: state.status||"",
+    min_score: String(state.min_score||0), page: String(state.page), page_size: "40"
+  });
+  const data = await api("/api/prospects?" + qs);
+  $("#main").innerHTML = `
+    <h1>Prospects</h1>
+    <p class="lede">${data.total} trade records. Click a row to open the file.</p>
+    ${filters()}
+    <table>
+      <thead><tr><th>Company</th><th>Market</th><th>Email</th><th>Score</th><th>Status</th></tr></thead>
+      <tbody>
+        ${data.rows.map(r => `<tr class="click" data-id="${r.id}">
+          <td>${r.company_name}<div class="muted">${r.category||""}</div></td>
+          <td>${r.city || ""} ${r.country||""}</td>
+          <td>${r.email || "<span class='muted'>unpublished</span>"}</td>
+          <td class="score">${r.score}</td>
+          <td>${pill(r.status)}</td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+    <div class="pager">
+      <button class="act ghost" id="prev">Prev</button>
+      <span>Page ${data.page} · ${data.total} rows</span>
+      <button class="act ghost" id="next">Next</button>
+    </div>`;
+  bindFilters(prospects);
+  $$("tr.click").forEach(tr => tr.onclick = () => openProspect(+tr.dataset.id));
+  $("#prev").onclick = () => { state.page = Math.max(1, state.page-1); prospects(); };
+  $("#next").onclick = () => { state.page += 1; prospects(); };
+}
+
+async function qualify() {
+  const qs = new URLSearchParams({ min_score: "55", has_email: "yes", page: String(state.page), page_size: "40" });
+  const data = await api("/api/prospects?" + qs);
+  $("#main").innerHTML = `
+    <h1>Qualification</h1>
+    <p class="lede">Score 55+ with a published email. Drafts use the approved intro template. Nothing sends from here.</p>
+    <table>
+      <thead><tr><th>Company</th><th>Score</th><th>Why</th><th></th></tr></thead>
+      <tbody>
+        ${data.rows.map(r => `<tr>
+          <td class="click" data-id="${r.id}">${r.company_name}<div class="muted">${r.country} · ${r.email}</div></td>
+          <td class="score">${r.score}</td>
+          <td class="muted">${r.score_reason||""}</td>
+          <td><button class="act gold draft" data-id="${r.id}">Draft intro</button></td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+    <div class="pager"><button class="act ghost" id="prev">Prev</button><span>Page ${data.page}</span><button class="act ghost" id="next">Next</button></div>`;
+  $$("td.click").forEach(td => td.onclick = () => openProspect(+td.dataset.id));
+  $$("button.draft").forEach(b => b.onclick = async (e) => {
+    e.stopPropagation();
+    const r = await api(`/api/prospects/${b.dataset.id}/draft`, { method: "POST" });
+    if (r.error) { alert(r.error); return; }
+    navTo("approval");
+  });
+  $("#prev").onclick = () => { state.page = Math.max(1, state.page-1); qualify(); };
+  $("#next").onclick = () => { state.page += 1; qualify(); };
+}
+
+async function approval() {
+  const data = await api("/api/drafts?status=pending");
+  const approved = await api("/api/drafts?status=approved");
+  $("#main").innerHTML = `
+    <h1>Approval desk</h1>
+    <p class="lede">Read, edit, approve or reject. Approved drafts wait here until you run <code>python -m crm.send_approved</code>. This page never sends.</p>
+    <h3>Pending (${data.total})</h3>
+    ${draftTable(data.rows, true)}
+    <h3>Approved, not sent (${approved.total})</h3>
+    ${draftTable(approved.rows, false)}`;
+  bindDraftActions();
+}
+
+function draftTable(rows, pending) {
+  if (!rows.length) return `<p class="muted">None.</p>`;
+  return `<table><thead><tr><th>Company</th><th>To</th><th>Subject</th><th></th></tr></thead><tbody>
+    ${rows.map(r => `<tr>
+      <td>${r.company_name}<div class="muted">score ${r.score} · ${r.country||""}</div></td>
+      <td>${r.email||""}</td>
+      <td>${r.subject}</td>
+      <td>
+        <button class="act ghost open-draft" data-id="${r.id}">Review</button>
+        ${pending ? `<button class="act gold approve" data-id="${r.id}">Approve</button>
+                     <button class="act bad reject" data-id="${r.id}">Reject</button>` : ""}
+      </td>
+    </tr>`).join("")}
+  </tbody></table>`;
+}
+
+function bindDraftActions() {
+  $$(".approve").forEach(b => b.onclick = async () => {
+    const r = await api(`/api/drafts/${b.dataset.id}/approve`, { method: "POST" });
+    if (r.error) alert(r.error); else approval();
+  });
+  $$(".reject").forEach(b => b.onclick = async () => {
+    const r = await api(`/api/drafts/${b.dataset.id}/reject`, { method: "POST" });
+    if (r.error) alert(r.error); else approval();
+  });
+  $$(".open-draft").forEach(b => b.onclick = () => openDraft(+b.dataset.id));
+}
+
+async function openDraft(id) {
+  const d = await api("/api/drafts/" + id);
+  const drawer = $("#drawer");
+  drawer.classList.add("open");
+  drawer.innerHTML = `
+    <button class="act ghost" id="close">Close</button>
+    <h2 style="font-family:Georgia,serif;font-weight:normal">${d.company_name}</h2>
+    <p class="muted">${d.email} · ${d.country || ""} · score ${d.score}</p>
+    <p class="muted">${d.compliance || ""}</p>
+    <label>Subject</label>
+    <input id="subj" style="width:100%;margin:6px 0 12px" value="${d.subject.replace(/"/g,"&quot;")}">
+    <label>Plain text</label>
+    <textarea id="bodyt">${d.body_text}</textarea>
+    <div class="toolbar" style="margin-top:12px">
+      <button class="act" id="save">Save edits</button>
+      <button class="act gold" id="appr">Approve</button>
+      <button class="act bad" id="rej">Reject</button>
+    </div>
+    <p class="muted">HTML preview</p>
+    <iframe class="preview" srcdoc="${d.body_html.replace(/"/g,"&quot;")}"></iframe>`;
+  $("#close").onclick = () => drawer.classList.remove("open");
+  $("#save").onclick = async () => {
+    await api(`/api/drafts/${id}/edit`, { method: "POST", body: JSON.stringify({
+      subject: $("#subj").value, body_text: $("#bodyt").value
+    })});
+    openDraft(id);
+  };
+  $("#appr").onclick = async () => {
+    const r = await api(`/api/drafts/${id}/approve`, { method: "POST" });
+    if (r.error) alert(r.error); else { drawer.classList.remove("open"); approval(); }
+  };
+  $("#rej").onclick = async () => {
+    await api(`/api/drafts/${id}/reject`, { method: "POST" });
+    drawer.classList.remove("open"); approval();
+  };
+}
+
+async function openProspect(id) {
+  const p = await api("/api/prospects/" + id);
+  const drawer = $("#drawer");
+  drawer.classList.add("open");
+  drawer.innerHTML = `
+    <button class="act ghost" id="close">Close</button>
+    <h2 style="font-family:Georgia,serif;font-weight:normal">${p.company_name}</h2>
+    <p>${pill(p.status)} <span class="score">score ${p.score}</span></p>
+    <p class="muted">${p.score_reason||""}</p>
+    <p>${p.person_name||""}<br>${p.email || "no published email"}<br>${p.phone||""}<br>
+       ${p.website ? `<a href="${p.website}" target="_blank">${p.website}</a>` : ""}<br>
+       ${p.city||""} ${p.country||""}<br>${p.address||""}</p>
+    <p class="muted">Source: ${p.source||""}</p>
+    <div class="toolbar">
+      <button class="act gold" id="draft">Draft intro</button>
+      <button class="act ghost" id="rescore">Rescore</button>
+    </div>
+    <h3>Notes</h3>
+    ${(p.notes_list||[]).map(n => `<p class="muted">${n.created_at}: ${n.body}</p>`).join("") || "<p class='muted'>None.</p>"}
+    <textarea id="note" placeholder="Add a note"></textarea>
+    <button class="act" id="savenote">Save note</button>
+    <h3>Drafts</h3>
+    ${(p.drafts||[]).map(d => `<p>${pill(d.status)} ${d.subject} <button class="act ghost open-draft" data-id="${d.id}">Open</button></p>`).join("") || "<p class='muted'>None.</p>"}`;
+  $("#close").onclick = () => drawer.classList.remove("open");
+  $("#draft").onclick = async () => {
+    const r = await api(`/api/prospects/${id}/draft`, { method: "POST" });
+    if (r.error) alert(r.error); else navTo("approval");
+  };
+  $("#rescore").onclick = async () => { await api(`/api/prospects/${id}/rescore`, { method: "POST" }); openProspect(id); };
+  $("#savenote").onclick = async () => {
+    await api(`/api/prospects/${id}/note`, { method: "POST", body: JSON.stringify({ body: $("#note").value })});
+    openProspect(id);
+  };
+  $$(".open-draft", drawer).forEach(b => b.onclick = () => openDraft(+b.dataset.id));
+}
+
+async function sent() {
+  const data = await api("/api/sends");
+  $("#main").innerHTML = `
+    <h1>Sent log</h1>
+    <p class="lede">Only CRM-approved sends. Historic blast records stay in data/send_state.csv.</p>
+    <table><thead><tr><th>When</th><th>Company</th><th>Email</th><th>Status</th><th>Note</th></tr></thead>
+    <tbody>${data.rows.map(r => `<tr>
+      <td>${r.sent_at||""}</td><td>${r.company_name}</td><td>${r.email}</td>
+      <td>${pill(r.status)}</td><td class="muted">${r.note||""}</td>
+    </tr>`).join("") || `<tr><td colspan="5" class="muted">No CRM sends yet.</td></tr>`}</tbody></table>`;
+}
+
+async function discovery() {
+  const d = await api("/api/discovery");
+  $("#main").innerHTML = `
+    <h1>Discovery</h1>
+    <p class="lede">${d.rule}</p>
+    <table><thead><tr><th>Source</th><th>Script</th><th>Status</th></tr></thead>
+    <tbody>${d.sources.map(s => `<tr><td>${s.name}</td><td><code>${s.script}</code></td><td>${s.status}</td></tr>`).join("")}</tbody></table>
+    <h3>Do not use</h3>
+    <ul class="plain">${d.blocked.map(x => `<li>${x}</li>`).join("")}</ul>
+    <button class="act" id="imp">Re-import sheet into CRM</button>
+    <p class="muted" id="impmsg"></p>`;
+  $("#imp").onclick = async () => {
+    const r = await api("/api/import", { method: "POST" });
+    $("#impmsg").textContent = `Inserted ${r.inserted}, skipped ${r.skipped}, total ${r.total}.`;
+  };
+}
+
+async function activity() {
+  const d = await api("/api/activity");
+  $("#main").innerHTML = `
+    <h1>Activity</h1>
+    <table><thead><tr><th>When</th><th>Kind</th><th>Message</th></tr></thead>
+    <tbody>${d.rows.map(r => `<tr><td>${r.created_at}</td><td>${r.kind}</td><td>${r.message}</td></tr>`).join("")}</tbody></table>`;
+}
+
+async function suppress() {
+  $("#main").innerHTML = `
+    <h1>Suppressions</h1>
+    <p class="lede">Unsubscribe and do-not-contact. These addresses never receive a CRM send.</p>
+    <div class="toolbar">
+      <input id="em" placeholder="email@studio.com">
+      <input id="why" placeholder="reason" value="unsubscribe">
+      <button class="act" id="add">Add</button>
+    </div>
+    <p class="muted" id="msg"></p>`;
+  $("#add").onclick = async () => {
+    const r = await api("/api/suppress", { method: "POST", body: JSON.stringify({
+      email: $("#em").value, reason: $("#why").value
+    })});
+    $("#msg").textContent = r.ok ? "Recorded." : "Could not save.";
+  };
+}
+
+function rules() {
+  $("#main").innerHTML = `
+    <h1>Sending rules</h1>
+    <ul class="plain">
+      <li>Approval only. The dashboard never sends mail.</li>
+      <li>After approve, run <code>python -m crm.send_approved --via gmail --pause 45 --dry-run</code> then drop <code>--dry-run</code>.</li>
+      <li>From marketing@colourdiam.com. Wave 1 intro template only.</li>
+      <li>Greeting: published first name, else person-like local-part, else Dear Company team.</li>
+      <li>Skip free-provider inboxes after Gmail 550 5.7.1. Custom domains, 45s pause.</li>
+      <li>Stop the batch on UnsolicitedMessageError / 5.7.1.</li>
+      <li>IMAP copy into Sent. Never SMTP BCC.</li>
+      <li>Do not invent emails, prices, stones or testimonials.</li>
+      <li>Singapore unsolicited mail: subject starts with &lt;ADV&gt;.</li>
+    </ul>`;
+}
+
+render();
+</script>
+</body>
+</html>

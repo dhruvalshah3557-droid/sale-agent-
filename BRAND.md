@@ -103,11 +103,30 @@ exclamation marks. Speak to a fellow professional who knows stones.
 - Sender identity: Colour Diam team, marketing@colourdiam.com (the
   sending address for all email marketing; sales@colourdiam.com remains the
   general sales inbox)
-- Provider: smtp via Brevo (smtp-relay.brevo.com:587, login
-  c60b56001@smtp-brevo.com). From header is marketing@colourdiam.com.
-  This host IP 8.215.86.73 is on the Brevo authorised-IP list. SMTP key lives
-  in `.env` as SMTP_PASSWORD (xsmtpsib-). Keep this account; it is the live
-  sending pipe.
+- Two sending pipes, same From (marketing@colourdiam.com), shared
+  `data/send_state.csv` so nobody is emailed twice:
+  1. Google Workspace SMTP (`smtp.gmail.com:587`, login
+     marketing@colourdiam.com, app password in `.env` SMTP_PASSWORD). IMAP
+     copies go to Gmail Sent (`imap.gmail.com`). 2026-12-02 first Workspace
+     batch was stopped after Gmail blocked delivery. DNS later updated:
+     MX now Google (`aspmx.l.google.com`); SPF
+     `v=spf1 +a +mx +a:inspiring-swanson.103-175-23-133.plesk.page include:_spf.google.com ~all`;
+     DKIM `google._domainkey` published; DMARC still
+     `p=quarantine; adkim=s; aspf=s`. Brevo is not in SPF yet
+     (`include:spf.brevo.com`). Inbound now lands in Gmail, not Plesk.
+  2. Brevo SMTP (`smtp-relay.brevo.com:587`, login
+     c60b56001@smtp-brevo.com, key in `.env` as BREVO_SMTP_PASSWORD). Keep
+     this account. This host IP 8.215.86.73 is on the Brevo authorised-IP
+     list. GitHub Actions daily-send.yml (02:00 UTC) uses `--via brevo`.
+- Discovery (user 2026-12-02): keep finding trade jewellers, designers and
+  gem dealers from OSM, Nominatim, Wikidata and HKJMA. No Google Maps
+  scraper, no Yellow Pages / Justdial scrape, no private-collector lists.
+  Enrich emails only from recorded websites.
+- Sending (user 2026-12-02 after Gmail 550 5.7.1 UnsolicitedMessageError
+  on goldtinkerjewelers@gmail.com): skip free-provider inboxes
+  (gmail/yahoo/hotmail/outlook). Custom-domain jeweller addresses only,
+  45s between emails, 40/batch. Stop the batch if Gmail blocks again.
+  List-Unsubscribe header on every send. Wave 1 intro only.
 - Brevo plan: Free. Hard cap 300 recipients/day; the queue holds 1,000 then
   drops. 2026-12-01 we attempted 661 with SMTP BCC to marketing@ (~1,300
   recipients); Brevo delivered ~300, queued 1,000, dropped the rest.
@@ -118,9 +137,15 @@ exclamation marks. Speak to a fellow professional who knows stones.
   send is visible. Target 300/day, automated by .github/workflows/daily-send.yml
   (02:00 UTC = 10:00 HKT). Order: USA, Hong Kong, Bangkok/Thailand, rest;
   custom domains first, then free-provider inboxes. TrulyInbox for warmup.
-- Inbox: marketing@colourdiam.com on mail.colourdiam.com (IMAP 993). IMAP
-  password is in `.env`. BCC every campaign send to this mailbox so sent mail
-  is visible. Keep this mailbox.
+- Inbox: marketing@colourdiam.com on Google Workspace (imap.gmail.com:993).
+  App password is in `.env` as IMAP_PASSWORD. Campaign copies file into Gmail
+  Sent over IMAP, never SMTP BCC. Keep this mailbox.
+- Sellbird app record: HTML campaign writes `data/send_state.csv`, not
+  sellbird.db. `scripts/sync_sellbird_mail.py` imports those sends into
+  Outbox (920 sent on 2026-12-02) and reads marketing@ INBOX into Replies.
+  Replies stay empty until a prospect actually replies. Gmail "Message
+  blocked" is a delivery failure on the sent item (SPF), not an inbound
+  reply.
 - Warmup: TrulyInbox workspace 21899 ("dhruval's Workspace"), daily warmup
   budget 100. Personal API key (`ti_pk_`) is in `.env` as TRULYINBOX_API_KEY.
   Keep this account. A workspace key with accounts:read, warmup:read,
@@ -176,6 +201,18 @@ taken from its own site; blanks mean the site publishes no such detail.
 | 11 | Adamas Fine Jewellery | Thailand | 34 Meyer Park, Chaeng Watthana Rd, Thung Song Hong, Lak Si, Bangkok 10210 | care@adamasfinejewellery.com | +66 82 896 8686 | adamasfinejewellery |
 | 12 | Jewealth | Thailand | Jewelry Trade Center, Bangkok | jewealth.official@gmail.com | | jewealth |
 | 13 | Nishi Atelier | Thailand | Jewelry Trade Center, Bangkok; form only | (form) | | |
+
+## Colour Diam CRM (2026-12-02)
+
+Approval-only trade CRM. Dashboard never sends mail. Review, edit, approve or
+reject each intro; then run `python -m crm.send_approved --via gmail --pause 45`
+(dry-run first). SQLite at `data/colourdiam_crm.db`. Serve with
+`python -m crm` on port 8000. Prospects imported from `data/prospects_sheet.csv`
+(4108 rows after dedupe). Historic Gmail/Brevo sends stay in
+`data/send_state.csv` and mark matching CRM rows sent/failed.
+
+OpenProspector and OpenOutreach are out (paid enrich keys / auto-send).
+Discovery stays OSM, Nominatim, Wikidata, HKJMA and website enrich only.
 
 ## Still to do
 

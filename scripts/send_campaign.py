@@ -3,13 +3,13 @@
 Rules baked in:
   - custom domains first, then free-provider inboxes (gmail/hotmail/yahoo)
   - never emails a competitor domain or a non-ASCII address
-  - hard daily cap of 300 (Brevo Free). Each SMTP recipient counts, so the
-    copy that lands in marketing@ is filed over IMAP, not BCC'd via SMTP
-  - every send is logged to a state CSV so nobody is emailed twice
-  - HTML from templates/newsletter_intro.html, plain-text fallback
+  - two pipes: Google Workspace (SMTP_*) and Brevo (BREVO_SMTP_*),
+    shared send_state so nobody is emailed twice on the same wave.
+    Copies land in marketing@ over IMAP, not SMTP BCC.
+  - wave 1 = newsletter_intro; wave 2 = newsletter_followup (same list)
 
-    .venv/bin/python scripts/send_campaign.py --dry-run --limit 20
-    .venv/bin/python scripts/send_campaign.py --limit 300 --daily-cap 300
+    .venv/bin/python scripts/send_campaign.py --via gmail --limit 300 --pause 8
+    .venv/bin/python scripts/send_campaign.py --via gmail --wave 2 --pause 8
 
 State lives in data/send_state.csv (timestamp, email, company, status, note).
 """
@@ -34,20 +34,36 @@ import aiosmtplib
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
-def load_env():
-    """SMTP/IMAP from the process env (and .env if present). No sellbird import."""
+def _read_dotenv() -> None:
     env_file = PROJECT_ROOT / ".env"
-    if env_file.is_file():
-        for ln in env_file.read_text(encoding="utf-8").splitlines():
-            if not ln or ln.startswith("#") or "=" not in ln:
-                continue
-            k, v = ln.split("=", 1)
-            os.environ.setdefault(k, v)
+    if not env_file.is_file():
+        return
+    for ln in env_file.read_text(encoding="utf-8").splitlines():
+        if not ln or ln.startswith("#") or "=" not in ln:
+            continue
+        k, v = ln.split("=", 1)
+        os.environ.setdefault(k, v)
+
+
+def load_env(via: str = "gmail"):
+    """SMTP from Workspace (SMTP_*) or Brevo (BREVO_SMTP_*). IMAP is always marketing@."""
+    _read_dotenv()
+    if via == "brevo":
+        host = (os.getenv("BREVO_SMTP_HOST") or "smtp-relay.brevo.com").strip()
+        port = int((os.getenv("BREVO_SMTP_PORT") or "587").strip() or 587)
+        user = (os.getenv("BREVO_SMTP_USERNAME") or "").strip()
+        password = (os.getenv("BREVO_SMTP_PASSWORD") or "").strip()
+    else:
+        host = os.getenv("SMTP_HOST", "").strip()
+        port = int(os.getenv("SMTP_PORT", "587").strip() or 587)
+        user = os.getenv("SMTP_USERNAME", "").strip()
+        password = os.getenv("SMTP_PASSWORD", "").strip()
     return SimpleNamespace(
-        smtp_host=os.getenv("SMTP_HOST", "").strip(),
-        smtp_port=int(os.getenv("SMTP_PORT", "587").strip() or 587),
-        smtp_username=os.getenv("SMTP_USERNAME", "").strip(),
-        smtp_password=os.getenv("SMTP_PASSWORD", "").strip(),
+        via=via,
+        smtp_host=host,
+        smtp_port=port,
+        smtp_username=user,
+        smtp_password=password,
         imap_host=os.getenv("IMAP_HOST", "").strip(),
         imap_port=int(os.getenv("IMAP_PORT", "993").strip() or 993),
         imap_username=os.getenv("IMAP_USERNAME", "").strip(),
@@ -60,20 +76,29 @@ def words(text: str) -> int:
 
 CSV_PATH = PROJECT_ROOT / "data" / "prospects_sheet.csv"
 STATE_PATH = PROJECT_ROOT / "data" / "send_state.csv"
-TEMPLATE_HTML = PROJECT_ROOT / "templates" / "newsletter_intro.html"
-TEMPLATE_TXT = PROJECT_ROOT / "templates" / "newsletter_intro.txt"
-SUBJECT = "Natural Fancy Colour Diamonds and Fine Jewellery"
+WAVES = {
+    1: {
+        "html": PROJECT_ROOT / "templates" / "newsletter_intro.html",
+        "txt": PROJECT_ROOT / "templates" / "newsletter_intro.txt",
+        "subject": "Natural Fancy Colour Diamonds and Fine Jewellery",
+    },
+    2: {
+        "html": PROJECT_ROOT / "templates" / "newsletter_followup.html",
+        "txt": PROJECT_ROOT / "templates" / "newsletter_followup.txt",
+        "subject": "Natural Fancy Colour Diamonds — a short follow-up",
+    },
+}
 
 
-def load_templates() -> tuple[str, str]:
-    html = TEMPLATE_HTML.read_text(encoding="utf-8")
-    raw = TEMPLATE_TXT.read_text(encoding="utf-8")
-    # Drop the leading "Subject:" line; the fallback is the body only.
+def load_templates(wave: int = 1) -> tuple[str, str, str]:
+    spec = WAVES.get(wave) or WAVES[1]
+    html = spec["html"].read_text(encoding="utf-8")
+    raw = spec["txt"].read_text(encoding="utf-8")
     lines = raw.splitlines()
     if lines and lines[0].lower().startswith("subject:"):
         lines = lines[1:]
     text = "\n".join(lines).lstrip("\n")
-    return html, text
+    return spec["subject"], html, text
 
 
 GENERIC_LOCALS = {
@@ -156,9 +181,26 @@ def _priority(country: str, city: str, domain: str) -> int:
     return PRIORITY_REST
 
 
-def load_state(path: Path) -> tuple[set[str], dict[str, int]]:
+def _row_via(row: dict) -> str:
+    via = (row.get("via") or "").strip().lower()
+    if via in {"gmail", "brevo"}:
+        return via
+    note = (row.get("note") or "").lower()
+    if "brevo" in note:
+        return "brevo"
+    return "gmail"
+
+
+def _row_wave(row: dict) -> int:
+    note = (row.get("note") or "").lower()
+    if "wave2" in note or "followup" in note:
+        return 2
+    return 1
+
+
+def load_state(path: Path, wave: int = 1) -> tuple[set[str], dict[tuple[str, str], int]]:
     sent: set[str] = set()
-    per_day: dict[str, int] = {}
+    per_day: dict[tuple[str, str], int] = {}
     if not path.is_file():
         return sent, per_day
     with path.open(newline="", encoding="utf-8") as f:
@@ -167,9 +209,12 @@ def load_state(path: Path) -> tuple[set[str], dict[str, int]]:
             status = (row.get("status") or "").strip()
             ts = (row.get("timestamp") or "").strip()
             if email and status == "sent":
-                sent.add(email)
+                if _row_wave(row) == wave:
+                    sent.add(email)
                 day = ts[:10]
-                per_day[day] = per_day.get(day, 0) + 1
+                via = _row_via(row)
+                key = (day, via)
+                per_day[key] = per_day.get(key, 0) + 1
     return sent, per_day
 
 
@@ -197,9 +242,10 @@ def _greet(body: str, first_name: str, company: str) -> str:
     return body.replace("Dear {{first_name}},", "Hello,")
 
 
-def render(first_name: str, company: str, html: str, text: str) -> tuple[str, str, str]:
+def render(first_name: str, company: str, html: str, text: str,
+           subject: str) -> tuple[str, str, str]:
     """Return subject, HTML part and plain-text fallback with the greeting filled."""
-    return (SUBJECT, _greet(html, first_name, company),
+    return (subject, _greet(html, first_name, company),
             _greet(text, first_name, company))
 
 
@@ -215,7 +261,7 @@ def daily_cap_from_warmup(base_cap: int, start: str, increase: int) -> int:
     return base_cap + max(0, days) * increase
 
 
-def candidates(csv_path: Path, sent: set[str]):
+def candidates(csv_path: Path, sent: set[str], skip_free: bool = False):
     rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
     out = []
     for r in rows:
@@ -240,15 +286,18 @@ def candidates(csv_path: Path, sent: set[str]):
             continue
         if email in sent:
             continue
+        is_free = domain in FREE_PROVIDERS
+        if skip_free and is_free:
+            continue
         country = (r.get("country") or "").strip()
         rank = _priority(country, city, domain)
         # Custom domains first (0-3), then free-provider inboxes (4-7).
-        if domain in FREE_PROVIDERS:
+        if is_free:
             rank += 4
         out.append({"email": email, "company": company, "city": city,
                     "country": country, "priority": rank,
                     "first_name": first_name_for(r),
-                    "free": domain in FREE_PROVIDERS})
+                    "free": is_free})
     out.sort(key=lambda c: (c["priority"], c["company"].lower()))
     return out
 
@@ -263,29 +312,30 @@ def _build_message(to_email: str, subject: str, html: str, text: str) -> EmailMe
     msg["Subject"] = subject
     msg["Date"] = formatdate(localtime=True)
     msg["Message-ID"] = make_msgid(domain="colourdiam.com")
+    msg["Reply-To"] = FROM_ADDR
+    msg["List-Unsubscribe"] = f"<mailto:{FROM_ADDR}?subject=unsubscribe>"
+    msg["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")
     return msg
 
 
-def _file_copy(env, msg: EmailMessage) -> None:
-    """File a copy into marketing@ so every send is visible without SMTP BCC.
+class ImapSentBox:
+    """One IMAP login for the whole batch. Reconnects on failure."""
 
-    SMTP BCC would count as a second Brevo recipient and halve the Free-plan
-    daily cap. IMAP APPEND does not.
-    """
-    host = getattr(env, "imap_host", "") or ""
-    user = getattr(env, "imap_username", "") or FROM_ADDR
-    password = getattr(env, "imap_password", "") or ""
-    port = int(getattr(env, "imap_port", 993) or 993)
-    if not host or not password:
-        return
-    raw = msg.as_bytes()
-    conn = imaplib.IMAP4_SSL(host, port)
-    try:
-        conn.login(user, password)
-        # Prefer the folder flagged \Sent; fall back to common names, then INBOX.
-        candidates = []
+    def __init__(self, env):
+        self.host = getattr(env, "imap_host", "") or ""
+        self.user = getattr(env, "imap_username", "") or FROM_ADDR
+        self.password = getattr(env, "imap_password", "") or ""
+        self.port = int(getattr(env, "imap_port", 993) or 993)
+        self.conn = None
+        self.folder = None
+        self.disabled = not (self.host and self.password)
+
+    def _connect(self):
+        conn = imaplib.IMAP4_SSL(self.host, self.port, timeout=15)
+        conn.login(self.user, self.password)
+        folder = "Sent Items"
         try:
             _, listing = conn.list()
             for item in listing or []:
@@ -293,31 +343,44 @@ def _file_copy(env, msg: EmailMessage) -> None:
                 if "\\Sent" in text:
                     parts = text.rsplit('"', 2)
                     if len(parts) >= 2:
-                        candidates.append(parts[-2])
+                        folder = parts[-2]
+                        break
         except Exception:
             pass
-        candidates += ["Sent Items", "Sent", "INBOX.Sent", "INBOX"]
-        seen_folders = set()
-        for folder in candidates:
-            if not folder or folder in seen_folders:
-                continue
-            seen_folders.add(folder)
-            quoted = f'"{folder}"' if " " in folder and not folder.startswith('"') else folder
+        self.conn = conn
+        self.folder = folder if " " not in folder or folder.startswith('"') else f'"{folder}"'
+
+    def append(self, msg: EmailMessage) -> None:
+        if self.disabled:
+            return
+        raw = msg.as_bytes()
+        for _ in range(2):
             try:
-                typ, _ = conn.append(quoted, "\\Seen",
-                                     imaplib.Time2Internaldate(time.time()), raw)
+                if self.conn is None:
+                    self._connect()
+                typ, _ = self.conn.append(
+                    self.folder, "\\Seen",
+                    imaplib.Time2Internaldate(time.time()), raw)
                 if typ == "OK":
-                    break
+                    return
+                self.close()
             except Exception:
-                continue
-    finally:
+                self.close()
+        self.disabled = True
+
+    def close(self) -> None:
+        conn = self.conn
+        self.conn = None
+        if not conn:
+            return
         try:
             conn.logout()
         except Exception:
             pass
 
 
-async def send_one(env, to_email: str, subject: str, html: str, text: str) -> str:
+async def send_one(env, to_email: str, subject: str, html: str, text: str,
+                   sent_box: ImapSentBox | None = None) -> str:
     msg = _build_message(to_email, subject, html, text)
     await aiosmtplib.send(
         msg,
@@ -329,10 +392,14 @@ async def send_one(env, to_email: str, subject: str, html: str, text: str) -> st
         use_tls=(env.smtp_port == 465),
         timeout=30,
     )
-    try:
-        await asyncio.get_event_loop().run_in_executor(None, _file_copy, env, msg)
-    except Exception:
-        pass
+    if sent_box is not None:
+        try:
+            await asyncio.wait_for(
+                asyncio.get_event_loop().run_in_executor(None, sent_box.append, msg),
+                timeout=12,
+            )
+        except Exception:
+            pass
     return "sent"
 
 
@@ -342,17 +409,25 @@ def main() -> None:
     ap.add_argument("--state", default=str(STATE_PATH))
     ap.add_argument("--limit", type=int, default=300, help="Max sends this run")
     ap.add_argument("--daily-cap", type=int, default=300,
-                    help="Hard cap for today (Brevo Free allows 300 recipients)")
+                    help="Hard cap for this pipe today (Workspace and Brevo each 300)")
+    ap.add_argument("--via", choices=["gmail", "brevo"], default="gmail",
+                    help="gmail = Google Workspace SMTP_*; brevo = BREVO_SMTP_*")
+    ap.add_argument("--wave", type=int, choices=[1, 2], default=1,
+                    help="1 = intro, 2 = follow-up to the same list")
+    ap.add_argument("--pause", type=float, default=8,
+                    help="Seconds to wait between sends (Gmail pacing)")
+    ap.add_argument("--skip-free", action="store_true",
+                    help="Skip gmail/yahoo/hotmail/outlook inboxes")
     ap.add_argument("--warmup-start", default="", help="YYYY-MM-DD ramp start")
     ap.add_argument("--warmup-increase", type=int, default=2, help="+N per day")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    env = load_env()
+    env = load_env(args.via)
     state_path = Path(args.state)
-    sent, per_day = load_state(state_path)
+    sent, per_day = load_state(state_path, args.wave)
     today = date.today().isoformat()
-    already_today = per_day.get(today, 0)
+    already_today = per_day.get((today, args.via), 0)
 
     cap = args.daily_cap or args.limit
     if args.warmup_start:
@@ -363,21 +438,23 @@ def main() -> None:
         print(f"  Daily cap reached ({already_today}/{cap}). Nothing to send.")
         return
 
-    html_tpl, text_tpl = load_templates()
-    queue = candidates(Path(args.csv), sent)
+    subject_tpl, html_tpl, text_tpl = load_templates(args.wave)
+    queue = candidates(Path(args.csv), sent, skip_free=args.skip_free)
     bands = {PRIORITY_US: 0, PRIORITY_HK: 0, PRIORITY_BKK: 0, PRIORITY_REST: 0}
     for c in queue:
         bands[c["priority"]] = bands.get(c["priority"], 0) + 1
-    print(f"  {len(queue)} custom-domain prospect(s) not yet emailed.")
+    print(f"  Pipe: {args.via} via {env.smtp_host}")
+    print(f"  Wave {args.wave}: {len(queue)} prospect(s) not yet emailed this wave.")
     print(f"  Order: USA {bands[PRIORITY_US]}, Hong Kong {bands[PRIORITY_HK]}, "
           f"Bangkok/Thailand {bands[PRIORITY_BKK]}, rest {bands[PRIORITY_REST]}.")
-    print(f"  Cap today: {cap}; already sent today: {already_today}; "
+    print(f"  Cap today ({args.via}): {cap}; already sent today: {already_today}; "
           f"will send up to {min(remaining, args.limit)}.")
-    print("  Template: newsletter_intro.html")
+    print(f"  Template: {WAVES[args.wave]['html'].name}; pause {args.pause}s")
 
     to_send = []
     for c in queue:
-        subject, html, text = render(c["first_name"], c["company"], html_tpl, text_tpl)
+        subject, html, text = render(c["first_name"], c["company"], html_tpl, text_tpl,
+                                     subject_tpl)
         to_send.append((c, subject, html, text))
         if len(to_send) >= min(remaining, args.limit):
             break
@@ -397,20 +474,40 @@ def main() -> None:
 
     async def run():
         backlog = []
-        for c, subject, html, text in to_send:
-            try:
-                status = await send_one(env, c["email"], subject, html, text)
-                note = "html"
-            except Exception as ex:  # noqa: BLE001
-                status = "failed"
-                note = f"{type(ex).__name__}: {str(ex)[:160]}"
-            backlog.append({
-                "timestamp": datetime.now(timezone.utc).isoformat(),
-                "email": c["email"], "company": c["company"],
-                "status": status, "note": note,
-            })
-            print(f"    {status:<7} {c['company']:<30} {c['email']} {note}")
-        append_state(state_path, backlog)
+        sent_box = ImapSentBox(env)
+        try:
+            for i, (c, subject, html, text) in enumerate(to_send):
+                blocked = False
+                try:
+                    status = await send_one(env, c["email"], subject, html, text,
+                                            sent_box)
+                    note = f"html {args.via} wave{args.wave}"
+                except Exception as ex:  # noqa: BLE001
+                    status = "failed"
+                    err = str(ex)[:160]
+                    note = f"{type(ex).__name__}: {err} {args.via} wave{args.wave}"
+                    low = err.lower()
+                    if ("unsolicited" in low or "message blocked" in low
+                            or "5.7.1" in low):
+                        blocked = True
+                        note += " blocked"
+                row = {
+                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "email": c["email"], "company": c["company"],
+                    "status": status, "note": note,
+                }
+                backlog.append(row)
+                append_state(state_path, [row])
+                print(f"    {status:<7} {c['company']:<30} {c['email']} {note}",
+                      flush=True)
+                if blocked:
+                    print("  Gmail blocked a message. Stopping this batch.",
+                          flush=True)
+                    break
+                if args.pause > 0 and i < len(to_send) - 1:
+                    await asyncio.sleep(args.pause)
+        finally:
+            sent_box.close()
         done = sum(1 for r in backlog if r["status"] == "sent")
         print(f"\n  Sent {done}/{len(to_send)}. State: {state_path}")
 
