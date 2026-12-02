@@ -150,6 +150,63 @@ CITIES: dict[str, tuple[str, float, float, float, float]] = {
     "Manhasset": ("United States", 40.780, -73.720, 40.810, -73.670),
     "Carmel": ("United States", 36.540, -121.940, 36.570, -121.900),
     "Nantucket": ("United States", 41.260, -70.140, 41.300, -70.070),
+    "Midtown Fifth Avenue": ("United States", 40.748, -73.990, 40.768, -73.970),
+    "Lower East Side": ("United States", 40.712, -73.998, 40.728, -73.978),
+    "Staten Island": ("United States", 40.560, -74.200, 40.650, -74.060),
+    "Bronx": ("United States", 40.800, -73.940, 40.900, -73.820),
+    "Hoboken": ("United States", 40.730, -74.050, 40.760, -74.020),
+    "Great Neck": ("United States", 40.770, -73.750, 40.810, -73.710),
+    "Garden City NY": ("United States", 40.710, -73.660, 40.740, -73.620),
+    "Scarsdale": ("United States", 40.990, -73.810, 41.020, -73.770),
+    "Stamford CT": ("United States", 41.040, -73.560, 41.080, -73.520),
+    "New Haven": ("United States", 41.280, -72.950, 41.320, -72.900),
+    "Newport RI": ("United States", 41.470, -71.330, 41.500, -71.290),
+    "Wellesley": ("United States", 42.280, -71.320, 42.310, -71.270),
+    "Cambridge MA": ("United States", 42.350, -71.140, 42.390, -71.080),
+    "Ardmore PA": ("United States", 40.000, -75.310, 40.020, -75.270),
+    "King of Prussia": ("United States", 40.080, -75.420, 40.110, -75.380),
+    "Cherry Hill": ("United States", 39.910, -75.040, 39.950, -74.980),
+    "Tysons VA": ("United States", 38.910, -77.250, 38.940, -77.200),
+    "McLean VA": ("United States", 38.920, -77.200, 38.950, -77.160),
+    "Arlington VA": ("United States", 38.860, -77.120, 38.900, -77.060),
+    "Annapolis": ("United States", 38.960, -76.520, 39.000, -76.470),
+    "Miami Beach": ("United States", 25.760, -80.150, 25.820, -80.120),
+    "Brickell": ("United States", 25.750, -80.200, 25.775, -80.180),
+    "Delray Beach": ("United States", 26.440, -80.090, 26.480, -80.050),
+    "Jupiter FL": ("United States", 26.910, -80.120, 26.960, -80.070),
+    "Naples Fifth Ave": ("United States", 26.130, -81.810, 26.150, -81.790),
+    "St Petersburg FL": ("United States", 27.750, -82.680, 27.800, -82.620),
+    "Fort Myers": ("United States", 26.620, -81.900, 26.670, -81.840),
+    "Buckhead": ("United States", 33.830, -84.400, 33.870, -84.350),
+    "Highland Park Dallas": ("United States", 32.810, -96.820, 32.850, -96.780),
+    "River Oaks Houston": ("United States", 29.740, -95.440, 29.770, -95.400),
+    "Galleria Houston": ("United States", 29.730, -95.480, 29.750, -95.450),
+    "Cherry Creek Denver": ("United States", 39.710, -104.970, 39.730, -104.940),
+    "Summerlin": ("United States", 36.160, -115.340, 36.200, -115.280),
+    "Las Vegas Strip": ("United States", 36.100, -115.180, 36.140, -115.160),
+    "Birmingham MI": ("United States", 42.530, -83.240, 42.560, -83.200),
+    "Troy MI": ("United States", 42.560, -83.180, 42.600, -83.120),
+    "Beachwood OH": ("United States", 41.460, -81.520, 41.490, -81.480),
+    "Edina MN": ("United States", 44.880, -93.360, 44.910, -93.320),
+    "Milwaukee": ("United States", 43.020, -87.940, 43.080, -87.880),
+    "Nashville Green Hills": ("United States", 36.100, -86.830, 36.120, -86.800),
+    "Santa Barbara": ("United States", 34.410, -119.720, 34.440, -119.680),
+    "Montecito": ("United States", 34.420, -119.660, 34.450, -119.620),
+    "Laguna Beach": ("United States", 33.520, -117.800, 33.560, -117.760),
+    "Costa Mesa": ("United States", 33.660, -117.920, 33.700, -117.860),
+    "Calabasas": ("United States", 34.140, -118.680, 34.170, -118.620),
+    "Los Gatos": ("United States", 37.220, -121.990, 37.250, -121.950),
+    "Burlingame": ("United States", 37.570, -122.370, 37.600, -122.340),
+    "Mill Valley": ("United States", 37.890, -122.560, 37.920, -122.520),
+    "Kirkland WA": ("United States", 47.660, -122.220, 47.700, -122.180),
+    "Waikiki": ("United States", 21.270, -157.840, 21.290, -157.810),
+    "Wailea": ("United States", 20.670, -156.450, 20.700, -156.430),
+    "Bangkok Thonglor": ("Thailand", 13.720, 100.570, 13.740, 100.590),
+    "Bangkok Phrom Phong": ("Thailand", 13.725, 100.565, 13.740, 100.580),
+    "Yuen Long": ("Hong Kong", 22.440, 114.020, 22.455, 114.045),
+    "Tuen Mun": ("Hong Kong", 22.385, 113.965, 22.405, 113.990),
+    "Admiralty": ("Hong Kong", 22.275, 114.160, 22.282, 114.170),
+    "Quarry Bay": ("Hong Kong", 22.283, 114.205, 22.293, 114.220),
     # Canada
     "Toronto": ("Canada", 43.62, -79.44, 43.70, -79.34),
     "Vancouver": ("Canada", 49.25, -123.16, 49.32, -123.08),
@@ -482,7 +539,9 @@ CHAIN_PATTERNS = [
     "joyalukkas", "joy alukkas", "pc jeweller", "senco", "khazana",
     "reliance jewels", "damas", "liali", "gitanjali",
     # International chains
-    "h. stern", "h stern", "signet", "zales", "kay jewelers", "jared",
+    "h. stern", "h stern", "signet", "zales", "kay jewelers", "kay jewelry",
+    "jared", "helzberg", "peoples jewellers", "peoples jewelers",
+    "fred meyer jewelers", "diamonds direct", "reeds jewelers",
     "blue nile", "brilliant earth", "mejuri", "gorjana", "kendra scott",
     "al romaizan", "dhamani", "la putri", "mouawad",
 ]
@@ -526,24 +585,19 @@ MIRRORS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ]
 HEADERS = {"User-Agent": "ColourDiam-prospect-research/1.0 (sales@colourdiam.com)"}
 
 
-def fetch(bbox: tuple[float, float, float, float]) -> list[dict] | None:
-    """Return OSM elements, or None when every mirror failed (so the caller
-    does not mark the city done and it retries next run).
-
-    A 200 with zero elements is treated as a miss (regional extract or a
-    drained instance) and the next mirror is tried. Only an empty result
-    from every reachable planet mirror is accepted as truly empty.
-    """
-    q = overpass_query(bbox)
+def fetch_query(q: str, timeout: int = 90) -> list[dict] | None:
+    """POST an Overpass query. None means every mirror failed."""
     empty_ok = None
     for url in MIRRORS:
         for attempt in range(2):
             try:
-                r = httpx.post(url, data={"data": q}, headers=HEADERS, timeout=90)
+                r = httpx.post(url, data={"data": q}, headers=HEADERS,
+                               timeout=timeout)
                 if r.status_code == 200:
                     elements = r.json().get("elements", [])
                     if elements:
@@ -556,6 +610,17 @@ def fetch(bbox: tuple[float, float, float, float]) -> list[dict] | None:
                 print(f"    {url} -> {type(e).__name__}", file=sys.stderr)
             time.sleep(3)
     return empty_ok
+
+
+def fetch(bbox: tuple[float, float, float, float]) -> list[dict] | None:
+    """Return OSM elements, or None when every mirror failed (so the caller
+    does not mark the city done and it retries next run).
+
+    A 200 with zero elements is treated as a miss (regional extract or a
+    drained instance) and the next mirror is tried. Only an empty result
+    from every reachable planet mirror is accepted as truly empty.
+    """
+    return fetch_query(overpass_query(bbox), timeout=90)
 
 
 def is_chain(name: str) -> bool:
@@ -676,21 +741,33 @@ def load_existing(path: Path) -> tuple[list[list[str]], set[str], set[str], set[
     return rows, names, emails, phones
 
 
-def collect_city(city: str, country: str, bbox: tuple[float, float, float, float],
-                 seen_names: set[str], seen_emails: set[str],
-                 seen_phones: set[str], require_email: bool,
-                 limit: int) -> list[list[str]] | None:
-    """Return new, deduped rows for one city (does not touch the CSV).
+ISO_AREAS: dict[str, str] = {
+    "US": "United States",
+    "HK": "Hong Kong",
+    "TH": "Thailand",
+}
 
-    Returns None when every mirror failed, so the caller knows not to mark the
-    city done and it will be retried next run.
-    """
-    print(f"  {city}: querying OSM ...", file=sys.stderr)
-    elements = fetch(bbox)
-    if elements is None:
-        print("    (all mirrors failed; will retry next run)", file=sys.stderr)
-        return None
-    print(f"    {len(elements)} raw elements", file=sys.stderr)
+
+def overpass_contact_query(iso: str) -> str:
+    """Jewellery shops in one country that already publish email or website."""
+    return f"""
+[out:json][timeout:180];
+area["ISO3166-1"="{iso}"][admin_level=2]->.a;
+(
+  nwr["shop"="jewelry"]["email"](area.a);
+  nwr["shop"="jewelry"]["contact:email"](area.a);
+  nwr["craft"="jeweller"]["email"](area.a);
+  nwr["shop"="jewelry"]["website"](area.a);
+  nwr["shop"="jewelry"]["contact:website"](area.a);
+);
+out center tags;
+"""
+
+
+def rows_from_elements(elements: list[dict], country: str, city_fallback: str,
+                       seen_names: set[str], seen_emails: set[str],
+                       seen_phones: set[str], require_email: bool,
+                       limit: int) -> list[list[str]]:
     rows: list[list[str]] = []
     for el in elements:
         tags = el.get("tags", {})
@@ -700,7 +777,6 @@ def collect_city(city: str, country: str, bbox: tuple[float, float, float, float
         em = email(tags)
         ph = phone(tags)
         web = website(tags)
-        # Need at least one way to reach them.
         if not (em or ph or web):
             continue
         if require_email and not em:
@@ -716,11 +792,31 @@ def collect_city(city: str, country: str, bbox: tuple[float, float, float, float
             seen_emails.add(em.lower())
         if pk:
             seen_phones.add(pk)
+        city = pick(tags, "addr:city", "addr:suburb") or city_fallback
         rows.append(["", "", name, country, city, address(tags), em, ph,
                      instagram(tags), web])
         if limit and len(rows) >= limit:
             break
     return rows
+
+
+def collect_city(city: str, country: str, bbox: tuple[float, float, float, float],
+                 seen_names: set[str], seen_emails: set[str],
+                 seen_phones: set[str], require_email: bool,
+                 limit: int) -> list[list[str]] | None:
+    """Return new, deduped rows for one city (does not touch the CSV).
+
+    Returns None when every mirror failed, so the caller knows not to mark the
+    city done and it will be retried next run.
+    """
+    print(f"  {city}: querying OSM ...", file=sys.stderr)
+    elements = fetch(bbox)
+    if elements is None:
+        print("    (all mirrors failed; will retry next run)", file=sys.stderr)
+        return None
+    print(f"    {len(elements)} raw elements", file=sys.stderr)
+    return rows_from_elements(elements, country, city, seen_names, seen_emails,
+                              seen_phones, require_email, limit)
 
 
 def append_rows(csv_path: Path, rows: list[list[str]], next_no: int) -> int:
@@ -751,10 +847,59 @@ def main() -> None:
     ap.add_argument("--reset-progress", action="store_true",
                     help="Clear the progress file and start over")
     ap.add_argument("--dry-run", action="store_true", help="Print without writing")
+    ap.add_argument("--iso", action="append",
+                    help="Country-wide Overpass pull by ISO3166-1 (US, HK, TH)")
     args = ap.parse_args()
 
     if args.reset_progress and Path(args.progress).exists():
         Path(args.progress).unlink()
+
+    csv_path = Path(args.csv)
+    existing, seen_names, seen_emails, seen_phones = load_existing(csv_path)
+    next_no = (len(existing) - 1 if existing else 0) + 1
+    total = 0
+
+    if args.iso:
+        unknown_iso = [c for c in args.iso if c.upper() not in ISO_AREAS]
+        if unknown_iso:
+            sys.exit(f"\n  Unknown ISO: {', '.join(unknown_iso)}\n"
+                     f"  Known: {', '.join(ISO_AREAS)}\n")
+        for iso in args.iso:
+            iso = iso.upper()
+            country = ISO_AREAS[iso]
+            print(f"  {country} ({iso}): country-wide contact shops ...",
+                  file=sys.stderr)
+            remaining = (args.limit - total) if args.limit else 0
+            elements = fetch_query(overpass_contact_query(iso), timeout=180)
+            if elements is None:
+                print("    (all mirrors failed; will retry next run)",
+                      file=sys.stderr)
+                continue
+            print(f"    {len(elements)} raw elements", file=sys.stderr)
+            rows = rows_from_elements(
+                elements, country, "", seen_names, seen_emails, seen_phones,
+                args.require_email, remaining)
+            if rows:
+                print(f"    +{len(rows)} new:")
+                for row in rows:
+                    print(f"      {row[COL_COMPANY]:<34} {row[3]:<18} "
+                          f"{row[COL_EMAIL] or row[COL_PHONE] or row[5]}")
+                if not args.dry_run:
+                    next_no = append_rows(csv_path, rows, next_no)
+                total += len(rows)
+            else:
+                print("    (nothing new)", file=sys.stderr)
+            if args.limit and total >= args.limit:
+                break
+            time.sleep(2)
+        if total == 0:
+            print("\n  No new prospects found.", file=sys.stderr)
+            return
+        if args.dry_run:
+            print(f"\n  {total} new prospect(s) (dry run; nothing written)")
+        else:
+            print(f"\n  Appended {total} new prospect(s) to {csv_path}")
+        return
 
     if args.city:
         cities = args.city
@@ -777,11 +922,6 @@ def main() -> None:
         if done:
             print(f"  Resuming: {len(done)} cities already done, "
                   f"{len(cities)} left.", file=sys.stderr)
-
-    csv_path = Path(args.csv)
-    existing, seen_names, seen_emails, seen_phones = load_existing(csv_path)
-    next_no = (len(existing) - 1 if existing else 0) + 1
-    total = 0
 
     for city in cities:
         country, *bbox = CITIES[city]
