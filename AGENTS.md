@@ -9,6 +9,10 @@ voice. Everything written here must match it.
 - **Auto-save.** Any fact the user gives about Colour Diam (new products,
   prices, offices, contacts, offers, objections) goes into `BRAND.md` in the
   same turn. Never hold brand facts only in the conversation.
+- **Auto-save to GitHub.** After any change, commit and push to
+  `origin sheet-sync` (`dhruvalshah3557-droid/sale-agent-`) without waiting to
+  be asked: `git add -A`, keep `.env`/`env` and other secrets unstaged, commit
+  with a short message, `git push origin sheet-sync`. Never force-push.
 - **Never invent** a stone, a certificate, a price, a client or a testimonial.
   If a number is not in `BRAND.md` or on colourdiam.com, ask.
 - **Trade first.** The buyer is a jeweller, designer or brand, not an end
