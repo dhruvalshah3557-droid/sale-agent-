@@ -312,3 +312,39 @@ Hoboken
 Great Neck
 Scarsdale
 Stamford CT
+Garden City NY
+New Haven
+Newport RI
+Wellesley
+Cambridge MA
+Ardmore PA
+King of Prussia
+Cherry Hill
+Tysons VA
+McLean VA
+Arlington VA
+Annapolis
+Miami Beach
+Brickell
+Delray Beach
+Jupiter FL
+Naples Fifth Ave
+St Petersburg FL
+Fort Myers
+Buckhead
+Highland Park Dallas
+River Oaks Houston
+Galleria Houston
+Cherry Creek Denver
+Summerlin
+Las Vegas Strip
+Birmingham MI
+Troy MI
+Beachwood OH
+Edina MN
+Milwaukee
+Nashville Green Hills
+Santa Barbara
+Montecito
+Laguna Beach
+Costa Mesa

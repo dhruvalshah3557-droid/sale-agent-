@@ -36,6 +36,7 @@ voice. Everything written here must match it.
 | Sellbird config (wins over `sellbird.yaml`) | `sellbird.local.yaml` |
 | Keys | `.env` (never commit) |
 | Database | `data/sellbird.db` |
+| Colour Diam CRM | `crm/` (dashboard `python -m crm`, DB `data/colourdiam_crm.db`) |
 
 ## Commands
 
@@ -47,6 +48,9 @@ sellbird run             # heartbeat loop
 sellbird discover        # find businesses (free OSM by default)
 sellbird signals         # which signals are confirmed
 sellbird outbox          # review queued email
+python -m crm            # Colour Diam CRM dashboard (approval-only)
+python -m crm.import_csv # load data/prospects_sheet.csv into the CRM
+python -m crm.send_approved --via gmail --pause 45 --dry-run
 python scripts/sheet_sync.py --dry-run   # preview the Google Sheet sync
 python scripts/sheet_sync.py             # append new prospects to the sheet
 ```
@@ -72,13 +76,17 @@ run the `sheet-sync` workflow (manual trigger, dry-run by default).
 
 ## Sending (current setup, 2026-12-01)
 
-- Transport: Brevo SMTP (smtp-relay.brevo.com:587), From marketing@colourdiam.com.
-  Brevo Free = 300 recipients/day. Never SMTP-BCC (counts as 2 recipients). The
-  campaign files a copy into marketing@ over IMAP so every send is visible at no
-  quota cost. `.github/workflows/daily-send.yml` sends up to 300/day at 02:00 UTC.
+- Two pipes, From marketing@colourdiam.com, shared send_state (never email twice):
+  Google Workspace (`--via gmail`, smtp.gmail.com) and Brevo (`--via brevo`,
+  smtp-relay.brevo.com). Each cap 300/day. Never SMTP-BCC. Copies file into
+  marketing@ over IMAP. `.github/workflows/daily-send.yml` runs `--via brevo`
+  at 02:00 UTC.
 - Order: USA, Hong Kong, Bangkok/Thailand, rest; custom domains before free.
-- HTML only: `templates/newsletter_intro.html` (+ `.txt` fallback). Greeting: real
-  name, else name from email if a person, else "Dear <Company> team,".
+- HTML: wave 1 `templates/newsletter_intro.html`, then wave 2
+  `templates/newsletter_followup.html` on the same list. Greeting: real name,
+  else name from email if a person, else "Dear <Company> team,".
+- Gmail keep-alive: `python scripts/loop_gmail_campaign.py` (8s pause, then
+  wave 2 when wave 1 is done).
 - Warmup: TrulyInbox workspace 21899; add marketing@ there to start warmup.
 
 ## Open items
