@@ -90,11 +90,22 @@ def slug_candidates(name: str) -> list[str]:
     return out
 
 
+MAX_BODY = 1_500_000
+
+
 def fetch_text(client: httpx.Client, url: str) -> str:
     try:
         r = client.get(url, follow_redirects=True, timeout=8)
         ctype = r.headers.get("content-type", "")
+        try:
+            declared = int(r.headers.get("content-length") or 0)
+        except ValueError:
+            declared = 0
+        if declared > MAX_BODY:
+            return ""
         body = r.text or ""
+        if len(body) > MAX_BODY:
+            body = body[:MAX_BODY]
         if r.status_code != 200 or len(body) < 400:
             return ""
         if "json" in ctype or url.endswith(".json"):
