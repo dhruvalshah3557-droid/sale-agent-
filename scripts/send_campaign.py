@@ -198,24 +198,36 @@ def _row_wave(row: dict) -> int:
     return 1
 
 
-def load_state(path: Path, wave: int = 1) -> tuple[set[str], dict[tuple[str, str], int]]:
+def load_state(path: Path,
+               wave: int = 1) -> tuple[set[str], set[str], dict[tuple[str, str], int]]:
+    """Return (sent this wave, already attempted any wave, per-day sent counts).
+
+    Failed attempts count as attempted so a blocked address is never retried
+    in the same campaign.
+    """
     sent: set[str] = set()
+    attempted: set[str] = set()
     per_day: dict[tuple[str, str], int] = {}
     if not path.is_file():
-        return sent, per_day
+        return sent, attempted, per_day
     with path.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             email = (row.get("email") or "").strip().lower()
             status = (row.get("status") or "").strip()
             ts = (row.get("timestamp") or "").strip()
-            if email and status == "sent":
+            if not email:
+                continue
+            if status in {"sent", "failed"}:
+                if _row_wave(row) == wave:
+                    attempted.add(email)
+            if status == "sent":
                 if _row_wave(row) == wave:
                     sent.add(email)
                 day = ts[:10]
                 via = _row_via(row)
                 key = (day, via)
                 per_day[key] = per_day.get(key, 0) + 1
-    return sent, per_day
+    return sent, attempted, per_day
 
 
 def append_state(path: Path, rows: list[dict]) -> None:
@@ -261,7 +273,8 @@ def daily_cap_from_warmup(base_cap: int, start: str, increase: int) -> int:
     return base_cap + max(0, days) * increase
 
 
-def candidates(csv_path: Path, sent: set[str], skip_free: bool = False):
+def candidates(csv_path: Path, sent: set[str], skip_free: bool = False,
+               countries: set[str] | None = None):
     rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
     out = []
     for r in rows:
@@ -290,6 +303,8 @@ def candidates(csv_path: Path, sent: set[str], skip_free: bool = False):
         if skip_free and is_free:
             continue
         country = (r.get("country") or "").strip()
+        if countries and country.strip().lower() not in countries:
+            continue
         rank = _priority(country, city, domain)
         # Custom domains first (0-3), then free-provider inboxes (4-7).
         if is_free:
@@ -418,6 +433,8 @@ def main() -> None:
                     help="Seconds to wait between sends (Gmail pacing)")
     ap.add_argument("--skip-free", action="store_true",
                     help="Skip gmail/yahoo/hotmail/outlook inboxes")
+    ap.add_argument("--country", action="append",
+                    help="Only send to this country (repeatable, exact match)")
     ap.add_argument("--warmup-start", default="", help="YYYY-MM-DD ramp start")
     ap.add_argument("--warmup-increase", type=int, default=2, help="+N per day")
     ap.add_argument("--dry-run", action="store_true")
@@ -425,7 +442,7 @@ def main() -> None:
 
     env = load_env(args.via)
     state_path = Path(args.state)
-    sent, per_day = load_state(state_path, args.wave)
+    sent, attempted, per_day = load_state(state_path, args.wave)
     today = date.today().isoformat()
     already_today = per_day.get((today, args.via), 0)
 
@@ -439,7 +456,9 @@ def main() -> None:
         return
 
     subject_tpl, html_tpl, text_tpl = load_templates(args.wave)
-    queue = candidates(Path(args.csv), sent, skip_free=args.skip_free)
+    wanted = {c.strip().lower() for c in (args.country or [])}
+    queue = candidates(Path(args.csv), sent | attempted, skip_free=args.skip_free,
+                       countries=wanted or None)
     bands = {PRIORITY_US: 0, PRIORITY_HK: 0, PRIORITY_BKK: 0, PRIORITY_REST: 0}
     for c in queue:
         bands[c["priority"]] = bands.get(c["priority"], 0) + 1
