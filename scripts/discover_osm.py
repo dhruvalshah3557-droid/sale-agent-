@@ -760,6 +760,48 @@ ISO_AREAS: dict[str, str] = {
     "AE": "United Arab Emirates",
     "SG": "Singapore",
     "IN": "India",
+    "IT": "Italy",
+    "FR": "France",
+    "DE": "Germany",
+    "CH": "Switzerland",
+    "BE": "Belgium",
+    "ES": "Spain",
+    "NL": "Netherlands",
+    "CA": "Canada",
+    "AU": "Australia",
+    "JP": "Japan",
+    "KR": "South Korea",
+    "TW": "Taiwan",
+    "MY": "Malaysia",
+    "ID": "Indonesia",
+    "PH": "Philippines",
+    "VN": "Vietnam",
+    "SA": "Saudi Arabia",
+    "QA": "Qatar",
+    "KW": "Kuwait",
+    "BH": "Bahrain",
+    "OM": "Oman",
+    "TR": "Turkey",
+    "IL": "Israel",
+    "ZA": "South Africa",
+    "BR": "Brazil",
+    "MX": "Mexico",
+    "AT": "Austria",
+    "IE": "Ireland",
+    "NZ": "New Zealand",
+    "PL": "Poland",
+    "SE": "Sweden",
+    "DK": "Denmark",
+    "NO": "Norway",
+    "PT": "Portugal",
+    "GR": "Greece",
+    "CZ": "Czechia",
+    "RU": "Russia",
+    "UA": "Ukraine",
+    "EG": "Egypt",
+    "MA": "Morocco",
+    "NG": "Nigeria",
+    "KE": "Kenya",
 }
 
 
@@ -772,8 +814,15 @@ area["ISO3166-1"="{iso}"][admin_level=2]->.a;
   nwr["shop"="jewelry"]["email"](area.a);
   nwr["shop"="jewelry"]["contact:email"](area.a);
   nwr["craft"="jeweller"]["email"](area.a);
+  nwr["craft"="goldsmith"]["email"](area.a);
+  nwr["shop"="gems"]["email"](area.a);
   nwr["shop"="jewelry"]["website"](area.a);
   nwr["shop"="jewelry"]["contact:website"](area.a);
+  nwr["craft"="jeweller"]["website"](area.a);
+  nwr["craft"="goldsmith"]["website"](area.a);
+  nwr["shop"="gems"]["website"](area.a);
+  nwr["shop"="jewelry"]["phone"](area.a);
+  nwr["craft"="jeweller"]["phone"](area.a);
 );
 out center tags;
 """
