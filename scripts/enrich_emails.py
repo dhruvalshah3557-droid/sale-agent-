@@ -18,10 +18,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html as html_lib
 import re
 import sys
 import time
 from pathlib import Path
+from urllib.parse import urlparse
 
 import httpx
 
@@ -37,15 +39,32 @@ EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 # Addresses that are never a real person's inbox.
 JUNK_EMAIL = re.compile(
     r"(example\.|sentry|wixpress|@2x|\.png$|\.jpg$|\.jpeg$|\.gif$|\.webp$|"
-    r"\.svg$|\.css$|\.js$|domain\.com|email\.com$|yourdomain|sentry\.io)",
+    r"\.svg$|\.css$|\.js$|domain\.com|email\.com$|yourdomain|sentry\.io|"
+    r"cloudflare|schema\.org|w3\.org|googleapis|gstatic|facebook\.com|"
+    r"instagram\.com|twitter\.com|linkedin\.com|tiktok\.com|shopify\.com|"
+    r"squarespace|godaddy|wordpress\.com|noreply|no-reply|donotreply|"
+    r"hostmaster@|postmaster@|webmaster@|privacy@|legal@|abuse@|"
+    r"support@wix|users\.wix|myshopify|"
+    r"^xxx@|^test@|@xxx\.|placeholder|noreply@|no_reply)",
     re.I,
 )
-CONTACT_PATHS = ["", "/contact", "/contact-us", "/contactus", "/about",
-                 "/about-us", "/pages/contact", "/pages/contact-us"]
+PREFERRED_LOCAL = (
+    "info", "sales", "contact", "hello", "enquiry", "inquiry", "enquiries",
+    "office", "mail", "studio", "wholesale", "trade", "orders", "shop",
+    "team", "admin", "service", "services", "clientcare", "clients",
+)
+CONTACT_PATHS = [
+    "", "/contact", "/contact-us", "/contactus", "/contact.html",
+    "/about", "/about-us", "/aboutus",
+    "/pages/contact", "/pages/contact-us", "/pages/about",
+    "/en/contact", "/en/contact-us", "/en/about",
+    "/index.php/contact", "/contact-us/", "/connect",
+]
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                    "AppleWebKit/537.36 (KHTML, like Gecko) "
-                   "Chrome/120.0 Safari/537.36"),
+                   "Chrome/120.0.0.0 Safari/537.36"),
+    "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
 }
 
@@ -72,31 +91,121 @@ def slug_candidates(name: str) -> list[str]:
 
 def fetch_text(client: httpx.Client, url: str) -> str:
     try:
-        r = client.get(url, follow_redirects=True, timeout=12)
-        if r.status_code == 200 and "text/html" in r.headers.get("content-type", ""):
-            return r.text
+        r = client.get(url, follow_redirects=True, timeout=8)
+        ctype = r.headers.get("content-type", "")
+        body = r.text or ""
+        if r.status_code != 200 or len(body) < 400:
+            return ""
+        if "json" in ctype or url.endswith(".json"):
+            return body
+        if "text/html" in ctype or "text/plain" in ctype:
+            # Tiny homepages (under 1.5k) rarely publish a mailbox; contact
+            # pages and JSON often do even when short.
+            if len(body) < 1500 and not any(
+                p in url for p in ("contact", "about", ".json")
+            ):
+                return ""
+            return body
     except Exception:  # noqa: BLE001 - dead domains are expected
         return ""
     return ""
 
 
+def site_host(url: str) -> str:
+    host = (urlparse(url).hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return host
+
+
+def decode_cfemail(hexstr: str) -> str:
+    """Undo Cloudflare's data-cfemail obfuscation."""
+    try:
+        data = bytes.fromhex(hexstr)
+    except ValueError:
+        return ""
+    if not data:
+        return ""
+    key = data[0]
+    return "".join(chr(b ^ key) for b in data[1:])
+
+
+def collect_candidates(html: str) -> list[str]:
+    html = html_lib.unescape(html)
+    found: list[str] = []
+    seen: set[str] = set()
+
+    def add(raw: str) -> None:
+        cand = raw.strip().rstrip(".,;:)").lower()
+        cand = cand.replace("%20", "")
+        if not EMAIL_RE.fullmatch(cand) or JUNK_EMAIL.search(cand):
+            return
+        if cand not in seen:
+            seen.add(cand)
+            found.append(cand)
+
+    for m in re.finditer(r'data-cfemail="([0-9a-fA-F]+)"', html):
+        add(decode_cfemail(m.group(1)))
+    for m in re.finditer(r'mailto:([^"\'?>\s]+)', html, re.I):
+        add(m.group(1))
+    for m in EMAIL_RE.finditer(html):
+        add(m.group(0))
+    return found
+
+
+def pick_email(candidates: list[str], host: str) -> str:
+    """Prefer a same-domain inbox, then a trade local-part, then any real one."""
+    if not candidates:
+        return ""
+
+    def local(addr: str) -> str:
+        return addr.split("@", 1)[0]
+
+    def domain(addr: str) -> str:
+        return addr.split("@", 1)[-1]
+
+    same = [c for c in candidates if host and (domain(c) == host
+                                               or domain(c).endswith("." + host)
+                                               or host.endswith("." + domain(c)))]
+    pool = same or candidates
+    for pref in PREFERRED_LOCAL:
+        for c in pool:
+            if local(c) == pref or local(c).startswith(pref):
+                return c
+    return pool[0]
+
+
 def find_email(client: httpx.Client, base_url: str) -> str:
-    """Return the first plausible published email on the site, or ''."""
-    root = base_url.rstrip("/")
-    for path in CONTACT_PATHS:
+    """Return the best published email on the site, or ''."""
+    if not base_url.startswith("http"):
+        base_url = "https://" + base_url
+    parsed = urlparse(base_url)
+    root = f"{parsed.scheme}://{parsed.netloc}"
+    host = site_host(base_url)
+    all_found: list[str] = []
+    misses = 0
+    extra = ["/pages/contact.json", "/contact.json", "/pages/contact-us.json"]
+    for path in CONTACT_PATHS + extra:
         html = fetch_text(client, root + path)
         if not html:
+            if path == "" and parsed.scheme == "https":
+                html = fetch_text(client, "http://" + parsed.netloc + path)
+            if not html:
+                misses += 1
+                if misses >= 2 and path in CONTACT_PATHS:
+                    break
+                continue
+        misses = 0
+        all_found.extend(collect_candidates(html))
+        picked = pick_email(all_found, host)
+        if picked and (site_host("https://" + picked.split("@", 1)[-1]) == host
+                       or picked.split("@", 1)[0] in PREFERRED_LOCAL):
+            return picked
+        if path == "" and not all_found:
             continue
-        # Prefer mailto: links.
-        for m in re.finditer(r'mailto:([^"\'?>\s]+)', html, re.I):
-            candidate = m.group(1).strip()
-            if EMAIL_RE.fullmatch(candidate) and not JUNK_EMAIL.search(candidate):
-                return candidate.lower()
-        for m in EMAIL_RE.finditer(html):
-            candidate = m.group(0)
-            if not JUNK_EMAIL.search(candidate):
-                return candidate.lower()
-    return ""
+        if all_found and path not in ("", "/contact", "/contact-us", "/pages/contact"):
+            break
+    return pick_email(all_found, host)
 
 
 def load_rows(path: Path) -> tuple[list[str], list[list[str]]]:
@@ -123,6 +232,10 @@ def main() -> None:
     ap.add_argument("--csv", default=str(CSV_PATH), help="Prospect CSV to enrich")
     ap.add_argument("--websites", default=None,
                     help="CSV of company,website to use instead of guessing")
+    ap.add_argument("--country", action="append",
+                    help="Only enrich rows in this country (repeatable)")
+    ap.add_argument("--city", action="append",
+                    help="Only enrich rows in this city (repeatable)")
     ap.add_argument("--limit", type=int, default=0, help="Max rows to enrich")
     ap.add_argument("--guess", action="store_true",
                     help="Guess the domain from the company name when no website "
@@ -139,7 +252,15 @@ def main() -> None:
         sys.exit(f"\n  Unexpected header: {header}\n  Expected: {HEADER}\n")
     websites = load_websites(Path(args.websites) if args.websites else None)
 
+    COL_COUNTRY = HEADER.index("country")
+    COL_CITY = HEADER.index("city")
     todo = [r for r in rows if not r[COL_EMAIL].strip()]
+    if args.country:
+        wanted = {c.lower() for c in args.country}
+        todo = [r for r in todo if (r[COL_COUNTRY] or "").lower() in wanted]
+    if args.city:
+        wanted_cities = {c.lower() for c in args.city}
+        todo = [r for r in todo if (r[COL_CITY] or "").lower() in wanted_cities]
     # Rows with a recorded website first: they are the ones we can enrich
     # without guessing a domain.
     todo.sort(key=lambda r: 0 if r[COL_WEBSITE].strip() else 1)
@@ -147,8 +268,14 @@ def main() -> None:
         todo = todo[: args.limit]
     print(f"  {len(todo)} row(s) without an email; enriching ...", file=sys.stderr)
 
+    def write_csv() -> None:
+        with csv_path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(header)
+            w.writerows(rows)
+
     found = 0
-    with httpx.Client(headers=HEADERS) as client:
+    with httpx.Client(headers=HEADERS, timeout=12) as client:
         for row in todo:
             company = row[COL_COMPANY].strip()
             # Prefer the website OSM recorded. Only guess a domain when the
@@ -164,8 +291,6 @@ def main() -> None:
                 continue
             email = ""
             for url in candidates[:6]:
-                if not url.startswith("http"):
-                    url = "https://" + url
                 email = find_email(client, url)
                 if email:
                     break
@@ -173,6 +298,8 @@ def main() -> None:
                 row[COL_EMAIL] = email
                 found += 1
                 print(f"    {company:<34} -> {email}")
+                if not args.dry_run:
+                    write_csv()
             else:
                 print(f"    {company:<34} -> (none found)", file=sys.stderr)
             time.sleep(args.delay)
@@ -181,13 +308,9 @@ def main() -> None:
     if args.dry_run:
         print("  (dry run; nothing written)", file=sys.stderr)
         return
-    if not found:
-        return
-    with csv_path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(header)
-        w.writerows(rows)
-    print(f"  Wrote {csv_path}", file=sys.stderr)
+    if found:
+        write_csv()
+        print(f"  Wrote {csv_path}", file=sys.stderr)
 
 
 if __name__ == "__main__":

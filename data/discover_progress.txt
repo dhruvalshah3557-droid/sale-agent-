@@ -244,3 +244,62 @@ Valencia
 Seville
 Bilbao
 Palma
+Torrance
+Manhattan Diamond District
+SoHo New York
+Tsim Sha Tsui
+Jordan Yau Ma Tei
+Mong Kok
+Central Hong Kong
+Sheung Wan
+Wan Chai
+Causeway Bay
+Hung Hom
+North Point
+Kowloon City
+Greenwich CT
+Westport CT
+Palm Beach
+Palm Beach Gardens
+Aventura
+Coral Gables
+Bal Harbour
+Palm Desert
+Malibu
+Brooklyn
+Palm Springs
+Palo Alto
+Walnut Creek
+Bellevue
+Short Hills
+Paramus
+White Plains
+Aspen
+East Hampton
+Bethesda
+Alexandria VA
+Winter Park
+The Woodlands
+Frisco TX
+Manhasset
+Carmel
+Nantucket
+Bangkok Silom
+Bangkok Yaowarat
+Bangkok Sukhumvit
+Bangkok Asok
+Bangkok Charoen Krung
+Bangkok Ratchada
+Bangkok Sathorn
+Bangkok Chatuchak
+Sham Shui Po
+Kwun Tong
+Tsuen Wan
+Sha Tin
+Upper East Side
+Queens
+San Jose
+Southampton
+Chevy Chase
+Bangkok Pratunam
+Bangkok Siam

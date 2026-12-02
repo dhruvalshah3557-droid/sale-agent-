@@ -115,6 +115,41 @@ CITIES: dict[str, tuple[str, float, float, float, float]] = {
     "Des Moines": ("United States", 41.54, -93.66, 41.62, -93.56),
     "El Paso": ("United States", 31.74, -106.52, 31.82, -106.42),
     "Anchorage": ("United States", 61.18, -149.94, 61.24, -149.82),
+    "Manhattan Diamond District": ("United States", 40.754, -73.988, 40.761, -73.978),
+    "SoHo New York": ("United States", 40.720, -74.008, 40.730, -73.995),
+    "Upper East Side": ("United States", 40.760, -73.975, 40.785, -73.950),
+    "Brooklyn": ("United States", 40.620, -74.040, 40.740, -73.850),
+    "Queens": ("United States", 40.700, -73.960, 40.800, -73.740),
+    "Greenwich CT": ("United States", 41.010, -73.680, 41.080, -73.580),
+    "Westport CT": ("United States", 41.130, -73.380, 41.160, -73.330),
+    "Palm Beach": ("United States", 26.680, -80.060, 26.780, -80.030),
+    "Palm Beach Gardens": ("United States", 26.800, -80.120, 26.860, -80.060),
+    "Aventura": ("United States", 25.940, -80.160, 25.980, -80.120),
+    "Coral Gables": ("United States", 25.700, -80.300, 25.760, -80.240),
+    "Bal Harbour": ("United States", 25.880, -80.140, 25.900, -80.115),
+    "Palm Springs": ("United States", 33.800, -116.560, 33.860, -116.500),
+    "Palm Desert": ("United States", 33.700, -116.400, 33.760, -116.340),
+    "Malibu": ("United States", 34.020, -118.800, 34.060, -118.640),
+    "Palo Alto": ("United States", 37.420, -122.180, 37.460, -122.120),
+    "San Jose": ("United States", 37.300, -121.920, 37.380, -121.840),
+    "Walnut Creek": ("United States", 37.880, -122.080, 37.920, -122.040),
+    "Bellevue": ("United States", 47.600, -122.220, 47.640, -122.160),
+    "Short Hills": ("United States", 40.720, -74.350, 40.760, -74.300),
+    "Paramus": ("United States", 40.940, -74.090, 40.980, -74.050),
+    "White Plains": ("United States", 41.010, -73.790, 41.050, -73.740),
+    "Aspen": ("United States", 39.170, -106.850, 39.210, -106.800),
+    "Southampton": ("United States", 40.870, -72.420, 40.910, -72.360),
+    "East Hampton": ("United States", 40.950, -72.220, 40.980, -72.160),
+    "Bethesda": ("United States", 38.970, -77.130, 39.010, -77.080),
+    "Alexandria VA": ("United States", 38.790, -77.080, 38.830, -77.040),
+    "Chevy Chase": ("United States", 38.960, -77.090, 38.990, -77.060),
+    "Winter Park": ("United States", 28.580, -81.370, 28.620, -81.320),
+    "The Woodlands": ("United States", 30.140, -95.500, 30.200, -95.440),
+    "Frisco TX": ("United States", 33.120, -96.860, 33.180, -96.780),
+    "Paradise Valley": ("United States", 33.520, -111.980, 33.560, -111.920),
+    "Manhasset": ("United States", 40.780, -73.720, 40.810, -73.670),
+    "Carmel": ("United States", 36.540, -121.940, 36.570, -121.900),
+    "Nantucket": ("United States", 41.260, -70.140, 41.300, -70.070),
     # Canada
     "Toronto": ("Canada", 43.62, -79.44, 43.70, -79.34),
     "Vancouver": ("Canada", 49.25, -123.16, 49.32, -123.08),
@@ -196,6 +231,16 @@ CITIES: dict[str, tuple[str, float, float, float, float]] = {
     "Rajkot": ("India", 22.28, 70.78, 22.32, 70.82),
     # Thailand
     "Bangkok": ("Thailand", 13.72, 100.50, 13.76, 100.56),
+    "Bangkok Silom": ("Thailand", 13.718, 100.515, 13.732, 100.540),
+    "Bangkok Yaowarat": ("Thailand", 13.735, 100.505, 13.750, 100.520),
+    "Bangkok Pratunam": ("Thailand", 13.748, 100.535, 13.760, 100.555),
+    "Bangkok Siam": ("Thailand", 13.742, 100.525, 13.752, 100.545),
+    "Bangkok Sukhumvit": ("Thailand", 13.725, 100.555, 13.745, 100.590),
+    "Bangkok Asok": ("Thailand", 13.735, 100.555, 13.748, 100.570),
+    "Bangkok Charoen Krung": ("Thailand", 13.705, 100.510, 13.725, 100.525),
+    "Bangkok Ratchada": ("Thailand", 13.760, 100.560, 13.780, 100.580),
+    "Bangkok Sathorn": ("Thailand", 13.715, 100.525, 13.725, 100.545),
+    "Bangkok Chatuchak": ("Thailand", 13.800, 100.545, 13.820, 100.575),
     "Chiang Mai": ("Thailand", 18.77, 98.98, 18.81, 99.02),
     "Phuket": ("Thailand", 7.86, 98.36, 7.90, 98.40),
     "Pattaya": ("Thailand", 12.92, 100.87, 12.96, 100.91),
@@ -216,6 +261,20 @@ CITIES: dict[str, tuple[str, float, float, float, float]] = {
     "Da Nang": ("Vietnam", 16.03, 108.19, 16.07, 108.25),
     # Greater China
     "Hong Kong": ("Hong Kong", 22.25, 114.13, 22.34, 114.22),
+    "Tsim Sha Tsui": ("Hong Kong", 22.293, 114.165, 22.305, 114.185),
+    "Jordan Yau Ma Tei": ("Hong Kong", 22.305, 114.165, 22.320, 114.175),
+    "Mong Kok": ("Hong Kong", 22.315, 114.165, 22.325, 114.175),
+    "Central Hong Kong": ("Hong Kong", 22.275, 114.150, 22.288, 114.165),
+    "Sheung Wan": ("Hong Kong", 22.282, 114.145, 22.290, 114.155),
+    "Wan Chai": ("Hong Kong", 22.273, 114.168, 22.282, 114.185),
+    "Causeway Bay": ("Hong Kong", 22.277, 114.180, 22.285, 114.195),
+    "Hung Hom": ("Hong Kong", 22.295, 114.180, 22.310, 114.195),
+    "North Point": ("Hong Kong", 22.288, 114.190, 22.298, 114.205),
+    "Kowloon City": ("Hong Kong", 22.320, 114.185, 22.335, 114.200),
+    "Sham Shui Po": ("Hong Kong", 22.325, 114.155, 22.335, 114.170),
+    "Kwun Tong": ("Hong Kong", 22.310, 114.220, 22.320, 114.235),
+    "Tsuen Wan": ("Hong Kong", 22.365, 114.110, 22.380, 114.125),
+    "Sha Tin": ("Hong Kong", 22.375, 114.180, 22.390, 114.200),
     "Macau": ("Macau", 22.16, 113.52, 22.22, 113.58),
     "Shenzhen": ("China", 22.51, 114.02, 22.57, 114.10),
     "Shanghai": ("China", 31.20, 121.42, 31.27, 121.52),
@@ -391,7 +450,7 @@ CITIES: dict[str, tuple[str, float, float, float, float]] = {
     "Montevideo": ("Uruguay", -34.91, -56.18, -34.88, -56.14),
     "Asuncion": ("Paraguay", -25.30, -57.64, -25.27, -57.60),
     "La Paz": ("Bolivia", -16.51, -68.16, -16.48, -68.12),
-    "San Jose": ("Costa Rica", 9.92, -84.10, 9.95, -84.06),
+    "San Jose CR": ("Costa Rica", 9.92, -84.10, 9.95, -84.06),
     "Panama City": ("Panama", 8.97, -79.54, 9.00, -79.50),
     "Guatemala City": ("Guatemala", 14.60, -90.53, 14.64, -90.49),
     "Santo Domingo": ("Dominican Republic", 18.46, -69.94, 18.49, -69.90),
@@ -454,6 +513,10 @@ def overpass_query(bbox: tuple[float, float, float, float]) -> str:
   way["shop"="jewelry"]({box});
   node["shop"="watches"]({box});
   way["shop"="watches"]({box});
+  node["craft"="jeweller"]({box});
+  way["craft"="jeweller"]({box});
+  node["shop"="gold"]({box});
+  way["shop"="gold"]({box});
 );
 out center tags;
 """
@@ -469,19 +532,30 @@ HEADERS = {"User-Agent": "ColourDiam-prospect-research/1.0 (sales@colourdiam.com
 
 def fetch(bbox: tuple[float, float, float, float]) -> list[dict] | None:
     """Return OSM elements, or None when every mirror failed (so the caller
-    does not mark the city done and it retries next run)."""
+    does not mark the city done and it retries next run).
+
+    A 200 with zero elements is treated as a miss (regional extract or a
+    drained instance) and the next mirror is tried. Only an empty result
+    from every reachable planet mirror is accepted as truly empty.
+    """
     q = overpass_query(bbox)
+    empty_ok = None
     for url in MIRRORS:
         for attempt in range(2):
             try:
                 r = httpx.post(url, data={"data": q}, headers=HEADERS, timeout=90)
                 if r.status_code == 200:
-                    return r.json().get("elements", [])
+                    elements = r.json().get("elements", [])
+                    if elements:
+                        return elements
+                    empty_ok = []
+                    print(f"    {url} -> 200 empty, trying next", file=sys.stderr)
+                    break
                 print(f"    {url} -> HTTP {r.status_code}", file=sys.stderr)
             except Exception as e:  # noqa: BLE001 - network flakiness is expected
                 print(f"    {url} -> {type(e).__name__}", file=sys.stderr)
             time.sleep(3)
-    return None
+    return empty_ok
 
 
 def is_chain(name: str) -> bool:
