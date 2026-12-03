@@ -110,7 +110,76 @@ GENERIC_LOCALS = {
     "reception", "concierge", "inquiry", "inquiries", "contactus", "ecom",
     "webmaster", "postmaster", "noreply", "no-reply", "me", "crm",
     "berlin", "nyc", "london", "paris", "hk", "dubai", "shop", "store",
+    "booking", "bookings", "reservations", "reservation", "events", "event",
+    "customercare", "customers", "customer", "clients", "client", "inbox",
+    "admin", "management", "manager", "director", "owner", "jewellery",
+    "jewelry", "jewellers", "jewelers", "diamond", "diamonds", "gold",
+    "craftinghub", "crafting", "studio", "design", "designs", "atelier",
+    "boutique", "collection", "collections", "gallery", "gold", "gems",
 }
+
+
+# Common first names only. A local-part is treated as a person only when its
+# first token is on this list, so "booking@" or "craftinghub@" never becomes a
+# fake greeting. Unknown tokens fall back to "Dear <Company> team,".
+PERSON_NAMES = {
+    "aaron", "adam", "adrian", "alan", "albert", "alex", "alexander", "alexandra",
+    "alice", "alison", "amanda", "amber", "amy", "andrea", "andrew", "angela",
+    "anna", "anne", "anthony", "antonio", "arthur", "ashley", "austin",
+    "barbara", "ben", "benjamin", "bernard", "beth", "bill", "billy", "bob",
+    "bobby", "brandon", "brenda", "brian", "bruce", "bryan",
+    "cameron", "carl", "carlos", "carol", "caroline", "catherine", "chad",
+    "charles", "charlotte", "chris", "christian", "christina", "christine",
+    "christopher", "cindy", "claire", "claudia", "clay", "colin", "craig",
+    "dan", "daniel", "daniela", "danny", "darren", "dave", "david", "dean",
+    "deborah", "dennis", "derek", "diana", "diane", "donald", "donna", "doug",
+    "douglas", "dylan",
+    "edward", "elena", "eli", "elizabeth", "ella", "emily", "emma", "eric",
+    "erica", "erik", "ethan", "eva", "evan",
+    "frank", "fred", "frederick",
+    "gabe", "gabriel", "gail", "gary", "george", "gerald", "gina", "glen",
+    "glenn", "grace", "greg", "gregory",
+    "hannah", "harold", "harry", "heather", "helen", "henry", "howard",
+    "ian", "irene", "isaac", "ivan",
+    "jack", "jacob", "jake", "james", "jamie", "jan", "jane", "janet", "jason",
+    "jay", "jean", "jeff", "jeffrey", "jennifer", "jenny", "jeremy", "jerry",
+    "jesse", "jessica", "jim", "jimmy", "joan", "joe", "joel", "john", "jon",
+    "jonathan", "jordan", "jose", "joseph", "josh", "joshua", "joyce", "juan",
+    "judy", "julia", "julian", "julie", "justin",
+    "karen", "kate", "katherine", "kathy", "keith", "kelly", "ken", "kenneth",
+    "kevin", "kim", "kimberly", "kris", "kristen", "kyle",
+    "larry", "laura", "lauren", "lee", "leo", "leon", "leslie", "linda", "lisa",
+    "liz", "lloyd", "logan", "louis", "louise", "lucas", "lucy", "luis", "luke",
+    "lynn",
+    "maggie", "malcolm", "marc", "marco", "marcus", "margaret", "maria",
+    "marie", "marilyn", "mario", "marion", "mark", "marsha", "martha", "martin",
+    "mary", "mason", "matt", "matthew", "maureen", "max", "megan", "melissa",
+    "michael", "michelle", "mike", "miles", "molly", "monica",
+    "nancy", "naomi", "natalie", "nathan", "neil", "nicholas", "nick", "nicole",
+    "noah", "nora",
+    "olivia", "oliver", "oscar",
+    "pablo", "pam", "pamela", "pat", "patricia", "patrick", "paul", "paula",
+    "pedro", "peter", "phil", "philip", "phillip", "phyllis",
+    "rachel", "ralph", "randy", "raymond", "rebecca", "richard", "rick", "rita",
+    "rob", "robert", "roberto", "robin", "rod", "roger", "ron", "ronald",
+    "rosa", "rose", "ross", "roy", "ruben", "russell", "ruth", "ryan",
+    "sally", "sam", "samantha", "samuel", "sandra", "sara", "sarah", "scott",
+    "sean", "sergio", "seth", "shane", "shannon", "sharon", "shawn", "sheila",
+    "shelly", "sherry", "simon", "sophia", "sophie", "stacy", "stan", "stanley",
+    "stefan", "stella", "stephanie", "stephen", "steve", "steven", "stuart",
+    "sue", "susan", "suzanne",
+    "tamara", "tanya", "ted", "teresa", "terry", "theresa", "thomas", "tim",
+    "timothy", "tina", "todd", "tom", "tommy", "tony", "tracy", "travis",
+    "tyler",
+    "valerie", "vanessa", "victor", "victoria", "vincent",
+    "walter", "wayne", "wendy", "wesley", "william", "willie",
+    "yolanda", "yvonne", "zach", "zachary", "zoe",
+}
+
+
+def _looks_like_person(token: str) -> bool:
+    """A local-part is a person only when its first token is a common name."""
+    return token.isalpha() and token in PERSON_NAMES
 
 
 def first_name_for(row: dict) -> str:
@@ -123,7 +192,7 @@ def first_name_for(row: dict) -> str:
         return ""
     local = email.split("@")[0]
     token = local.replace(".", " ").replace("_", " ").replace("-", " ").split()[0]
-    if token in GENERIC_LOCALS or not token.isalpha() or len(token) < 2:
+    if token in GENERIC_LOCALS or not _looks_like_person(token):
         return ""
     # Do not treat a word that is really the company or domain as a person.
     company = (row.get("company name") or "").lower()
@@ -215,9 +284,12 @@ def load_state(path: Path,
             email = (row.get("email") or "").strip().lower()
             status = (row.get("status") or "").strip()
             ts = (row.get("timestamp") or "").strip()
+            note = (row.get("note") or "").lower()
             if not email:
                 continue
-            if status in {"sent", "failed"}:
+            # A connection failure is not a delivery outcome; allow a retry.
+            transient = "smtpserverdisconnected" in note or "connection lost" in note
+            if status == "failed" and not transient:
                 if _row_wave(row) == wave:
                     attempted.add(email)
             if status == "sent":
