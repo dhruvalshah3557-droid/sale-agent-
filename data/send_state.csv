@@ -1907,3 +1907,4 @@ timestamp,email,company,status,note
 2026-12-02T20:42:19.934351+00:00,info@zavius.com,Zavius Jewelers,sent,html gmail wave1
 2026-12-02T20:43:08.638449+00:00,sales@zimmerbrothers.com,Zimmer Brothers,sent,html gmail wave1
 2026-12-02T20:43:57.760559+00:00,info@zoltandavid.com,ZOLTAN DAVID,sent,html gmail wave1
+2026-12-03T00:06:38.906745+00:00,booking@diamond-ratchada.in.th,Diamond Residence Ratchada,failed,"SMTPAuthenticationError: (525, '5.7.1 Unauthorized IP address') brevo wave1 blocked"
