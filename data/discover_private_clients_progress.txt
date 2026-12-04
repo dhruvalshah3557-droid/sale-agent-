@@ -212,3 +212,100 @@ Johor Bahru
 Chengdu
 Berlin
 Munich
+Irvine
+Manhattan Diamond District
+Brooklyn
+Queens
+Greenwich CT
+Westport CT
+Palm Beach
+Palm Beach Gardens
+Aventura
+Bal Harbour
+Palm Desert
+Malibu
+Palo Alto
+San Jose
+Bellevue
+Paramus
+White Plains
+Aspen
+Southampton
+East Hampton
+Bethesda
+Chevy Chase
+Winter Park
+The Woodlands
+Manhasset
+Carmel
+Nantucket
+Midtown Fifth Avenue
+Lower East Side
+Staten Island
+Bronx
+Hoboken
+Great Neck
+Garden City NY
+Scarsdale
+Stamford CT
+New Haven
+Newport RI
+Wellesley
+Ardmore PA
+King of Prussia
+Cherry Hill
+Tysons VA
+Annapolis
+Miami Beach
+Brickell
+Jupiter FL
+St Petersburg FL
+Fort Myers
+Buckhead
+Highland Park Dallas
+River Oaks Houston
+Galleria Houston
+Cherry Creek Denver
+Summerlin
+Birmingham MI
+Beachwood OH
+Milwaukee
+Nashville Green Hills
+Santa Barbara
+Montecito
+Costa Mesa
+Calabasas
+Los Gatos
+Burlingame
+Waikiki
+Wailea
+Bangkok Thonglor
+Yuen Long
+Tuen Mun
+Admiralty
+Quarry Bay
+Bangkok Yaowarat
+Bangkok Pratunam
+Bangkok Siam
+Bangkok Sukhumvit
+Bangkok Asok
+Bangkok Charoen Krung
+Bangkok Ratchada
+Bangkok Sathorn
+Bangkok Chatuchak
+Tsim Sha Tsui
+Jordan Yau Ma Tei
+Mong Kok
+Central Hong Kong
+Sheung Wan
+Wan Chai
+Causeway Bay
+Hung Hom
+North Point
+Kowloon City
+Sham Shui Po
+Tsuen Wan
+Sha Tin
+Frankfurt
+Hamburg
+Cologne

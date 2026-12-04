@@ -350,3 +350,39 @@ Laguna Beach
 Costa Mesa
 Calabasas
 Los Gatos
+Burlingame
+Mill Valley
+Kirkland WA
+Waikiki
+Wailea
+Bangkok Thonglor
+Bangkok Phrom Phong
+Yuen Long
+Tuen Mun
+Admiralty
+Quarry Bay
+Graz
+Marbella
+Lisbon
+Porto
+Athens
+Thessaloniki
+Nicosia
+Limassol
+Valletta
+Copenhagen
+Aarhus
+Stockholm
+Gothenburg
+Malmo
+Oslo
+Bergen
+Helsinki
+Reykjavik
+Warsaw
+Krakow
+Gdansk
+Wroclaw
+Prague
+Brno
+Budapest
