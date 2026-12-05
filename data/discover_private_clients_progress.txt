@@ -309,3 +309,32 @@ Sha Tin
 Frankfurt
 Hamburg
 Cologne
+Sherman Oaks
+SoHo New York
+Upper East Side
+Coral Gables
+Palm Springs
+Walnut Creek
+Short Hills
+Alexandria VA
+Paradise Valley
+Cambridge MA
+McLean VA
+Arlington VA
+Delray Beach
+Naples Fifth Ave
+Las Vegas Strip
+Troy MI
+Edina MN
+Laguna Beach
+Mill Valley
+Kirkland WA
+Bangkok Phrom Phong
+Bangkok Silom
+Kwun Tong
+Salzburg
+Graz
+Dusseldorf
+Stuttgart
+Dresden
+Antwerp
