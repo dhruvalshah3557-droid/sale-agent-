@@ -80,11 +80,18 @@ run the `sheet-sync` workflow (manual trigger, dry-run by default).
 
 ## Sending (current setup, 2026-12-01)
 
-- Two pipes, From marketing@colourdiam.com, shared send_state (never email twice):
-  Google Workspace (`--via gmail`, smtp.gmail.com) and Brevo (`--via brevo`,
-  smtp-relay.brevo.com). Each cap 300/day. Never SMTP-BCC. Copies file into
-  marketing@ over IMAP. `.github/workflows/daily-send.yml` runs `--via brevo`
-  at 02:00 UTC.
+- Pipes, From marketing@colourdiam.com, shared send_state (never email twice):
+  Google Workspace (`--via gmail`, smtp.gmail.com), Brevo SMTP (`--via brevo`,
+  smtp-relay.brevo.com, key `xsmtpsib-...`) and the Brevo transactional HTTP
+  API (`--via brevo-api`, key `xkeysib-...`). Each pipe cap 300/day (Brevo SMTP
+  and API share the same 300). Never SMTP-BCC. SMTP pipes copy into marketing@
+  over IMAP. `.github/workflows/daily-send.yml` runs at 02:00 UTC; it uses
+  `--via brevo-api` when a `BREVO_API_KEY` secret (xkeysib-) is set, else falls
+  back to `--via brevo`.
+- Brevo SMTP is IP-restricted: GitHub runner IPs intermittently get
+  `525 5.7.1 Unauthorized IP address`. The HTTP API is not IP-restricted, so add
+  an `xkeysib-` key as the `BREVO_API_KEY` secret to make the daily action
+  reliable. The SMTP key alone works only from an authorized IP.
 - Order: USA, Hong Kong, Bangkok/Thailand, rest; custom domains before free.
 - HTML: wave 1 `templates/newsletter_intro.html`, then wave 2
   `templates/newsletter_followup.html` on the same list. Greeting: real name,
