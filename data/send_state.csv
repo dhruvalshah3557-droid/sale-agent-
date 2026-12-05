@@ -2213,3 +2213,4 @@ timestamp,email,company,status,note
 2026-12-03T05:52:52.644745+00:00,dannyleedesigns@bigpond.com,Danny Lee Designs,sent,html brevo wave1
 2026-12-03T05:53:14.354824+00:00,bernstein@chello.at,Das Bernsteinzimmer,sent,html brevo wave1
 2026-12-04T02:58:39.768156+00:00,kontakt@schmuckhaus-esens.de,Das Schmuckhaus,failed,"SMTPAuthenticationError: (525, '5.7.1 Unauthorized IP address') brevo wave1 blocked"
+2026-12-05T10:24:40.332636+00:00,info@bethannjudge.com,Beth Ann Designs,failed,"SMTPAuthenticationError: (525, '5.7.1 Unauthorized IP address') brevo wave1 blocked"
