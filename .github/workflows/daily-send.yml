@@ -64,14 +64,16 @@ jobs:
           IMAP_USERNAME: ${{ secrets.IMAP_USERNAME }}
           IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
         run: |
-          if [ -z "${BREVO_API_KEY:-}" ]; then
-            echo "::error::No Brevo API key secret found. Set BREVO_API_KEY."
-            exit 1
-          fi
           EXTRA=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          if [ -n "${BREVO_API_KEY:-}" ]; then
+            PIPE="brevo-api"
+          else
+            echo "::warning::No Brevo API key secret; falling back to SMTP (may hit the IP restriction). Add BREVO_API_KEY with an xkeysib- key to fix the 525 block."
+            PIPE="brevo"
+          fi
           PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py \
-            --via brevo-api \
+            --via "$PIPE" \
             --limit "${{ github.event.inputs.limit || 300 }}" \
             --daily-cap 300 $EXTRA
 
