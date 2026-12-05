@@ -3,9 +3,11 @@
 Rules baked in:
   - custom domains first, then free-provider inboxes (gmail/hotmail/yahoo)
   - never emails a competitor domain or a non-ASCII address
-  - two pipes: Google Workspace (SMTP_*) and Brevo (BREVO_SMTP_*),
-    shared send_state so nobody is emailed twice on the same wave.
-    Copies land in marketing@ over IMAP, not SMTP BCC.
+  - three pipes: Google Workspace (SMTP_*) and Brevo SMTP (BREVO_SMTP_*) and
+    the Brevo transactional HTTP API (BREVO_API_KEY, via brevo-api -- not
+    subject to the SMTP IP restriction), shared send_state so nobody is
+    emailed twice on the same wave.
+    Copies land in marketing@ over IMAP, not SMTP BCC (SMTP pipes only).
   - wave 1 = newsletter_intro; wave 2 = newsletter_followup (same list)
 
     .venv/bin/python scripts/send_campaign.py --via gmail --limit 300 --pause 8
@@ -46,9 +48,19 @@ def _read_dotenv() -> None:
 
 
 def load_env(via: str = "gmail"):
-    """SMTP from Workspace (SMTP_*) or Brevo (BREVO_SMTP_*). IMAP is always marketing@."""
+    """SMTP from Workspace (SMTP_*), Brevo SMTP (BREVO_SMTP_*) or the Brevo
+    transactional HTTP API (BREVO_API_KEY). IMAP is always marketing@."""
     _read_dotenv()
-    if via == "brevo":
+    api_key = ""
+    if via == "brevo-api":
+        for name in ("BREVO_API_KEY", "BREVO_KEY", "BREVO_API",
+                     "SENDINBLUE_API_KEY", "BREVO_API_KEY_ALT"):
+            val = (os.getenv(name) or "").strip()
+            if val:
+                api_key = val
+                break
+        host, port, user, password = "api.brevo.com", 0, "", ""
+    elif via == "brevo":
         host = (os.getenv("BREVO_SMTP_HOST") or "smtp-relay.brevo.com").strip()
         port = int((os.getenv("BREVO_SMTP_PORT") or "587").strip() or 587)
         user = (os.getenv("BREVO_SMTP_USERNAME") or "").strip()
@@ -60,6 +72,7 @@ def load_env(via: str = "gmail"):
         password = os.getenv("SMTP_PASSWORD", "").strip()
     return SimpleNamespace(
         via=via,
+        brevo_api_key=api_key,
         smtp_host=host,
         smtp_port=port,
         smtp_username=user,
@@ -252,8 +265,8 @@ def _priority(country: str, city: str, domain: str) -> int:
 
 def _row_via(row: dict) -> str:
     via = (row.get("via") or "").strip().lower()
-    if via in {"gmail", "brevo"}:
-        return via
+    if via in {"gmail", "brevo", "brevo-api"}:
+        return "brevo" if via.startswith("brevo") else via
     note = (row.get("note") or "").lower()
     if "brevo" in note:
         return "brevo"
@@ -466,6 +479,43 @@ class ImapSentBox:
             pass
 
 
+class BrevoApiError(Exception):
+    """A non-transient rejection from the Brevo transactional API."""
+
+
+async def send_via_brevo_api(env, to_email: str, subject: str, html: str,
+                             text: str, client) -> str:
+    """Send one email through the Brevo transactional HTTP API.
+
+    The HTTP API is not subject to the SMTP 'Authorized IPs' restriction that
+    returns 525 / 5.7.1 on shared CI runners. Returns 'sent' or raises; a 401
+    (bad key) aborts the whole batch, transient 429/5xx can be retried.
+    """
+    payload = {
+        "sender": {"name": "Colour Diam", "email": FROM_ADDR},
+        "to": [{"email": to_email}],
+        "subject": subject,
+        "htmlContent": html,
+        "textContent": text,
+        "replyTo": {"email": FROM_ADDR},
+        "headers": {
+            "List-Unsubscribe": f"<mailto:{FROM_ADDR}?subject=unsubscribe>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
+    }
+    resp = await client.post(
+        "https://api.brevo.com/v3/smtp/email",
+        json=payload,
+        headers={"api-key": env.brevo_api_key, "accept": "application/json"},
+    )
+    if resp.status_code in (200, 201, 202):
+        return "sent"
+    body = (resp.text or "")[:200]
+    if resp.status_code in (401, 403):
+        raise BrevoApiError(f"HTTP {resp.status_code} bad API key: {body}")
+    raise RuntimeError(f"HTTP {resp.status_code}: {body}")
+
+
 async def send_one(env, to_email: str, subject: str, html: str, text: str,
                    sent_box: ImapSentBox | None = None) -> str:
     msg = _build_message(to_email, subject, html, text)
@@ -497,8 +547,9 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=300, help="Max sends this run")
     ap.add_argument("--daily-cap", type=int, default=300,
                     help="Hard cap for this pipe today (Workspace and Brevo each 300)")
-    ap.add_argument("--via", choices=["gmail", "brevo"], default="gmail",
-                    help="gmail = Google Workspace SMTP_*; brevo = BREVO_SMTP_*")
+    ap.add_argument("--via", choices=["gmail", "brevo", "brevo-api"], default="gmail",
+                    help="gmail = Workspace SMTP_*; brevo = BREVO_SMTP_*; "
+                         "brevo-api = Brevo transactional HTTP API (BREVO_API_KEY)")
     ap.add_argument("--wave", type=int, choices=[1, 2], default=1,
                     help="1 = intro, 2 = follow-up to the same list")
     ap.add_argument("--pause", type=float, default=8,
@@ -516,7 +567,8 @@ def main() -> None:
     state_path = Path(args.state)
     sent, attempted, per_day = load_state(state_path, args.wave)
     today = date.today().isoformat()
-    already_today = per_day.get((today, args.via), 0)
+    cap_via = "brevo" if args.via in {"brevo", "brevo-api"} else args.via
+    already_today = per_day.get((today, cap_via), 0)
 
     cap = args.daily_cap or args.limit
     if args.warmup_start:
@@ -565,14 +617,39 @@ def main() -> None:
 
     async def run():
         backlog = []
-        sent_box = ImapSentBox(env)
+        use_api = args.via == "brevo-api"
+        sent_box = None if use_api else ImapSentBox(env)
+        client = None
+        if use_api:
+            import httpx
+            client = httpx.AsyncClient(timeout=30)
         try:
             for i, (c, subject, html, text) in enumerate(to_send):
                 blocked = False
                 try:
-                    status = await send_one(env, c["email"], subject, html, text,
-                                            sent_box)
+                    if use_api:
+                        status = await send_via_brevo_api(
+                            env, c["email"], subject, html, text, client)
+                    else:
+                        status = await send_one(env, c["email"], subject, html,
+                                                text, sent_box)
                     note = f"html {args.via} wave{args.wave}"
+                except BrevoApiError as ex:
+                    # Wrong/revoked key: every further send would fail too.
+                    status = "failed"
+                    note = f"{type(ex).__name__}: {str(ex)[:160]} {args.via} wave{args.wave} blocked"
+                    row = {
+                        "timestamp": datetime.now(timezone.utc).isoformat(),
+                        "email": c["email"], "company": c["company"],
+                        "status": status, "note": note,
+                    }
+                    backlog.append(row)
+                    append_state(state_path, [row])
+                    print(f"    {status:<7} {c['company']:<30} {c['email']} {note}",
+                          flush=True)
+                    print("  Brevo API key rejected. Stopping this batch.",
+                          flush=True)
+                    break
                 except Exception as ex:  # noqa: BLE001
                     status = "failed"
                     err = str(ex)[:160]
@@ -592,13 +669,16 @@ def main() -> None:
                 print(f"    {status:<7} {c['company']:<30} {c['email']} {note}",
                       flush=True)
                 if blocked:
-                    print("  Gmail blocked a message. Stopping this batch.",
+                    print("  Sender blocked a message. Stopping this batch.",
                           flush=True)
                     break
                 if args.pause > 0 and i < len(to_send) - 1:
                     await asyncio.sleep(args.pause)
         finally:
-            sent_box.close()
+            if sent_box is not None:
+                sent_box.close()
+            if client is not None:
+                await client.aclose()
         done = sum(1 for r in backlog if r["status"] == "sent")
         print(f"\n  Sent {done}/{len(to_send)}. State: {state_path}")
 
