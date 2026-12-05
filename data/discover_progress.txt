@@ -449,3 +449,24 @@ Cali
 Cartagena
 Lima
 Cusco
+Quito
+Guayaquil
+Caracas
+Montevideo
+Asuncion
+La Paz
+San Jose CR
+Panama City
+Guatemala City
+Santo Domingo
+Punta Cana
+San Juan
+Havana
+Kingston
+Port of Spain
+Nassau
+Bridgetown
+Oranjestad
+Willemstad
+Hamilton
+George Town
