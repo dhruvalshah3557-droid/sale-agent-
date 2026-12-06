@@ -2215,3 +2215,303 @@ timestamp,email,company,status,note
 2026-12-04T02:58:39.768156+00:00,kontakt@schmuckhaus-esens.de,Das Schmuckhaus,failed,"SMTPAuthenticationError: (525, '5.7.1 Unauthorized IP address') brevo wave1 blocked"
 2026-12-05T10:24:40.332636+00:00,info@bethannjudge.com,Beth Ann Designs,failed,"SMTPAuthenticationError: (525, '5.7.1 Unauthorized IP address') brevo wave1 blocked"
 2026-12-06T10:05:27.448166+00:00,info@kingjewelrydesign.com,King Jewelers,failed,"SMTPAuthenticationError: (525, '5.7.1 Unauthorized IP address') brevo wave1 blocked"
+2026-12-05T08:38:59.820022+00:00,info@bethannjudge.com,Beth Ann Designs,sent,html brevo wave1
+2026-12-05T08:39:11.521725+00:00,info@kingjewelrydesign.com,King Jewelers,sent,html brevo wave1
+2026-12-05T08:39:22.765001+00:00,info@premierjewelers.com,Premier Jewelers,sent,html brevo wave1
+2026-12-05T08:39:34.889667+00:00,info@shivajewelers.com,Shiva Jewelers,sent,html brevo wave1
+2026-12-05T08:39:45.688963+00:00,60-01250@zoloto585.ru,585 Gold,sent,html brevo wave1
+2026-12-05T08:39:56.750886+00:00,53-01210@zoloto585.ru,585 Zolotoy,sent,html brevo wave1
+2026-12-05T08:40:07.695614+00:00,info@adelagold.cz,Adela Gold,sent,html brevo wave1
+2026-12-05T08:40:19.196780+00:00,hello@adriennewroath.com,Adrienne Wroath,sent,html brevo wave1
+2026-12-05T08:40:30.154883+00:00,agat.jubiler@gmail.pl,Agat,sent,html brevo wave1
+2026-12-05T08:40:42.696216+00:00,machico@valores.pt,Agência Valores Machico,sent,html brevo wave1
+2026-12-05T08:40:54.478394+00:00,info@aidaimpact.com,AIDA Impact Showroom and Shop,sent,html brevo wave1
+2026-12-05T08:41:05.581414+00:00,info@albertsjewellery.com,Albert's,sent,html brevo wave1
+2026-12-05T08:41:16.597110+00:00,sales@aleksjewellersltd.co.uk,Aleks Jewellers,sent,html brevo wave1
+2026-12-05T08:41:28.030701+00:00,info@aliciamai.com,Alicia Mai,sent,html brevo wave1
+2026-12-05T08:41:39.604646+00:00,info@asjewellers.co.uk,Alistair Stewart Jewellers,sent,html brevo wave1
+2026-12-05T08:41:50.140512+00:00,info@allure.cz,Allure,sent,html brevo wave1
+2026-12-05T08:42:00.808144+00:00,brno.olympia@alo.cz,ALO diamonds,sent,html brevo wave1
+2026-12-05T08:42:11.349307+00:00,brno.olympia@alove.cz,ALove,sent,html brevo wave1
+2026-12-05T08:42:22.327832+00:00,shop@altinbas.bg,Altınbaş,sent,html brevo wave1
+2026-12-05T08:42:33.180647+00:00,sklep@amibijoux.pl,ami bijoux,sent,html brevo wave1
+2026-12-05T08:42:43.615520+00:00,kontakt@amoro.pl,Amoro Showroom Jubilerski,sent,html brevo wave1
+2026-12-05T08:42:55.231619+00:00,info@guldsmedrudholm.com,Anders Rudholm,sent,html brevo wave1
+2026-12-05T08:43:07.554010+00:00,info@andrenoir.co.uk,Andre Noir,sent,html brevo wave1
+2026-12-05T08:43:19.826341+00:00,kontakt@zlatara.net,Andrejevic,sent,html brevo wave1
+2026-12-05T08:43:30.560172+00:00,support@andrewberry.com,Andrew Berry Jewellery,sent,html brevo wave1
+2026-12-05T08:43:42.579613+00:00,anita-jewelry@yandex.ru,anita-jewelry,sent,html brevo wave1
+2026-12-05T08:43:53.256454+00:00,anneli@glassjazz.ee,ANNELI ENDLA,sent,html brevo wave1
+2026-12-05T08:44:04.461799+00:00,antiquariat@sarrafgroup.com,antiquariat (India) pvt Ltd.,sent,html brevo wave1
+2026-12-05T08:44:14.779522+00:00,contato@apheliajoias.com,Aphelia Jóias,sent,html brevo wave1
+2026-12-05T08:44:25.462031+00:00,apreciattajr@terra.com.br,Apreciatta Jóias,sent,html brevo wave1
+2026-12-05T08:44:35.923595+00:00,info@armedandgorgeous.com,Armed & Gorgeous,sent,html brevo wave1
+2026-12-05T08:44:46.621031+00:00,artdiamond@vzoloto.com,Art Diamond,sent,html brevo wave1
+2026-12-05T08:44:57.336137+00:00,sklep@art-jewellery.pl,Art Jewellery,sent,html brevo wave1
+2026-12-05T08:45:08.129803+00:00,artemiuda@netuno.com.br,Artemiúda,sent,html brevo wave1
+2026-12-05T08:45:18.700718+00:00,caroline@cali.se,Atelier Ädelsmide,sent,html brevo wave1
+2026-12-05T08:45:29.290363+00:00,atelje@guldbros.se,Ateljé Guld-Bros,sent,html brevo wave1
+2026-12-05T08:45:40.605563+00:00,smycken@ateljemariasoderholm.se,Ateljé Maria Söderholm,sent,html brevo wave1
+2026-12-05T08:45:51.155480+00:00,info@ourivesariaatlantis.com,Atlantis Ourivesaria,sent,html brevo wave1
+2026-12-05T08:46:02.506622+00:00,info@aurellio.cz,Aurellio,sent,html brevo wave1
+2026-12-05T08:46:15.131204+00:00,info@aurior.cz,Aurior,sent,html brevo wave1
+2026-12-05T08:46:26.496885+00:00,info@autumnandmay.co.uk,Autumn and May,sent,html brevo wave1
+2026-12-05T08:46:37.015294+00:00,info@avantijewellers.co.uk,Avanti Fine Jewellery,sent,html brevo wave1
+2026-12-05T08:46:48.615563+00:00,ak.jewelry_service@mail.ru,Aк,sent,html brevo wave1
+2026-12-05T08:46:59.570493+00:00,b.jewellery@aol.co.uk,B Jewellery,sent,html brevo wave1
+2026-12-05T08:47:10.129677+00:00,info@balturotas.lv,Baltu rotas,sent,html brevo wave1
+2026-12-05T08:47:20.578728+00:00,buzz@beadoirme.co.uk,Beadoir,sent,html brevo wave1
+2026-12-05T08:47:31.408200+00:00,service@beaujanglesofnorwich.co.uk,Beaujangles,sent,html brevo wave1
+2026-12-05T08:47:42.148227+00:00,sales@benzie.co.uk,Benzie,sent,html brevo wave1
+2026-12-05T08:47:52.570088+00:00,bergen@steinsenter.no,Bergen Steinsenter,sent,html brevo wave1
+2026-12-05T08:48:03.127840+00:00,kontakt@berggrensjuveler.se,Berggrens juveler,sent,html brevo wave1
+2026-12-05T08:48:13.631370+00:00,info@thebhimajewellery.com,Bhima Jewellery Madurai,sent,html brevo wave1
+2026-12-05T08:48:24.006351+00:00,biuro@bigdiamond.pl,Big Diamond,sent,html brevo wave1
+2026-12-05T08:48:35.002314+00:00,info@bijoubox.gr,Bijou Box,sent,html brevo wave1
+2026-12-05T08:48:45.661983+00:00,office@blankabijuterie.ro,BIJUTERIA BLANKA,sent,html brevo wave1
+2026-12-05T08:48:56.116936+00:00,magazin@regallux.ro,Bijuteria Regal,sent,html brevo wave1
+2026-12-05T08:49:06.743041+00:00,sivbjorkman@swipnet.se,Björkmans Ur & Guld,sent,html brevo wave1
+2026-12-05T08:49:17.286526+00:00,ulsteinvik@bjorklund.no,Bjørklund Ulsteinvik,sent,html brevo wave1
+2026-12-05T08:49:27.920707+00:00,bojtiekszer@bojtiekszer.hu,Bojti Ékszermanufaktúra,sent,html brevo wave1
+2026-12-05T08:49:38.519219+00:00,alexey@boxshop.ua,Box Shop,sent,html brevo wave1
+2026-12-05T08:49:48.873209+00:00,sales@bradleyhatch.com,Bradley Hatch,sent,html brevo wave1
+2026-12-05T08:50:00.524975+00:00,brazi@brazi.pl,Brazi Druse Jewelry,sent,html brevo wave1
+2026-12-05T08:50:11.166969+00:00,info@brilas.cz,Brilas,sent,html brevo wave1
+2026-12-05T08:50:21.983789+00:00,info@bronnitsy.com,Bronnitsky Yuvelir,sent,html brevo wave1
+2026-12-05T08:50:32.711593+00:00,info@bronskijewellers.co.za,Bronski Jewellers,sent,html brevo wave1
+2026-12-05T08:50:43.707808+00:00,sue@suefosterjewellery.co.uk,Brunel Raj,sent,html brevo wave1
+2026-12-05T08:50:54.624015+00:00,sales@bryanstonjewellers.co.za,Bryanston Jewellers,sent,html brevo wave1
+2026-12-05T08:51:05.362208+00:00,info@bulliontradingcenter.com,BTC Gold,sent,html brevo wave1
+2026-12-05T08:51:16.078902+00:00,info@bulevardidiamond.fi,Bulevardi Diamond,sent,html brevo wave1
+2026-12-05T08:51:28.006486+00:00,sales@cwsellors.com,C W Sellors,sent,html brevo wave1
+2026-12-05T08:51:38.544041+00:00,info@cestmoi.rs,C'est moi,sent,html brevo wave1
+2026-12-05T08:51:49.313446+00:00,info@carlhoff.se,Carl Hoff,sent,html brevo wave1
+2026-12-05T08:52:00.022946+00:00,hello@carolinehjerpe.se,Caroline Hjerpe,sent,html brevo wave1
+2026-12-05T08:52:10.774704+00:00,contato@carolinesemijoias.com.br,Caroline Semijoias,sent,html brevo wave1
+2026-12-05T08:52:21.676372+00:00,sales@carrsjewellers.co.uk,Carr,sent,html brevo wave1
+2026-12-05T08:52:32.083014+00:00,casaaffonso@casaaffonso.com.br,Casa Affonso,sent,html brevo wave1
+2026-12-05T08:52:42.775429+00:00,chelmsford@charlesfish.co.uk,Charles Fish,sent,html brevo wave1
+2026-12-05T08:52:53.314427+00:00,info@charlesnobel.com,Charles Nobel,sent,html brevo wave1
+2026-12-05T08:53:03.837968+00:00,info@cherubsjewellery.com,Cherubs Jewellery,sent,html brevo wave1
+2026-12-05T08:53:14.235483+00:00,contact@cheshiregoldxchange.co.uk,Cheshire Gold Xchange,sent,html brevo wave1
+2026-12-05T08:53:24.710204+00:00,christine@christinessadler.com,Christine Sadler Unforgettable Jewellery,sent,html brevo wave1
+2026-12-05T08:53:35.231220+00:00,info@christopherevansgoldsmiths.co.uk,Christopher Evans,sent,html brevo wave1
+2026-12-05T08:53:45.662204+00:00,contato@clashrings.com,Clash Rings,sent,html brevo wave1
+2026-12-05T08:53:56.063596+00:00,rbbizuterie@rbbizuterie.cz,Cocco,sent,html brevo wave1
+2026-12-05T08:54:06.453902+00:00,florapraha@corial.cz,Corial,sent,html brevo wave1
+2026-12-05T08:54:16.836608+00:00,info@atelier-creative.cz,Creative,sent,html brevo wave1
+2026-12-05T08:54:27.321828+00:00,puebla@grupocristal.com.mx,Cristal Joyas,sent,html brevo wave1
+2026-12-05T08:54:37.941314+00:00,info@onstyle.cz,Crystal Bijou,sent,html brevo wave1
+2026-12-05T08:54:48.290097+00:00,enquiries@customandco.com,Custom & Co,sent,html brevo wave1
+2026-12-05T08:54:58.733734+00:00,liem@leeandtee.vn,Cửa Hàng Trang Sức Lee&Tee,sent,html brevo wave1
+2026-12-05T08:55:09.146887+00:00,support@harrisjewels.com,D. Harris Nadar Jewellery,sent,html brevo wave1
+2026-12-05T08:55:19.477578+00:00,kontakt@dalaguldsmide.se,Dala Guldsmide,sent,html brevo wave1
+2026-12-05T08:55:29.884774+00:00,customerservice@danielladraper.com,Daniella Draper Manufacturing,sent,html brevo wave1
+2026-12-05T08:55:40.156781+00:00,info@darkrain.store,Darkrain,sent,html brevo wave1
+2026-12-05T08:55:50.668809+00:00,info@davelli.be,DAVELLI Fine Jewelry,sent,html brevo wave1
+2026-12-05T08:56:01.049906+00:00,monmouth@davidchristopher.co.uk,David Christopher,sent,html brevo wave1
+2026-12-05T08:56:11.404311+00:00,info@davidscholl.com,David Sholl,sent,html brevo wave1
+2026-12-05T08:56:21.657599+00:00,info@davididegioielleria.it,Davide,sent,html brevo wave1
+2026-12-05T08:56:31.992764+00:00,info@deboeck-juweliers.be,De Boeck,sent,html brevo wave1
+2026-12-05T08:56:42.473033+00:00,info@juwelendebruyne.be,De Bruyne,sent,html brevo wave1
+2026-12-05T08:56:52.690898+00:00,info@edelsmidsebladel.nl,De Edelsmidse,sent,html brevo wave1
+2026-12-05T08:57:03.244786+00:00,info@juwelierdelaet.be,De Laet,sent,html brevo wave1
+2026-12-05T08:57:13.548391+00:00,s-de-loewe@t-online.de,de loewe,sent,html brevo wave1
+2026-12-05T08:57:23.907282+00:00,gioielleria-demarco@virgilio.it,De Marco Gioielleria,sent,html brevo wave1
+2026-12-05T08:57:34.193585+00:00,demicheligioielli@libero.it,De Micheli Gioielli,sent,html brevo wave1
+2026-12-05T08:57:44.472055+00:00,info@deschatkamer.nl,De Shatkamer,sent,html brevo wave1
+2026-12-05T18:34:56.847991+00:00,info@destefanivenezia.it,De Stefani,sent,html brevo wave1
+2026-12-05T18:35:08.496547+00:00,info@detiemposdeantano.com,De Tiempos de Antaño,sent,html brevo wave1
+2026-12-05T18:35:20.301957+00:00,info@de-ungaria.com,De Ungaria,sent,html brevo wave1
+2026-12-05T18:35:32.111488+00:00,info@het-juweliershuis.nl,De Vaal,sent,html brevo wave1
+2026-12-05T18:35:42.946732+00:00,info@devriesjuwelier.nl,De Vries Juwelier,sent,html brevo wave1
+2026-12-05T18:35:53.729658+00:00,info@deaddollsshop.de,DeadDoll's Needful Things,sent,html brevo wave1
+2026-12-05T18:36:05.520776+00:00,info@deadlock.gr,Deadlock,sent,html brevo wave1
+2026-12-05T18:36:19.931343+00:00,info@dearestdiamonds.com,Dearest Diamonds,sent,html brevo wave1
+2026-12-05T18:36:31.215361+00:00,info@deborah-bijoux.be,Deborah Bijoux,sent,html brevo wave1
+2026-12-05T18:36:42.444415+00:00,info@dedome.it,Dedome,sent,html brevo wave1
+2026-12-05T18:36:53.812333+00:00,studio@deirdreodonnell.ie,Deirdre O'Donnell,sent,html brevo wave1
+2026-12-05T18:37:05.395077+00:00,deise@deisys.se,Deisys,sent,html brevo wave1
+2026-12-05T18:37:17.143919+00:00,mirydb_@hotmail.it,Della Bella Preziosi,sent,html brevo wave1
+2026-12-05T18:37:28.847890+00:00,hello@delmora.co.uk,DELMORA,sent,html brevo wave1
+2026-12-05T18:37:39.473040+00:00,info@demaldemilano.com,Demaldè,sent,html brevo wave1
+2026-12-05T18:37:49.924113+00:00,contact@bijouterie-peyrin.fr,Denis Peyrin,sent,html brevo wave1
+2026-12-05T18:38:00.566543+00:00,info@juwelier-deniz.de,Deniz,sent,html brevo wave1
+2026-12-05T18:38:12.058237+00:00,freiburg@dergoldmann.com,Der Goldmann Freiburg,sent,html brevo wave1
+2026-12-05T18:38:22.881039+00:00,derek@fastmail.com.au,Derek Courtis Jewellery,sent,html brevo wave1
+2026-12-05T18:38:33.447353+00:00,bizuteria@desabizuteria.pl,Des Arte,sent,html brevo wave1
+2026-12-05T18:38:44.919618+00:00,hellosupport@designsbynaturegems.com,Designs By Nature Gems,sent,html brevo wave1
+2026-12-05T18:38:55.126623+00:00,info@juwelendesmet.be,Desmet,sent,html brevo wave1
+2026-12-05T18:39:05.730325+00:00,nadev01@bluewin.ch,Devine,sent,html brevo wave1
+2026-12-05T18:39:16.726456+00:00,info@dhokan.de,Dhokan,sent,html brevo wave1
+2026-12-05T18:39:27.627359+00:00,info@dima-schmuck.de,DI-MA L´orfèvre,sent,html brevo wave1
+2026-12-05T18:39:38.238612+00:00,info@diamani.com,Diamani,sent,html brevo wave1
+2026-12-05T18:39:49.361726+00:00,info@diamant.ie,Diamant,sent,html brevo wave1
+2026-12-05T18:40:00.429997+00:00,press@diamantipertutti.com,Diamanti per tutti,sent,html brevo wave1
+2026-12-05T18:40:11.297395+00:00,info@svadbagold.com,Diamond & Свадьба,sent,html brevo wave1
+2026-12-05T18:40:22.595410+00:00,welcome@diamondworld.be,Diamond World,sent,html brevo wave1
+2026-12-05T18:40:33.678530+00:00,info@diamondsforless.ca,Diamonds for Less,sent,html brevo wave1
+2026-12-05T18:40:44.463487+00:00,support@diamondsinternational.be,Diamonds International,sent,html brevo wave1
+2026-12-05T18:40:55.420080+00:00,info@diamondsonvesting.be,Diamonds on Vesting,sent,html brevo wave1
+2026-12-05T18:41:06.246629+00:00,web@dianaporter.co.uk,Diana Porter,sent,html brevo wave1
+2026-12-05T18:41:17.535543+00:00,info@didsbury-jewellers.uk,Didsbury Jewellers,sent,html brevo wave1
+2026-12-05T18:41:28.459993+00:00,info@diegoldschmiede-werner.de,die goldschmiede Artroom,sent,html brevo wave1
+2026-12-05T18:41:39.255527+00:00,info@die-goldschmiede-foerster.de,Die Goldschmiede Carola Förster,sent,html brevo wave1
+2026-12-05T18:41:49.637558+00:00,info@die-goldschmiede-wetzlar.de,Die Goldschmiede Wetzlar,sent,html brevo wave1
+2026-12-05T18:42:00.193925+00:00,info@diegoldwaage.it,Die Goldwaage Edelmetallhandel,sent,html brevo wave1
+2026-12-05T18:42:11.130465+00:00,info@dielasermanufaktur.de,Die Lasermanufaktur,sent,html brevo wave1
+2026-12-05T18:42:22.475465+00:00,heike@die-perlenfischerin.de,Die Perlenfischerin,sent,html brevo wave1
+2026-12-05T18:42:33.372313+00:00,info@bacatus.de,Die Perlerie Bacatus,sent,html brevo wave1
+2026-12-05T18:42:44.685118+00:00,info@dietruhe.de,Die Truhe,sent,html brevo wave1
+2026-12-05T18:42:55.924648+00:00,info@din-style.de,Din-Style,sent,html brevo wave1
+2026-12-05T18:43:07.004458+00:00,info@d-dm.ch,dina moutragi,sent,html brevo wave1
+2026-12-05T18:43:18.869161+00:00,info@dinhvan.fr,Dinh Van,sent,html brevo wave1
+2026-12-05T18:43:29.862654+00:00,diron@diron.hu,Diron,sent,html brevo wave1
+2026-12-05T18:43:40.731071+00:00,contabilidad@andromedamx.com,Distribuciones Andromeda,sent,html brevo wave1
+2026-12-05T18:43:51.316809+00:00,info@diva-amsterdam.com,Diva,sent,html brevo wave1
+2026-12-05T18:44:02.760542+00:00,info@dixonjewellers.com,Dixon Jewellers,sent,html brevo wave1
+2026-12-05T18:44:13.748583+00:00,dobner.portopiccolo@dobner.it,Dobner,sent,html brevo wave1
+2026-12-05T18:44:24.728191+00:00,info@doji.vn,Doji,sent,html brevo wave1
+2026-12-05T18:44:35.895364+00:00,vitastudia@yandex.ru,Dolce Vita,sent,html brevo wave1
+2026-12-05T18:44:46.413650+00:00,info@domaicajoyero.com,Domaica Joyero,sent,html brevo wave1
+2026-12-05T18:44:57.911036+00:00,info@domusauri.it,Domus Auri,sent,html brevo wave1
+2026-12-05T18:45:08.874166+00:00,mail@dorisimhoff.de,Doris Imhoff Schmuck,sent,html brevo wave1
+2026-12-05T18:45:19.593797+00:00,info@doris-in-the-hamptons.com,Doris in the Hamptons,sent,html brevo wave1
+2026-12-05T18:45:30.352025+00:00,graz@dorotheum.at,Dorotheum Juwelier,sent,html brevo wave1
+2026-12-05T18:45:41.606417+00:00,info@peymann.de,dorte peymann,sent,html brevo wave1
+2026-12-05T18:45:52.101912+00:00,info@dote.lt,Dote Jewellery,sent,html brevo wave1
+2026-12-05T18:46:03.076343+00:00,contact@douze-paris.fr,Douze,sent,html brevo wave1
+2026-12-05T18:46:14.111887+00:00,mail@drahtzauber.de,Drahtzauber,sent,html brevo wave1
+2026-12-05T18:46:24.512789+00:00,info@dreesejuweliers.nl,Dreese Juweliers,sent,html brevo wave1
+2026-12-05T18:46:36.169267+00:00,contato@driprata.com.br,Dri Prata,sent,html brevo wave1
+2026-12-05T18:46:47.148401+00:00,info@drieslepla.be,Dries Lepla,sent,html brevo wave1
+2026-12-05T18:46:58.004029+00:00,droomfabriek@planet.nl,Droomfabriek de Groot & de Jong,sent,html brevo wave1
+2026-12-05T18:47:08.617633+00:00,monika@monikadroste.com,Droste Design,sent,html brevo wave1
+2026-12-05T18:47:19.121612+00:00,info@dkdistribution.co.nz,Dryberg/Kern,sent,html brevo wave1
+2026-12-05T18:47:30.003191+00:00,contact.sofinco@sofinco.fr,Dubail,sent,html brevo wave1
+2026-12-05T18:47:40.557362+00:00,atelierducart@sunrise.ch,Ducart,sent,html brevo wave1
+2026-12-05T18:47:51.495135+00:00,info@dumoulin-ingelmunster.be,Dumoulin Optiek Juwelen Horloges,sent,html brevo wave1
+2026-12-05T18:48:02.602986+00:00,mail@duo.bg,Duo,sent,html brevo wave1
+2026-12-05T18:48:15.583123+00:00,info@duvar.ca,Duvar,sent,html brevo wave1
+2026-12-05T18:48:26.122233+00:00,info@optik-doerre.de,Dörre,sent,html brevo wave1
+2026-12-05T18:48:36.722430+00:00,info@eandejewellery.com,e&e,sent,html brevo wave1
+2026-12-05T18:48:48.361587+00:00,info@juwelierpepping.de,E. Pepping,sent,html brevo wave1
+2026-12-05T18:49:00.320802+00:00,info@eh-warford.co.uk,E.H. Warford,sent,html brevo wave1
+2026-12-05T18:49:11.194311+00:00,info@east-jewellery.de,East Jewellery,sent,html brevo wave1
+2026-12-05T18:49:22.311967+00:00,info@edelundmehr.de,Edel & Mehr,sent,html brevo wave1
+2026-12-05T18:49:33.138406+00:00,info@goudmerk.com,Edelsmederij Goudmerk,sent,html brevo wave1
+2026-12-05T18:49:44.525975+00:00,info@edelsmederij-verweij.nl,Edelsmederij Verweij,sent,html brevo wave1
+2026-12-05T18:49:55.182439+00:00,info@edelsmidjet.nl,Edelsmid Atelier,sent,html brevo wave1
+2026-12-05T18:50:07.225157+00:00,info@petervanheugtenedelsmid.nl,Edelsmid Peter van Heugten,sent,html brevo wave1
+2026-12-05T18:50:18.657623+00:00,info@silvrants.nl,Edelsmid Silvrants,sent,html brevo wave1
+2026-12-05T18:50:30.375535+00:00,info@edelsteinealbert.de,Edelsteinecke Scholz,sent,html brevo wave1
+2026-12-05T18:50:40.765108+00:00,info@ursulakranz.de,edelwerk,sent,html brevo wave1
+2026-12-05T18:50:51.763601+00:00,info@edinburghjewelleryrepair.co.uk,Edinburgh Jewellery Repair,sent,html brevo wave1
+2026-12-05T18:51:03.043364+00:00,mg@edouardgenton.com,Edouard Genton Cap-Ferret,sent,html brevo wave1
+2026-12-05T18:51:14.204760+00:00,info@eestijuveel.ee,Eesti Juveel,sent,html brevo wave1
+2026-12-05T18:51:25.309980+00:00,info@egne.sk,EGNE,sent,html brevo wave1
+2026-12-05T18:51:36.830271+00:00,info@ehrlich-kerken.de,Ehrlich,sent,html brevo wave1
+2026-12-05T18:51:50.385189+00:00,susannewittig@goldmail.de,eigenart Schmuckwerkstatt,sent,html brevo wave1
+2026-12-05T18:51:59.513116+00:00,atelier@einzigartigkreativ@ch,Einzigartig kreativ,failed,ValueError: Address '<>' contains characters not permitted in an SMTP mailbox brevo wave1
+2026-12-05T18:52:10.300857+00:00,mail@elcorazon.vn,El Corazon - Ювелирный салон,sent,html brevo wave1
+2026-12-05T18:52:21.636370+00:00,ynaf@elrobleazul.com,El Roble Azul,sent,html brevo wave1
+2026-12-05T18:52:32.809424+00:00,karolin.puppe@elbgoldschmiede.de,Elb - Goldschmiede Parey,sent,html brevo wave1
+2026-12-05T18:52:44.582544+00:00,info@joyeriaelifer.es,Elifer Joyeros,sent,html brevo wave1
+2026-12-05T18:52:55.294792+00:00,info@elisabethjuweliers.nl,Elisabeth,sent,html brevo wave1
+2026-12-05T18:53:06.141263+00:00,sales@eliteprecious.com,Elite Precious,sent,html brevo wave1
+2026-12-05T18:53:17.490696+00:00,info@elje-sieraden.nl,Elje,sent,html brevo wave1
+2026-12-05T18:53:28.615560+00:00,e.hackner@schmuckbiotop.de,Elke Hackner Schmuckbiotop,sent,html brevo wave1
+2026-12-05T18:53:39.140933+00:00,elke@smellenbergh.be,Elke Smellenbergh,sent,html brevo wave1
+2026-12-05T18:53:49.781711+00:00,bijouteriepeltier@wanadoo.fr,Ematine,sent,html brevo wave1
+2026-12-05T18:54:00.596983+00:00,saintdie@emblema.store,Emblema Store,sent,html brevo wave1
+2026-12-05T18:54:11.310142+00:00,shop@emmanuellezysman.fr,Emmanuelle Zysman,sent,html brevo wave1
+2026-12-05T18:54:22.054747+00:00,russia@endlessjewelry.ru,Endless jewelry,sent,html brevo wave1
+2026-12-05T18:54:33.696492+00:00,hello@energie-amulett.de,Energie Amulett,sent,html brevo wave1
+2026-12-05T18:54:44.630965+00:00,store@engelbert1920.com,Engelbert,sent,html brevo wave1
+2026-12-05T20:02:38.327778+00:00,ephesus-schmuck@t-online.de,Ephesus,sent,html brevo wave1
+2026-12-05T20:02:48.720009+00:00,auktionshalle@eppli.com,Eppli Auktionshalle,sent,html brevo wave1
+2026-12-05T20:02:59.021866+00:00,badenbaden@eppli.com,Eppli im Kurgarten,sent,html brevo wave1
+2026-12-05T20:03:09.303857+00:00,ueberlingen@eppli.com,Eppli Repräsentanz,sent,html brevo wave1
+2026-12-05T20:03:19.703227+00:00,erdenreich@emailn.de,Erdenreich,sent,html brevo wave1
+2026-12-05T20:03:30.255640+00:00,esower@hotmail.fr,Erika Sower,sent,html brevo wave1
+2026-12-05T20:03:40.545140+00:00,info@myerline.com,Erline,sent,html brevo wave1
+2026-12-05T20:03:50.894143+00:00,info@ersetechnic.com,Ersetechnic,sent,html brevo wave1
+2026-12-05T20:04:01.243931+00:00,contact@bijouterie-horlogerie-escanez.fr,Escanez,sent,html brevo wave1
+2026-12-05T20:04:11.883335+00:00,info@esljewellery.ie,ESL Jewellery,sent,html brevo wave1
+2026-12-05T20:04:22.370012+00:00,contact@essor32.com,essor,sent,html brevo wave1
+2026-12-05T20:04:32.876836+00:00,mgritz@este-juwelen.de,ESTE-Juwelen GmbH,sent,html brevo wave1
+2026-12-05T20:04:43.747732+00:00,info@estelleuk.com,Estelle Ear Piercing Ltd,sent,html brevo wave1
+2026-12-05T20:04:54.393495+00:00,wecare@eternitystouch.com,"Eternity's Touch, Inc.",sent,html brevo wave1
+2026-12-05T20:05:04.697060+00:00,enquire@kerstinlaibach.com,Ethische Goldschmiede,sent,html brevo wave1
+2026-12-05T20:05:14.900038+00:00,contact@ethniks-shop.com,Ethniks,sent,html brevo wave1
+2026-12-05T20:05:25.205425+00:00,katerinasvd@ukr.net,Etno shop,sent,html brevo wave1
+2026-12-05T20:05:35.585634+00:00,garry@euloqueenopal.com.au,"Eulo Telegraph House Gallery, Eulo Queen Opal Centre & Eulo Queen Coffee",sent,html brevo wave1
+2026-12-05T20:05:46.023164+00:00,info@evaringe.de,eva Trauringwelten,sent,html brevo wave1
+2026-12-05T20:05:56.598373+00:00,concierge@evelyne-m.ch,Evelyne-M,sent,html brevo wave1
+2026-12-05T20:06:07.189459+00:00,info@evelynsdottir.de,evelynsdottir,sent,html brevo wave1
+2026-12-05T20:06:19.299629+00:00,orders@momnt.ru,Evgenia Moment,sent,html brevo wave1
+2026-12-05T20:06:29.653821+00:00,info@expressions.ee,Expressions,sent,html brevo wave1
+2026-12-05T20:06:40.334370+00:00,fbmarcelino@seznam.cz,F. B. Marcelino,sent,html brevo wave1
+2026-12-05T20:06:50.651570+00:00,contact@fabienajzenberg.com,Fabien Ajzenberg,sent,html brevo wave1
+2026-12-05T20:07:00.776250+00:00,belsky@fabos.cz,FABOS,sent,html brevo wave1
+2026-12-05T20:07:11.113302+00:00,fabriceletang@orange.fr,Fabrice Létang,sent,html brevo wave1
+2026-12-05T20:07:21.664993+00:00,info@fabriciusgreen.com,Fabricius Green,sent,html brevo wave1
+2026-12-05T20:07:31.923715+00:00,info@goldschmiede-rastede.de,FacettenReich,sent,html brevo wave1
+2026-12-05T20:07:42.435327+00:00,info@juwelier-falkenberg.de,Falkenberg Goldankauf & Trauringstudio,sent,html brevo wave1
+2026-12-05T20:07:52.783961+00:00,fantaisiesdecoquette@laposte.fr,Fantaisies de Coquette,sent,html brevo wave1
+2026-12-05T20:08:03.097097+00:00,contact@fascinato.com,Fascinato,sent,html brevo wave1
+2026-12-05T20:08:13.281167+00:00,info@fashiongold.lt,Fashion Gold,sent,html brevo wave1
+2026-12-05T20:08:23.495612+00:00,donate@opencart.com,Fashion jewelry,sent,html brevo wave1
+2026-12-05T20:08:33.804605+00:00,info@fata-morgana.ch,Fata Morgana,sent,html brevo wave1
+2026-12-05T20:08:43.921779+00:00,contact@fav-gallery.fr,Fav Gallery,sent,html brevo wave1
+2026-12-05T20:08:54.318124+00:00,juwelier.w.fassbender@t-online.de,Faßbender,sent,html brevo wave1
+2026-12-05T20:09:04.738150+00:00,info@fecarotta.com,Fecarotta Gioielli,sent,html brevo wave1
+2026-12-05T20:09:14.993896+00:00,office@feichtinger.biz,Feichtinger Schmuckhandel,sent,html brevo wave1
+2026-12-05T20:09:25.252363+00:00,info@atelier-feingold.de,Fein Gold,sent,html brevo wave1
+2026-12-05T20:09:35.689880+00:00,info@fejn.com,fejn jewelry,sent,html brevo wave1
+2026-12-05T20:09:46.312025+00:00,kontakt@j-felber.at,Felber's Nfg,sent,html brevo wave1
+2026-12-05T20:09:56.727664+00:00,contact@felsbijoux.com,Fels,sent,html brevo wave1
+2026-12-05T20:10:08.191417+00:00,info@ferrimerlier.be,Ferri Merlier,sent,html brevo wave1
+2026-12-05T20:10:18.318342+00:00,info@fetzer-moosburg.de,Fetzer Schmuck,sent,html brevo wave1
+2026-12-05T20:10:28.722147+00:00,info@goldschmiedin-melle.de,Feuer und Flamme Goldschmiedin,sent,html brevo wave1
+2026-12-05T20:10:38.976746+00:00,grgioielleria@alice.it,Ficarazzi,sent,html brevo wave1
+2026-12-05T20:10:49.175155+00:00,juweel@fienleroy.be,Fien Leroy,sent,html brevo wave1
+2026-12-05T20:10:59.568595+00:00,sales@fifthavenuejewellers.com,Fifth Avenue Jewellers,sent,html brevo wave1
+2026-12-05T20:11:10.371576+00:00,info@finegoldbullion.ca,Fine Gold Bullion,sent,html brevo wave1
+2026-12-05T20:11:20.688559+00:00,contact@fine-jewellers.com,Fine Jewellers,sent,html brevo wave1
+2026-12-05T20:11:31.147673+00:00,shop@fioridililla.com,Fiori di Lillà,sent,html brevo wave1
+2026-12-05T20:11:41.592426+00:00,wojciuch.jub@wp.pl,Firma Jubilerska Wojciuch,sent,html brevo wave1
+2026-12-05T20:11:51.989446+00:00,info@goldfischer.com,Fischer & Co,sent,html brevo wave1
+2026-12-05T20:12:03.367784+00:00,info@fischer-ries.de,Fischer-Ries,sent,html brevo wave1
+2026-12-05T20:12:13.566422+00:00,horst.fischnaller@hotmail.de,Fischnaller Horst,sent,html brevo wave1
+2026-12-05T20:12:24.019935+00:00,info@flammelle.be,Flammelle,sent,html brevo wave1
+2026-12-05T20:12:35.007318+00:00,valerie@fleckenstein-schmuck.de,Fleckenstein Schmuck,sent,html brevo wave1
+2026-12-05T20:12:45.560916+00:00,fernandocmatos@netcabo.pt,FMatos,sent,html brevo wave1
+2026-12-05T20:12:55.900459+00:00,lab@foglianera.com,Foglianera,sent,html brevo wave1
+2026-12-05T20:13:06.397176+00:00,info@formundwert.de,Form & Wert,sent,html brevo wave1
+2026-12-05T20:13:16.689109+00:00,info@fourgallery.com,Four,sent,html brevo wave1
+2026-12-05T20:13:26.935900+00:00,info@francescobarbato.com,Francesco Barbato,sent,html brevo wave1
+2026-12-05T20:13:38.147538+00:00,sales@francisandgaye.co.uk,Francis & Gaye,sent,html brevo wave1
+2026-12-05T20:13:48.537135+00:00,info@marfurt.com,Franz Marfurt,sent,html brevo wave1
+2026-12-05T20:13:58.891796+00:00,uhren.amberger@inode.at,Friedrich Amberger,sent,html brevo wave1
+2026-12-05T20:14:09.409988+00:00,info@frohmann.be,Frohmann,sent,html brevo wave1
+2026-12-05T20:14:19.782534+00:00,contact.sofinco@sofinco.fr,Frojo,sent,html brevo wave1
+2026-12-05T20:14:30.909309+00:00,info@fucsia.pt,Fucsia,sent,html brevo wave1
+2026-12-05T20:14:41.164634+00:00,info@goldschmiede-funk.de,Funk,sent,html brevo wave1
+2026-12-05T20:14:51.652667+00:00,nikolgg@otenet.gr,G & L jewelery,sent,html brevo wave1
+2026-12-05T20:15:02.068344+00:00,gaime.bijoux@orange.fr,G'aime,sent,html brevo wave1
+2026-12-05T20:15:13.239449+00:00,contact@davisonjewellers.com,G. Davison & Sons,sent,html brevo wave1
+2026-12-05T20:15:23.878161+00:00,info@gabriellavicino.com,Gabriella Vicino,sent,html brevo wave1
+2026-12-05T20:15:34.707361+00:00,e-mail@exemple.com,Gaby LF,sent,html brevo wave1
+2026-12-05T20:15:45.818905+00:00,info@gaddigioielleria.it,Gaddi,sent,html brevo wave1
+2026-12-05T20:15:56.070839+00:00,info@juwelier-gadebusch.de,Gadebusch,sent,html brevo wave1
+2026-12-05T20:16:06.566412+00:00,info@galbuseragioielli.it,Galbusera Gioielli,sent,html brevo wave1
+2026-12-05T20:16:17.014814+00:00,info@ametyst-galerie.cz,Galerie Ametyst,sent,html brevo wave1
+2026-12-05T20:16:27.343263+00:00,info@isabella-hund-gallery.de,Galerie Isabella Hund,sent,html brevo wave1
+2026-12-05T20:16:37.971989+00:00,info@loesreek.nl,Galerie Loes Reek,sent,html brevo wave1
+2026-12-05T20:16:48.117974+00:00,info@galeriepunkt.de,Galerie Punkt,sent,html brevo wave1
+2026-12-05T20:16:58.667633+00:00,support@galle.co.jp,gallé,sent,html brevo wave1
+2026-12-05T20:17:09.408536+00:00,info@gabelschmuck.de,Galome,sent,html brevo wave1
+2026-12-05T20:17:19.536416+00:00,info@gardigioielli.com,Gardi Gioielli,sent,html brevo wave1
+2026-12-05T20:17:29.947457+00:00,contact@garel.fr,Garel,sent,html brevo wave1
+2026-12-05T20:17:41.374959+00:00,service@gasbijoux.fr,Gas,sent,html brevo wave1
