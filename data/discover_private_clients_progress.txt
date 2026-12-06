@@ -368,3 +368,14 @@ Oslo
 Bergen
 Reykjavik
 Warsaw
+Rotterdam
+Lisbon
+Athens
+Limassol
+Helsinki
+Krakow
+Gdansk
+Wroclaw
+Prague
+Brno
+Budapest
