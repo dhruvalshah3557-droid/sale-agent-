@@ -379,3 +379,67 @@ Wroclaw
 Prague
 Brno
 Budapest
+Bucharest
+Cluj-Napoca
+Sofia
+Zagreb
+Dubrovnik
+Belgrade
+Ljubljana
+Saint Petersburg
+Kyiv
+Lviv
+Tallinn
+Riga
+Vilnius
+Johannesburg
+Sandton
+Cape Town
+Durban
+Lagos
+Abuja
+Mombasa
+Cairo
+Alexandria
+Casablanca
+Marrakech
+Accra
+Addis Ababa
+Port Louis
+Sao Paulo
+Rio de Janeiro
+Salvador
+Curitiba
+Porto Alegre
+Recife
+Fortaleza
+Mexico City
+Guadalajara
+Monterrey
+Cancun
+Puebla
+Merida
+Tijuana
+Buenos Aires
+Rosario
+Santiago
+Valparaiso
+Bogota
+Medellin
+Cali
+Cusco
+Quito
+Guayaquil
+Caracas
+Montevideo
+Asuncion
+La Paz
+Panama City
+Guatemala City
+Santo Domingo
+Punta Cana
+San Juan
+Kingston
+Port of Spain
+Bridgetown
+Willemstad
