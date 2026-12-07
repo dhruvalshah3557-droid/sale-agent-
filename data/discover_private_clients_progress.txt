@@ -443,3 +443,21 @@ Kingston
 Port of Spain
 Bridgetown
 Willemstad
+Split
+Bratislava
+Moscow
+Odesa
+Pretoria
+Nairobi
+Rabat
+Tunis
+Dar es Salaam
+Belo Horizonte
+Brasilia
+Cordoba
+Cartagena
+Lima
+Havana
+Oranjestad
+Hamilton
+George Town
