@@ -461,3 +461,5 @@ Havana
 Oranjestad
 Hamilton
 George Town
+San Jose CR
+Nassau
