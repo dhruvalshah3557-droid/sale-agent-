@@ -2516,3 +2516,4 @@ timestamp,email,company,status,note
 2026-12-05T20:17:29.947457+00:00,contact@garel.fr,Garel,sent,html brevo wave1
 2026-12-05T20:17:41.374959+00:00,service@gasbijoux.fr,Gas,sent,html brevo wave1
 2026-12-07T11:12:34.419514+00:00,info@crisson.com,Crisson,failed,"SMTPAuthenticationError: (525, '5.7.1 Unauthorized IP address') brevo wave1 blocked"
+2026-12-08T12:58:38.762867+00:00,info@gassan.com,Gassan Diamonds,failed,"SMTPAuthenticationError: (525, '5.7.1 Unauthorized IP address') brevo wave1 blocked"
