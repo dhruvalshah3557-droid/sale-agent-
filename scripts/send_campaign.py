@@ -721,7 +721,10 @@ def main() -> None:
         with _cf.ThreadPoolExecutor(max_workers=20) as ex:
             for domain, res in ex.map(_check, probe_domains):
                 dns_cache[domain] = res
-        newly_bad = {d for d, (ok, why) in dns_cache.items() if ok is False}
+        # Never domain-block a shared provider (a single dead mailbox there is
+        # not a dead domain); those addresses are caught by the bounce parser.
+        newly_bad = {d for d, (ok, why) in dns_cache.items()
+                     if ok is False and d not in FREE_PROVIDERS}
         if newly_bad:
             with BLOCK_PATH.open("a", encoding="utf-8") as f:
                 for d in sorted(newly_bad):
