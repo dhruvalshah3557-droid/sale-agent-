@@ -47,7 +47,19 @@ def wait_for_senders() -> None:
         time.sleep(20)
 
 
+def harvest_bounces() -> None:
+    """Pull new bounces from the inbox into the block lists before a batch."""
+    harvester = str(PROJECT_ROOT / "scripts" / "harvest_bounces.py")
+    try:
+        print("  harvesting bounces ...", flush=True)
+        subprocess.run([PY, "-u", harvester, "--since-days", "7"],
+                       cwd=str(PROJECT_ROOT), timeout=300)
+    except Exception as e:  # never let a slow inbox block sending
+        print(f"  harvest skipped: {type(e).__name__}: {e}", flush=True)
+
+
 def run_batch(wave: int, limit: int, cap: int, pause: float) -> str:
+    harvest_bounces()
     env = os.environ.copy()
     for k in ("SMTP_HOST", "SMTP_PORT", "SMTP_USERNAME", "SMTP_PASSWORD",
               "IMAP_HOST", "IMAP_PORT", "IMAP_USERNAME", "IMAP_PASSWORD"):
