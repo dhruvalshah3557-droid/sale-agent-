@@ -2515,5 +2515,451 @@ timestamp,email,company,status,note
 2026-12-05T20:17:19.536416+00:00,info@gardigioielli.com,Gardi Gioielli,sent,html brevo wave1
 2026-12-05T20:17:29.947457+00:00,contact@garel.fr,Garel,sent,html brevo wave1
 2026-12-05T20:17:41.374959+00:00,service@gasbijoux.fr,Gas,sent,html brevo wave1
-2026-12-07T11:12:34.419514+00:00,info@crisson.com,Crisson,failed,"SMTPAuthenticationError: (525, '5.7.1 Unauthorized IP address') brevo wave1 blocked"
-2026-12-08T12:58:38.762867+00:00,info@gassan.com,Gassan Diamonds,failed,"SMTPAuthenticationError: (525, '5.7.1 Unauthorized IP address') brevo wave1 blocked"
+2026-12-06T18:05:25.801872+00:00,info@crisson.com,Crisson,sent,html gmail wave1
+2026-12-06T18:05:41.971035+00:00,info@gassan.com,Gassan Diamonds,sent,html gmail wave1
+2026-12-06T18:05:58.102876+00:00,info@gasslanders.se,Gasslanders,sent,html gmail wave1
+2026-12-06T18:06:14.713406+00:00,contact@gaudy.se,Gaudy,sent,html gmail wave1
+2026-12-06T18:06:31.203266+00:00,montebelluna@gazzola.eu,Gazzola gioielleria,sent,html gmail wave1
+2026-12-06T18:06:47.460576+00:00,gbgioielliroma@libero.it,GB gioielli,sent,html gmail wave1
+2026-12-06T18:07:04.821765+00:00,mail@geiken-schmuck.de,Geiken Uhren und Schmuck,sent,html gmail wave1
+2026-12-06T18:07:20.525182+00:00,contact@gem-swiss.ch,Gem Swiss,sent,html gmail wave1
+2026-12-06T18:07:37.678595+00:00,gemasdomundo@sapo.pt,Gemas do Mundo,sent,html gmail wave1
+2026-12-06T18:07:53.281228+00:00,info@zlatnictvi-gemma.cz,GEMMA,sent,html gmail wave1
+2026-12-06T18:08:10.755383+00:00,office@gemmini.com,Gemmini,sent,html gmail wave1
+2026-12-06T18:08:27.458458+00:00,hello@gemmyo.com,Gemmyo,sent,html gmail wave1
+2026-12-06T18:08:43.743926+00:00,eshop@gennypi.it,Genny.pi,sent,html gmail wave1
+2026-12-06T18:08:59.554515+00:00,info@geocity.se,Geocity,sent,html gmail wave1
+2026-12-06T18:09:16.100414+00:00,biblioteksgatan@georgjensen.com,George Jensen,sent,html gmail wave1
+2026-12-06T18:09:32.881047+00:00,info@georgejewelry.se,George Jewelry,sent,html gmail wave1
+2026-12-06T18:09:49.372427+00:00,info@geracigioiellieri.it,Geraci Gioiellieri,sent,html gmail wave1
+2026-12-06T18:10:06.288135+00:00,mail@gerdweickmann.de,Gerd Weickmann,sent,html gmail wave1
+2026-12-06T18:10:22.478817+00:00,info@geretti.be,Geretti,sent,html gmail wave1
+2026-12-06T18:10:39.296045+00:00,info@juwelier-gerling.de,Gerling,sent,html gmail wave1
+2026-12-06T18:10:55.482449+00:00,info@juwelier-gz.de,Gernot Zeller,sent,html gmail wave1
+2026-12-06T18:11:11.881396+00:00,mail@999geschenke.de,Geschenke Elsen,sent,html gmail wave1
+2026-12-06T18:11:27.603016+00:00,f.reichmann@gesteckt.com,gesteckt - Franciszka Reichmann,sent,html gmail wave1
+2026-12-06T18:11:45.123236+00:00,bijoux.croze@orange.fr,Gilles et Valérie,sent,html gmail wave1
+2026-12-06T18:12:02.254662+00:00,avenida@gillesfinejewellery.com,Gilles Fine Jewelry,sent,html gmail wave1
+2026-12-06T18:12:18.433634+00:00,info@gilsononline.be,Gilson,sent,html gmail wave1
+2026-12-06T18:12:34.009257+00:00,info@gimicreations.com,Gimi Creations,sent,html gmail wave1
+2026-12-06T18:12:49.890821+00:00,info.namur@ginion.be,Ginion,sent,html gmail wave1
+2026-12-06T18:13:05.770499+00:00,info@gioiellerialbanese.it,Gioielleria Albanese,sent,html gmail wave1
+2026-12-06T18:13:21.791594+00:00,info@allgold.it,Gioielleria AllGold - Laboratorio Orafo,sent,html gmail wave1
+2026-12-06T18:13:38.579809+00:00,info@biondivercelli.com,Gioielleria Biondi,sent,html gmail wave1
+2026-12-06T18:13:54.502892+00:00,info@gioielleriacanali.it,Gioielleria Canali,sent,html gmail wave1
+2026-12-06T18:14:10.517831+00:00,info@colombogioielleria.com,Gioielleria Colombo,sent,html gmail wave1
+2026-12-06T18:14:25.948128+00:00,info@gioielleriacomentale.com,Gioielleria Comentale,sent,html gmail wave1
+2026-12-06T18:14:42.767875+00:00,info@gioielleriadinucci.com,Gioielleria Di Nucci,sent,html gmail wave1
+2026-12-06T18:14:58.882562+00:00,info@eredijovon.com,Gioielleria Erdi Jovan,sent,html gmail wave1
+2026-12-06T18:15:15.080918+00:00,nfo@gioielleriaitaliano.com,Gioielleria F.lli Italiano,sent,html gmail wave1
+2026-12-06T18:15:31.659871+00:00,info@galligioielleria.com,Gioielleria Galli,sent,html gmail wave1
+2026-12-06T18:15:47.159454+00:00,giolabgiombetti@virgilio.it,Gioielleria Giombetti,sent,html gmail wave1
+2026-12-06T18:16:03.095266+00:00,giu.gio@libero.it,Gioielleria Giulianini,sent,html gmail wave1
+2026-12-06T18:16:20.900791+00:00,gualandigioielleria@alice.it,Gioielleria Gualandi,sent,html gmail wave1
+2026-12-06T18:16:36.463774+00:00,info@gioielleriagussone.com,Gioielleria Gussone,sent,html gmail wave1
+2026-12-06T18:16:52.657698+00:00,gioiellimargherita@libero.it,Gioielleria Margherita Giuseppe,sent,html gmail wave1
+2026-12-06T18:17:09.198310+00:00,info@meravigli.it,Gioielleria Meravigli,sent,html gmail wave1
+2026-12-06T18:17:25.544222+00:00,info@meneghini.tn.it,Gioielleria Moneghini,sent,html gmail wave1
+2026-12-06T18:17:43.023810+00:00,info@gioielleriacernigoi.com,Gioielleria Monfalcone Cernigoi,sent,html gmail wave1
+2026-12-06T18:17:59.778531+00:00,info@paolosaba.it,Gioielleria Orologeria Paolo Saba,sent,html gmail wave1
+2026-12-06T18:18:16.431210+00:00,info@paternosteraltamura.com,Gioielleria Paternoster,sent,html gmail wave1
+2026-12-06T18:18:32.384030+00:00,daniele@gioielleriapaulon.com,Gioielleria Paulon - Luxury Store,sent,html gmail wave1
+2026-12-06T18:18:47.796986+00:00,info@gioielleriarosas.com,Gioielleria Rosas,sent,html gmail wave1
+2026-12-06T18:19:03.953747+00:00,info@gioielleriasamarcanda.it,Gioielleria Samarcanda,sent,html gmail wave1
+2026-12-06T18:19:19.691214+00:00,scacca@infinito.it,Gioielleria Scaccabarozzi,sent,html gmail wave1
+2026-12-06T18:19:36.977033+00:00,info@silversrapallo.it,Gioielleria Silver’s,sent,html gmail wave1
+2026-12-06T18:19:53.713234+00:00,info@gioielleriatanini.it,Gioielleria Tanini,sent,html gmail wave1
+2026-12-06T18:20:10.051091+00:00,lorenzotrabucco@gioielleriatrabucco.it,Gioielleria Trabucco,sent,html gmail wave1
+2026-12-06T18:20:26.149223+00:00,info@ungarosrl.it,Gioielleria Ungaro,sent,html gmail wave1
+2026-12-06T18:20:41.682278+00:00,gabrieleveronelli@tiscali.it,Gioielleria Veronelli,sent,html gmail wave1
+2026-12-06T18:20:57.168299+00:00,gioielleriavolpe@hotmail.it,Gioielleria Volpe,sent,html gmail wave1
+2026-12-06T18:21:12.736024+00:00,malalan.office@libero.it,Gioielli - Dragulji Malalan,sent,html gmail wave1
+2026-12-06T18:21:29.019110+00:00,info@gioiellisoprana.it,Gioielli Soprana,sent,html gmail wave1
+2026-12-06T18:21:44.558192+00:00,info@villagioielli.it,Gioielli Villa,sent,html gmail wave1
+2026-12-06T18:22:00.088610+00:00,girolet@orange.fr,Girolet,sent,html gmail wave1
+2026-12-06T18:22:16.252264+00:00,info@giuli.de,GIULI,sent,html gmail wave1
+2026-12-06T20:03:14.399641+00:00,e-boutique@giulian.bg,Giulian,sent,html gmail wave1
+2026-12-06T20:03:31.476359+00:00,soest@glanzgloria.de,Glanz und Gloria,sent,html gmail wave1
+2026-12-06T20:03:48.795202+00:00,glassartdeco@free.fr,Glass Art Déco,sent,html gmail wave1
+2026-12-06T20:04:05.326205+00:00,schmuck@gluecksgoere.com,Glücksgöre - Die Schmiede,sent,html gmail wave1
+2026-12-06T20:04:20.991656+00:00,godetbijoutierjoaillier@orange.fr,Godet,sent,html gmail wave1
+2026-12-06T20:04:36.528525+00:00,info@goebel-uhren-schmuck.de,Goebel-Uhren-Schmuck,sent,html gmail wave1
+2026-12-06T20:04:52.736563+00:00,info@bijou.lu,Goedert,sent,html gmail wave1
+2026-12-06T20:05:09.179083+00:00,contact@goldantiquite.com,Gold & Antiquité,sent,html gmail wave1
+2026-12-06T20:05:24.567080+00:00,info@goldglanz-manufaktur.de,Gold & Glanz Manufaktur,sent,html gmail wave1
+2026-12-06T20:05:41.858643+00:00,info@goldsieg.de,Gold & Platinschmiede,sent,html gmail wave1
+2026-12-06T20:05:57.721615+00:00,info@goldschmiede-lemmin.de,Gold & Silberschmiede Lemmin,sent,html gmail wave1
+2026-12-06T20:06:13.702288+00:00,info@goldatelier.cz,Gold Atelier,sent,html gmail wave1
+2026-12-06T20:06:32.146979+00:00,info@goldcompany.be,Gold Company,sent,html gmail wave1
+2026-12-06T20:06:48.699553+00:00,info@goldheinrich.de,Gold Heinrich,sent,html gmail wave1
+2026-12-06T20:07:05.069248+00:00,goldladys@orange.fr,Gold Lady,sent,html gmail wave1
+2026-12-06T20:07:20.443360+00:00,karinamon25@mail.ru,Gold Line,sent,html gmail wave1
+2026-12-06T20:07:36.094781+00:00,goldngems@shaw.ca,Gold N Gems,sent,html gmail wave1
+2026-12-06T20:07:51.761888+00:00,info@goldspot.pt,Gold Spot,sent,html gmail wave1
+2026-12-06T20:08:09.801594+00:00,info@gold-diamonds-store.de,Gold&Diamonds,sent,html gmail wave1
+2026-12-06T20:08:26.553067+00:00,gold-greiner@t-online.de,Gold- und Münzenhandlung Linda Greiner,sent,html gmail wave1
+2026-12-06T20:08:42.623902+00:00,kerstin@goldschmiede-damm.de,Gold- und Platinschmiede Damm,sent,html gmail wave1
+2026-12-06T20:08:58.101473+00:00,info@gold-platin-schmiede.de,Gold- und Platinschmiede M. Gerhards,sent,html gmail wave1
+2026-12-06T20:09:14.538224+00:00,gold-mix@gold-mix.pl,Gold-Mix,sent,html gmail wave1
+2026-12-06T20:09:30.899937+00:00,info@goldankaufstelle-muenchen.de,Goldankaufstelle München,sent,html gmail wave1
+2026-12-06T20:09:48.615497+00:00,goldart-treviso@goldart.it,Goldart,sent,html gmail wave1
+2026-12-06T20:10:04.541005+00:00,info@goldbergberlin.com,Goldberg,sent,html gmail wave1
+2026-12-06T20:10:21.127882+00:00,info@dergoldberg.de,Goldberg GmbH Trauringcenter,sent,html gmail wave1
+2026-12-06T20:10:37.099291+00:00,info@goldcenterzaandam.nl,Goldcenter Zaandam,sent,html gmail wave1
+2026-12-06T20:10:54.034296+00:00,dawnburns@sky.com,GOLDEN CRAFT,sent,html gmail wave1
+2026-12-06T20:11:10.072170+00:00,kzn-nika@mail.ru,Golden's,sent,html gmail wave1
+2026-12-06T20:11:26.297274+00:00,info@goldenart.pro,GoldenArt,sent,html gmail wave1
+2026-12-06T20:11:42.572468+00:00,jh@goldhannes.de,Goldhannes,sent,html gmail wave1
+2026-12-06T20:11:58.879088+00:00,info@goldhaus-brb.de,Goldhaus BRB,sent,html gmail wave1
+2026-12-06T20:12:15.526367+00:00,info@goldhaus.de,Goldhaus Goldriese,sent,html gmail wave1
+2026-12-06T20:12:31.017585+00:00,info@goldhaus-schweiz.ch,Goldhaus Schweiz,sent,html gmail wave1
+2026-12-06T20:12:46.564644+00:00,omi@goldomi.be,Goldomi,sent,html gmail wave1
+2026-12-06T20:13:03.658812+00:00,info@juwelier-gold-paradies.de,Goldparadies,sent,html gmail wave1
+2026-12-06T20:13:19.265890+00:00,dreesgold@netcologne.de,Goldrausch,sent,html gmail wave1
+2026-12-06T20:13:35.363407+00:00,info@goldregional.de,Goldregional,sent,html gmail wave1
+2026-12-06T20:13:51.174834+00:00,goldschatz98@hotmail.de,Goldschatz,sent,html gmail wave1
+2026-12-06T20:14:06.870677+00:00,info@goldschmied-bidlingmaier.de,Goldschmied Bidlingmaier,sent,html gmail wave1
+2026-12-06T20:14:23.147342+00:00,info@goldschmied-mueller.ch,Goldschmied Dieter Müller,sent,html gmail wave1
+2026-12-06T20:14:38.874518+00:00,info@goldschmied-gamper.com,Goldschmied Gamper,sent,html gmail wave1
+2026-12-06T20:14:56.033721+00:00,info@goldschmied-haas.de,Goldschmied Haas,sent,html gmail wave1
+2026-12-06T20:15:12.619100+00:00,info@hans-staubach.de,Goldschmied Hans Staubach,sent,html gmail wave1
+2026-12-06T20:15:29.185517+00:00,mail@goldschmiede-lotos.de,Goldschmied Lotos,sent,html gmail wave1
+2026-12-06T20:15:46.510748+00:00,info@juwelier-trassl.de,Goldschmiede & Juwelier Trassl,sent,html gmail wave1
+2026-12-06T20:16:03.591719+00:00,hi@atelier-goldfisch.com,Goldschmiede - Atelier Goldfisch,sent,html gmail wave1
+2026-12-06T20:16:19.478631+00:00,goldschmiede-kapser@t-online.de,Goldschmiede Andrea Kapser,sent,html gmail wave1
+2026-12-06T20:16:36.747071+00:00,info@goldschmiede-asante.de,Goldschmiede Asante,sent,html gmail wave1
+2026-12-06T20:16:52.838781+00:00,mail@goldschmiede-mannheim.de,Goldschmiede Atelier Lohoff,sent,html gmail wave1
+2026-12-06T20:17:10.147209+00:00,info@goldschmiede-henzler.de,Goldschmiede Atelier Stephanie Henzler,sent,html gmail wave1
+2026-12-06T20:17:27.199754+00:00,info@goldschmiede-atrium.de,Goldschmiede Atrium,sent,html gmail wave1
+2026-12-06T20:17:43.325949+00:00,info@goldschmiede-swiekatowski.de,Goldschmiede B. Swiekatowski,sent,html gmail wave1
+2026-12-06T20:18:00.557066+00:00,info@beate-schellhas.de,Goldschmiede Beate Schellhas,sent,html gmail wave1
+2026-12-06T20:18:17.279930+00:00,info@goldschmiede-bellendorf.de,Goldschmiede Bellendorf,sent,html gmail wave1
+2026-12-06T20:18:34.385643+00:00,info@goldschmiede-bergmann.de,Goldschmiede Bergmann,sent,html gmail wave1
+2026-12-06T20:18:50.956600+00:00,bianca@biancakazor.de,Goldschmiede bior,sent,html gmail wave1
+2026-12-06T20:19:07.114262+00:00,klaus@goldschmiede-blumberg.de,Goldschmiede Blumberg,sent,html gmail wave1
+2026-12-06T20:19:23.049320+00:00,r-brames@t-online.de,Goldschmiede Brames,sent,html gmail wave1
+2026-12-06T20:19:39.840308+00:00,info@goldschmiede-von-gruenberg.de,Goldschmiede Brigitta von Grünberg,sent,html gmail wave1
+2026-12-06T20:19:56.511508+00:00,info@goldig.ch,Goldschmiede Brigitte Truttmann,sent,html gmail wave1
+2026-12-06T20:20:14.086082+00:00,mail@goldschmiede-carolin-koch.de,Goldschmiede Carolin Koch,sent,html gmail wave1
+2026-12-06T20:20:30.384382+00:00,info@delta-schmuckgestaltung.de,Goldschmiede Delta Schmuckgestaltung,sent,html gmail wave1
+2026-12-06T20:20:46.427848+00:00,benesch@hotmail.de,goldschmiede dietz-benesch,sent,html gmail wave1
+2026-12-06T20:21:02.527696+00:00,goldschmied@dirkhuelsemann.de,Goldschmiede Dirk Hülsemann,sent,html gmail wave1
+2026-12-06T20:21:19.579427+00:00,goldschmiede-kaelber@t-online.de,Goldschmiede Dirk Kälber,sent,html gmail wave1
+2026-12-06T20:21:36.536310+00:00,info@goldschmiede-feldkamp.de,Goldschmiede Feldkamp,sent,html gmail wave1
+2026-12-06T20:21:53.418438+00:00,mail@goldschmiede-fliegenschmidt.de,Goldschmiede Fliegenschmidt,sent,html gmail wave1
+2026-12-06T20:22:09.137969+00:00,ulrike@frieser-web.de,Goldschmiede Frieser-Burchard,sent,html gmail wave1
+2026-12-06T20:22:25.495234+00:00,gabriela@goldketteli.ch,Goldschmiede Gabriela Angehrn,sent,html gmail wave1
+2026-12-06T20:22:42.234687+00:00,gerald-kastner@arcor.de,Goldschmiede Gerald Kastner,sent,html gmail wave1
+2026-12-06T20:22:58.239553+00:00,info@goldschmiedekunst.de,Goldschmiede Gerlach,sent,html gmail wave1
+2026-12-06T20:23:14.511364+00:00,goldschmiede@gobitz-pfeifer.de,Goldschmiede Gobitz-Pfeifer,sent,html gmail wave1
+2026-12-06T20:23:31.813089+00:00,kontakt@goldschmiede-groth.de,Goldschmiede Groth,sent,html gmail wave1
+2026-12-06T20:23:48.884433+00:00,info@goldschmiede-gruenstadt.de,Goldschmiede Grünstadt,sent,html gmail wave1
+2026-12-06T20:24:06.117846+00:00,office@handkraft.eu,Goldschmiede Handkraft,sent,html gmail wave1
+2026-12-06T20:24:21.552218+00:00,info@herrle-schweda.de,Goldschmiede Herrle & Schweda,sent,html gmail wave1
+2026-12-06T20:24:37.755865+00:00,info@jhinrichsmeyer.de,Goldschmiede Hinrichsmeyer,sent,html gmail wave1
+2026-12-06T20:24:54.828765+00:00,koblenz@goldschmiede-hofacker.de,Goldschmiede Hofacker,sent,html gmail wave1
+2026-12-06T20:25:10.810408+00:00,info@holgersiebke.de,Goldschmiede Holger Siebke,sent,html gmail wave1
+2026-12-06T20:25:26.989245+00:00,gold-hommel@t-online.de,Goldschmiede Hommel,sent,html gmail wave1
+2026-12-06T20:25:42.658491+00:00,dragendorf@potsdam-schmuck.de,Goldschmiede im Holländischen Viertel,sent,html gmail wave1
+2026-12-06T20:25:59.782616+00:00,info@goldschmiede-in-der-borstei.de,Goldschmiede in der Borstei,sent,html gmail wave1
+2026-12-06T20:26:16.177934+00:00,hallo@goldschmiede-kozaris.de,Goldschmiede Kozaris,sent,html gmail wave1
+2026-12-06T20:26:32.599444+00:00,juwelier@kreuzig.at,Goldschmiede Kreuzig,sent,html gmail wave1
+2026-12-06T20:26:48.852253+00:00,info@k-schmiede.de,Goldschmiede Krieglstein,sent,html gmail wave1
+2026-12-08T03:22:49.472509+00:00,goldschmiede@telgmann.de,Goldschmiede Kunst Telgmann,sent,html gmail wave1
+2026-12-08T03:23:37.992531+00:00,info@goldschmiede-ladenburg.com,Goldschmiede Ladenburg,sent,html gmail wave1
+2026-12-08T03:24:27.694508+00:00,b.szyszka@online.de,Goldschmiede Lazarević,sent,html gmail wave1
+2026-12-08T03:25:16.608357+00:00,mail@goldschmiede-linotte.de,Goldschmiede Linotte,sent,html gmail wave1
+2026-12-08T03:26:05.303835+00:00,kontakt@goldschmiede-kirsten.de,Goldschmiede Marcel Kirsten,sent,html gmail wave1
+2026-12-08T03:26:54.553858+00:00,info@goldschmiede-wietkamp.de,Goldschmiede Marlene Wietkamp,sent,html gmail wave1
+2026-12-08T03:27:43.303005+00:00,info@goldschmiede-marx.de,Goldschmiede Marx,sent,html gmail wave1
+2026-12-08T03:28:33.132945+00:00,goldschmiede.model@outlook.de,Goldschmiede Model,sent,html gmail wave1
+2026-12-08T03:29:22.298266+00:00,j-u-naujokat@t-online.de,Goldschmiede Naujokat,sent,html gmail wave1
+2026-12-08T03:30:11.000704+00:00,info@goldschmied-bielefeld.de,Goldschmiede Nina Lather,sent,html gmail wave1
+2026-12-08T03:31:00.162895+00:00,mail@goldschmiede-noeltner.de,Goldschmiede Nöltner,sent,html gmail wave1
+2026-12-08T03:31:51.259748+00:00,info@goldschmiede-hartmann.com,Goldschmiede Pia Hartmann,sent,html gmail wave1
+2026-12-08T03:32:39.786013+00:00,goldschmiede-polders@t-online.de,Goldschmiede Polders,sent,html gmail wave1
+2026-12-08T03:33:28.684021+00:00,info@goldschmiede-rauberger.de,Goldschmiede Rauberger,sent,html gmail wave1
+2026-12-08T03:34:17.367364+00:00,die-goldschmiede@gmx.net,Goldschmiede Regine Dederichs,sent,html gmail wave1
+2026-12-08T03:35:06.602200+00:00,info@goldschmiede-rittmeister.de,Goldschmiede Rittmeister,sent,html gmail wave1
+2026-12-08T03:35:55.986712+00:00,info@goldschmiede-rueckum.de,Goldschmiede Rückum,sent,html gmail wave1
+2026-12-08T03:36:45.388660+00:00,info@goldschmiede-schlachter.de,Goldschmiede Schlachter,sent,html gmail wave1
+2026-12-08T03:37:34.776274+00:00,info@schmelzpunkt.de,Goldschmiede Schmelzpunkt,sent,html gmail wave1
+2026-12-08T03:38:25.039091+00:00,info@goldschmiede-schuetze.de,Goldschmiede Schütze,sent,html gmail wave1
+2026-12-08T03:39:14.276421+00:00,info@goldschmiede-simons.de,Goldschmiede Simons,sent,html gmail wave1
+2026-12-08T03:40:04.734975+00:00,info@steck-schmuck.de,Goldschmiede Steck,sent,html gmail wave1
+2026-12-08T03:40:54.211188+00:00,strohzugold@live.de,Goldschmiede Stroh zu Gold,sent,html gmail wave1
+2026-12-08T03:41:43.779099+00:00,info@goldschmiedethein.de,Goldschmiede Thein,sent,html gmail wave1
+2026-12-08T03:42:32.345317+00:00,goldkoch@t-online.de,Goldschmiede Thomas Koch,sent,html gmail wave1
+2026-12-08T09:14:27.620784+00:00,info@goldschmiede-wallnoefer.com,Goldschmiede Wallnöfer,sent,html gmail wave1
+2026-12-08T09:15:18.812191+00:00,meister@winfried-wurlitzer.de,Goldschmiede Winfried Wurlitzer,sent,html gmail wave1
+2026-12-08T09:16:08.763064+00:00,goldschmiede-kerp@t-online.de,Goldschmiede Wolfgang Kerp,sent,html gmail wave1
+2026-12-08T09:16:58.783131+00:00,info@goldschmiede-waehnelt.de,Goldschmiede Wähnelt,sent,html gmail wave1
+2026-12-08T09:17:48.388136+00:00,info@goldschmiede-zafar.de,Goldschmiede Zafar,sent,html gmail wave1
+2026-12-08T09:18:37.889599+00:00,info@goldschmiede-zierer.de,Goldschmiede Zierer,sent,html gmail wave1
+2026-12-08T09:19:29.651135+00:00,info@pierresuisse.ch,Goldschmiede-Atelier Peter Hablützel,sent,html gmail wave1
+2026-12-08T09:20:19.249478+00:00,info@goldschmiedeblom.de,Goldschmiede-Schmuckdesign-Blom,sent,html gmail wave1
+2026-12-08T09:21:08.962204+00:00,info@schmuckampuls.de,Goldschmiedeatelier Martine Schauer,sent,html gmail wave1
+2026-12-08T09:21:58.809121+00:00,info@goldschmiedeatelier-chur.ch,Goldschmiedeatelier Phasouk Xayaboun,sent,html gmail wave1
+2026-12-08T09:22:48.659308+00:00,info-gold@online.de,Goldschmiedeboutique,sent,html gmail wave1
+2026-12-08T09:23:38.182194+00:00,heike.ullmann@goldschmiede-hemsbach.de,Goldschmiedehaus in Hemsbach,sent,html gmail wave1
+2026-12-08T09:24:27.109382+00:00,info@huettig-schmuckatelier.ch,Goldschmiedekunst Hüttig Maier,sent,html gmail wave1
+2026-12-08T09:25:15.899356+00:00,roettgermann@goldschmiede-telgte.de,Goldschmiedemeisterin Barbara Röttgermann,sent,html gmail wave1
+2026-12-08T09:26:05.631329+00:00,info@lucka-schmuck.de,Goldschmiedin Annette Lucka,sent,html gmail wave1
+2026-12-08T09:26:55.015055+00:00,info@goldschmitte-dielsdorf.ch,Goldschmitte Dielsdorf,sent,html gmail wave1
+2026-12-08T09:27:44.354463+00:00,enquiries@goldsmiths.co.uk,Goldsmiths,sent,html gmail wave1
+2026-12-08T09:28:33.785370+00:00,enquiries@goldsmiths.co.uk,Goldsmiths Watch Boutique,sent,html gmail wave1
+2026-12-08T09:29:22.715096+00:00,amanda@jewelust.com,Goldspell,sent,html gmail wave1
+2026-12-08T09:30:11.963799+00:00,goldstube@goldstubefurlan.it,Goldstube Furlan,sent,html gmail wave1
+2026-12-08T09:31:01.031351+00:00,info@goldwert-kaeding.de,GoldWert Schmuck Outlet,sent,html gmail wave1
+2026-12-08T09:31:50.644904+00:00,info@gollumsprecious.ie,Gollum's Precious,sent,html gmail wave1
+2026-12-08T09:32:39.964978+00:00,enquiries@goodwinsantiques.com,Goodwins,sent,html gmail wave1
+2026-12-08T09:33:30.171658+00:00,info@gordonmarks.com,Gordon Marks,sent,html gmail wave1
+2026-12-08T09:34:19.568599+00:00,gotha.juwelen@telenet.be,Gotha juwelen,sent,html gmail wave1
+2026-12-08T09:44:25.818122+00:00,info@goudtempel.nl,Goud Tempel,sent,html gmail wave1
+2026-12-08T09:45:16.574256+00:00,gebruiker@domein.com,Goudland,sent,html gmail wave1
+2026-12-08T09:46:06.808475+00:00,info@goudpoortjuwelier.nl,Goudpoort Juwelier,sent,html gmail wave1
+2026-12-08T09:46:56.574404+00:00,info@goudshop.nl,Goudshop,sent,html gmail wave1
+2026-12-08T09:47:46.520518+00:00,info@ouro.nl,Goudsmederij Ouro,sent,html gmail wave1
+2026-12-08T09:48:34.949819+00:00,info@goudsmidmargriet.com,Goudsmid Margriet,sent,html gmail wave1
+2026-12-08T09:49:23.913218+00:00,walter@goudsmid-apeldoorn.nl,Goudsmid Walter van Beek,sent,html gmail wave1
+2026-12-08T09:50:14.533299+00:00,gp@gpjoias.com.br,GP Joias,sent,html gmail wave1
+2026-12-08T09:51:03.932391+00:00,info@gps-watch.de,GPS-WATCH,sent,html gmail wave1
+2026-12-08T09:51:52.600728+00:00,grangierjoaillerie@orange.fr,Grangier,sent,html gmail wave1
+2026-12-08T09:52:41.614954+00:00,hola@joieriagrau.com,Grau Barcelona,sent,html gmail wave1
+2026-12-08T09:53:31.767253+00:00,info@e-grawer.pl,Grawer,sent,html gmail wave1
+2026-12-08T09:54:22.925935+00:00,info@graysjewellers.ie,Gray's,sent,html gmail wave1
+2026-12-08T09:55:12.756336+00:00,info@greenworlddiamonds.ch,Green World Diamonds,sent,html gmail wave1
+2026-12-08T09:56:02.636469+00:00,workshop@greghollandjewellery.co.nz,Greg Holland Fine Jewellery,sent,html gmail wave1
+2026-12-08T09:56:52.322784+00:00,info@griessbach-schmuck.de,Griessbach Goldschmiede,sent,html gmail wave1
+2026-12-08T09:57:41.895035+00:00,biberach@juwelier-gross.de,Gross,sent,html gmail wave1
+2026-12-08T09:58:30.483746+00:00,info@juwelier-gruber.com,Gruber,sent,html gmail wave1
+2026-12-08T09:59:19.825201+00:00,gruberschmuck@arcor.de,Gruber Schmuck,sent,html gmail wave1
+2026-12-08T10:00:09.928989+00:00,ubiler@gryf1877.pl,GRYF-1877,sent,html gmail wave1
+2026-12-08T10:01:01.663034+00:00,post@gruengold.net,Grüngold Meistergoldschmiede,sent,html gmail wave1
+2026-12-08T10:01:51.575251+00:00,kontakt@gubser-walenstadt.ch,"Gubser Optik, Uhren & Bijouterie",sent,html gmail wave1
+2026-12-08T10:02:41.687436+00:00,lawrence@guessco.co.uk,Guess & Co,sent,html gmail wave1
+2026-12-08T10:03:31.236067+00:00,guildedesorfevres.cahors@b-cheminade.fr,Guilde Des Orfèvres Bijouterie Cheminade Cahors,sent,html gmail wave1
+2026-12-08T10:04:21.027191+00:00,jeremyw@guildhallwealth.com,Guildhall Wealth Management,sent,html gmail wave1
+2026-12-08T10:05:10.827028+00:00,contact@bijouterieguillemette.com,Guillemette,sent,html gmail wave1
+2026-12-08T10:06:01.121507+00:00,info@gulddesign.se,Gulddesign,sent,html gmail wave1
+2026-12-08T10:06:51.250749+00:00,info@guldina.se,Guldina,sent,html gmail wave1
+2026-12-08T10:07:40.134553+00:00,info@guldshop.se,Guldshop Höganäs,sent,html gmail wave1
+2026-12-08T10:08:29.424557+00:00,info@guldsmedspecialisten.se,Guldsmedspecialisten,sent,html gmail wave1
+2026-12-08T10:09:17.990888+00:00,xhibition@gullfunn.no,Gullfunn,sent,html gmail wave1
+2026-12-08T10:10:11.736476+00:00,sigfrid@smykkegalleri.com,Gullsmed Sigfrid Sannes,sent,html gmail wave1
+2026-12-08T10:11:01.238571+00:00,post@gullsmedsvein.no,Gullsmed Svein Strande,sent,html gmail wave1
+2026-12-08T10:11:50.311282+00:00,nicolai@gullsmedmester.no,Gullsmedmester,sent,html gmail wave1
+2026-12-08T10:12:39.647280+00:00,info@guntherraab.de,Gunther Raab,sent,html gmail wave1
+2026-12-08T10:13:29.397393+00:00,sales@gusjonesjewellers.co.uk,Gus Jones Jewellers,sent,html gmail wave1
+2026-12-08T10:14:19.307873+00:00,hren_gehring@t-online.de,"Gustav Gehring, Uhrmachermeister und Juwelier e. K.",sent,html gmail wave1
+2026-12-08T10:15:08.939119+00:00,info@gutierrez-joyeros.es,Gutiérrez,sent,html gmail wave1
+2026-12-08T10:15:58.663349+00:00,info@gygax.com,Gygax Uhren Schmuck Erleben,sent,html gmail wave1
+2026-12-08T10:16:47.547235+00:00,kiraly@hbnekszer.hu,H&B Design,sent,html gmail wave1
+2026-12-08T10:17:36.446437+00:00,info@ha-juweliers.nl,HA Juweliers,sent,html gmail wave1
+2026-12-08T10:18:26.368443+00:00,info@haest-roosendaal.nl,Haest-Luysterburg,sent,html gmail wave1
+2026-12-08T10:19:16.560966+00:00,info@juwelier-hahn.de,Hahn,sent,html gmail wave1
+2026-12-08T10:20:06.510280+00:00,hakan-juwelier@hotmail.de,Hakan Juwelier,sent,html gmail wave1
+2026-12-08T10:20:56.217567+00:00,brno@halada.cz,Halada,sent,html gmail wave1
+2026-12-08T10:21:46.330365+00:00,admin@hamptonfinejewellery.com,Hampton Fine Jewellery and Design,sent,html gmail wave1
+2026-12-08T10:22:37.529585+00:00,hanami-schmuck@t-online.de,hanami Schmuckwerkstatt,sent,html gmail wave1
+2026-12-08T10:23:27.029105+00:00,kontakt@hannahstore.pl,Hannah Store,sent,html gmail wave1
+2026-12-08T10:24:16.344803+00:00,info@hannostockholm.se,Hanno,sent,html gmail wave1
+2026-12-08T10:25:05.132905+00:00,info@hannoverum.com,HannoVerum GmbH,sent,html gmail wave1
+2026-12-08T10:35:11.944488+00:00,info@hanshoefler.de,Hans Höfler Optik - Hörgeräte - Schmuck - Uhren,sent,html gmail wave1
+2026-12-08T10:36:01.544913+00:00,main@white-diamond.ru,Harden,sent,html gmail wave1
+2026-12-08T10:36:50.801570+00:00,info@hardybrothers.com.au,Hardy Brothers,sent,html gmail wave1
+2026-12-08T10:37:40.157983+00:00,info@hargreavesstockholm.com,Hargreaves,sent,html gmail wave1
+2026-12-08T10:38:28.665812+00:00,mail@harperltd.co.uk,Harper,sent,html gmail wave1
+2026-12-08T10:39:18.449851+00:00,primrosehill@hkjewellery.co.uk,Harriet Kelsall Bespoke Jewellery - London,sent,html gmail wave1
+2026-12-08T10:40:07.038074+00:00,enquiries@harringtonbrookshaw.co.uk,Harrington Brookshaw Jewellers,sent,html gmail wave1
+2026-12-08T10:40:57.215822+00:00,info@goldschmiede-hartmann.de,Hartmann Goldschmiede u. Uhrmachermeister,sent,html gmail wave1
+2026-12-08T10:41:46.204487+00:00,info@firma-hartwig.de,Hartwig,sent,html gmail wave1
+2026-12-08T10:42:36.093373+00:00,info@havalda.hu,Havalda,sent,html gmail wave1
+2026-12-08T10:43:24.878587+00:00,contact@bijouterie-hayotte.fr,Hayotte,sent,html gmail wave1
+2026-12-08T10:44:14.002088+00:00,info@hbgoudsmedenjuweliers.nl,HB Goudsmeden Juweliers,sent,html gmail wave1
+2026-12-08T10:45:03.382965+00:00,heartsandarrows@skynet.be,Hearts And Arrows Jewellery,sent,html gmail wave1
+2026-12-08T10:45:53.038592+00:00,info@hecker-juwelen.de,Hecker Juwelen,sent,html gmail wave1
+2026-12-08T10:46:42.596533+00:00,contact@ecliptic.com,Hecliptic,sent,html gmail wave1
+2026-12-08T10:47:31.784647+00:00,info@heiden.eu,Heiden,sent,html gmail wave1
+2026-12-08T10:48:20.649648+00:00,ch@heidenreich-schmuck.de,Heidenreich,sent,html gmail wave1
+2026-12-08T10:49:09.896562+00:00,info@hejcrystal.de,hej crystal,sent,html gmail wave1
+2026-12-08T10:49:58.301981+00:00,info@helenaskolling.se,Helena Skolling,sent,html gmail wave1
+2026-12-08T10:50:46.884327+00:00,info@juwelier-oberursel.de,Helfrich,sent,html gmail wave1
+2026-12-08T10:51:36.076376+00:00,info@hellstromsguld.se,Hellströms,sent,html gmail wave1
+2026-12-08T10:52:25.568237+00:00,info@juwelier.net,Helmer Juwelier,sent,html gmail wave1
+2026-12-08T10:53:14.883139+00:00,info@helmutschmidschmuck.de,Helmut Schmid Schmuck,sent,html gmail wave1
+2026-12-08T10:54:03.655392+00:00,info@henkel-uhren-schmuck.de,Henkel,sent,html gmail wave1
+2026-12-08T10:54:52.949926+00:00,info@parelsdom.be,Henri Dom,sent,html gmail wave1
+2026-12-08T10:55:42.376174+00:00,rynek@jubiler-herkules.pl,Herkules,sent,html gmail wave1
+2026-12-08T10:56:31.422922+00:00,info@herzkoenig.de,Herzkönig,sent,html gmail wave1
+2026-12-08T10:57:20.097264+00:00,mail@juwelier-heydemann.de,Heydemann,sent,html gmail wave1
+2026-12-08T10:58:09.056161+00:00,hilde.van.belleghem@telenet.be,Hilde Van Belleghem,sent,html gmail wave1
+2026-12-08T10:58:58.172855+00:00,atelier@hilgenfeld.biz,Hilgenfeld,sent,html gmail wave1
+2026-12-08T10:59:48.297390+00:00,orchardpark@hillbergandberk.com,Hillberg & Berk,sent,html gmail wave1
+2026-12-08T11:00:39.160427+00:00,himmlisch@nikola-himmelsbach.de,Himmlisch,sent,html gmail wave1
+2026-12-08T11:01:29.156102+00:00,muenchen@hobbygoldschmiede.de,Hobbygoldschmiede Oliver Kargus,sent,html gmail wave1
+2026-12-08T11:02:19.539977+00:00,info@hochzeitsschmiede-aachen.de,Hochzeitsschmiede Aachen,sent,html gmail wave1
+2026-12-08T11:03:11.574689+00:00,info@hoderlein-kronach.de,Hoderlein,sent,html gmail wave1
+2026-12-08T11:04:02.892485+00:00,hoedemaker-info@t-online.de,Hoedemaker Goldschmiede,sent,html gmail wave1
+2026-12-08T11:04:54.085468+00:00,info@juwelierhoeltke.de,Hoeltke,sent,html gmail wave1
+2026-12-08T11:05:45.480178+00:00,info@hofvansmedenbreda.nl,Hof van smeden,sent,html gmail wave1
+2026-12-08T11:06:35.808237+00:00,hofergoldschmied@bluewin.ch,Hofer,sent,html gmail wave1
+2026-12-08T11:07:25.737597+00:00,info@juwelier-hoischen.de,Hoischen,sent,html gmail wave1
+2026-12-08T11:08:15.234464+00:00,info@holemans-manalys.com,Holemans,sent,html gmail wave1
+2026-12-08T11:09:04.034293+00:00,oberstaufen@hollfelder.com,Hollfelder Oberstaufen,sent,html gmail wave1
+2026-12-08T11:09:53.576983+00:00,sales@hollinsandhollinshead.com,Hollins & Hollinshead,sent,html gmail wave1
+2026-12-08T11:10:43.415081+00:00,service@uhren-schmuck-holst.de,Holst,sent,html gmail wave1
+2026-12-08T11:11:34.186156+00:00,info@honeybournejewellery.com,Honeybourne Jewellery,sent,html gmail wave1
+2026-12-08T11:12:23.339318+00:00,info@honn.eu,Honn,sent,html gmail wave1
+2026-12-08T11:13:12.512016+00:00,info@horlogerievanmanen.nl,Horlogerie van Manen,sent,html gmail wave1
+2026-12-08T11:14:03.330084+00:00,design@houseofmccue.co.uk,House of McCue Jewellers,sent,html gmail wave1
+2026-12-08T11:14:52.156984+00:00,info@howardsbrussels.com,Howards,sent,html gmail wave1
+2026-12-08T11:15:42.245461+00:00,hoy@skynet.be,HOY Trendjuwelier,sent,html gmail wave1
+2026-12-08T11:25:48.739200+00:00,info@huismankromme.nl,Huisman-Kromme Edelsmeden,sent,html gmail wave1
+2026-12-08T11:26:37.553589+00:00,contact@hunabijoux.com,Huna,sent,html gmail wave1
+2026-12-08T11:27:27.184086+00:00,hunke@hunke-ludwigsburg.de,Hunke,sent,html gmail wave1
+2026-12-08T11:28:15.716550+00:00,sales@www.huongjewellery.vn,Huong's Jewellery,sent,html gmail wave1
+2026-12-08T11:29:05.465760+00:00,info@hypnoticabg.com,Hypnotica,sent,html gmail wave1
+2026-12-08T11:29:54.958220+00:00,info@ekszervilag.hu,Hári ékszertervező és készítő műhely,sent,html gmail wave1
+2026-12-08T11:30:43.607870+00:00,helene.boudat@orange.fr,Hélène Boudat,sent,html gmail wave1
+2026-12-08T11:31:33.195179+00:00,contact@helenegossardbijoux.com,Hélène Gossard,sent,html gmail wave1
+2026-12-08T11:32:22.557438+00:00,info@juwelierhoeltge.de,Höltge,sent,html gmail wave1
+2026-12-08T11:33:11.148780+00:00,info@igioielliconti.com,I Gioielli Conti,sent,html gmail wave1
+2026-12-08T11:33:59.746526+00:00,info@ilive4gems.com,I Live 4 Gems Jewelry Company,sent,html gmail wave1
+2026-12-08T11:34:49.308833+00:00,contato@ilovelusho.com.br,I love Lusho,sent,html gmail wave1
+2026-12-08T11:35:38.836628+00:00,contacto@ibizastore.es,Ibiza Store,sent,html gmail wave1
+2026-12-08T11:36:28.409468+00:00,info@ichos.de,ichos,sent,html gmail wave1
+2026-12-08T11:37:17.173353+00:00,kontakt@goldschmiede-icon.de,Icon,sent,html gmail wave1
+2026-12-08T11:38:06.285991+00:00,goldschmiede@idaundpaula.de,Ida & Paula Goldschmiede,sent,html gmail wave1
+2026-12-08T11:38:54.971089+00:00,schmuck@ideenschmiede-lb.de,Ideenschmiede Lena Böck,sent,html gmail wave1
+2026-12-08T11:39:44.668098+00:00,info@ilgioiellomilano.it,Il gioiello di Via Moscova,sent,html gmail wave1
+2026-12-08T11:40:33.842515+00:00,ilpuntodorovimercate@mail.it,Il Punto D'Oro,sent,html gmail wave1
+2026-12-08T11:41:24.010109+00:00,ilios@ilios-living-art.com,ILIOS,sent,html gmail wave1
+2026-12-08T11:42:14.502198+00:00,info@jubiler-rybnik.pl,Imago Artis,sent,html gmail wave1
+2026-12-08T11:43:03.286745+00:00,info@imanoglou.gr,Imanoglou,sent,html gmail wave1
+2026-12-08T11:43:52.533096+00:00,hello@inthepinkjewellery.com,In The Pink Jewellery,sent,html gmail wave1
+2026-12-08T11:44:41.392174+00:00,info@indianjewellery.com,IndianJewellery.com,sent,html gmail wave1
+2026-12-08T11:45:30.784035+00:00,info@indonordic.se,Indo Nordic,sent,html gmail wave1
+2026-12-08T11:46:19.970872+00:00,obchod@inkasperky.cz,Inka Šperky,sent,html gmail wave1
+2026-12-08T11:47:09.434619+00:00,info@rickmers-schmuck.de,Inselgoldschmiede C. Rickmers,sent,html gmail wave1
+2026-12-08T11:47:58.643913+00:00,info@inedit-joaillier.fr,Inédit,sent,html gmail wave1
+2026-12-08T11:48:48.307101+00:00,shop@hipanema.com,Ipanema,sent,html gmail wave1
+2026-12-08T11:49:37.831042+00:00,info@juwelier-iris.de,Iris Jewels & Emotions,sent,html gmail wave1
+2026-12-08T11:50:27.806330+00:00,compras@isabelmunoz.eu,Isabel Muñoz Joiers,sent,html gmail wave1
+2026-12-08T11:51:16.876263+00:00,info@isar-schmiede.de,Isar Schmiede,sent,html gmail wave1
+2026-12-08T11:52:06.727540+00:00,info@gioielleriazaroisidoro.it,Isidoro Zaro,sent,html gmail wave1
+2026-12-08T11:52:55.516098+00:00,info@iskenderian.ch,Iskenderian,sent,html gmail wave1
+2026-12-08T11:53:44.721725+00:00,info@iowpearl.com,Isle of Wight Pearl,sent,html gmail wave1
+2026-12-08T11:54:33.365035+00:00,info@isocelebijoux.be,Isocèle,sent,html gmail wave1
+2026-12-08T11:55:22.145233+00:00,info@istanbul-juwelier-ratingen.de,Istanbul Juwelier Ratingen,sent,html gmail wave1
+2026-12-08T11:56:10.929287+00:00,eurovea@izlato.sk,iZlato Forever,sent,html gmail wave1
+2026-12-08T11:57:00.261086+00:00,tower115@izlato.sk,iZlato Jewelry,sent,html gmail wave1
+2026-12-08T11:57:48.799341+00:00,secretariat.henneron@orange.fr,J. Henneron,sent,html gmail wave1
+2026-12-08T11:58:37.992861+00:00,bijouterie.gausset@orange.fr,J.M Gausset,sent,html gmail wave1
+2026-12-08T11:59:27.620354+00:00,info@schagenjuwelier.nl,J.S. Schagen,sent,html gmail wave1
+2026-12-08T12:00:17.772782+00:00,jacek@zieta.eu,Jacek Zięta,sent,html gmail wave1
+2026-12-08T12:01:07.315554+00:00,hello@jacobmercari.com,Jacob Mercari,sent,html gmail wave1
+2026-12-08T12:01:57.233806+00:00,kontakt@juwelier-jacobi.de,Jacobi,sent,html gmail wave1
+2026-12-08T12:02:59.951995+00:00,shop.london@jahan.ch,JAHAN Geneve,sent,html gmail wave1
+2026-12-08T12:03:49.629467+00:00,info@uhren-schmuck-citycarre.de,Jamet,sent,html gmail wave1
+2026-12-08T12:04:38.985673+00:00,willebroek@juwelenjanmaes.be,Jan Maes,sent,html gmail wave1
+2026-12-08T12:05:27.972112+00:00,janai@janai.com.au,Janai,sent,html gmail wave1
+2026-12-08T12:06:19.179609+00:00,janesophie@orange.fr,Jane-Sophie,sent,html gmail wave1
+2026-12-08T12:16:35.427399+00:00,info@janikamagi.com,JANIKA MÄGI,sent,html gmail wave1
+2026-12-08T12:17:24.685518+00:00,janne@janneterink.nl,"Janne Terink, Edelsmid en Modelleur",sent,html gmail wave1
+2026-12-08T12:18:16.424661+00:00,biuro@jubiles.pl,Jantar Jubiler Grawer,sent,html gmail wave1
+2026-12-08T12:19:16.368545+00:00,info@bosco.ru,Jaquet Droz,sent,html gmail wave1
+2026-12-08T12:20:06.344957+00:00,info@jetaime.se,je t'aime,sent,html gmail wave1
+2026-12-08T12:20:58.759512+00:00,pearls77@yandex.ru,Jemchug,sent,html gmail wave1
+2026-12-08T12:21:48.028140+00:00,contacto@joyeriajenaro.com,Jenaro,sent,html gmail wave1
+2026-12-08T12:22:39.158479+00:00,info@jesse.nl,Jesse,sent,html gmail wave1
+2026-12-08T12:23:28.356841+00:00,ammar_r@hotmail.it,Jeweller Aleppo,sent,html gmail wave1
+2026-12-08T12:24:17.932407+00:00,spacycat@mail.ru,Jewellery Pudra,sent,html gmail wave1
+2026-12-08T12:25:07.622415+00:00,ukbluewater@jewells.com,Jewells,sent,html gmail wave1
+2026-12-08T12:25:57.839190+00:00,zinatullin.marat@list.ru,Jewelry laboratory,sent,html gmail wave1
+2026-12-08T12:26:48.432312+00:00,contact@jjewellery.vn,JJewellery (JJ),sent,html gmail wave1
+2026-12-08T12:27:44.245694+00:00,info@jjj-janssens.be,JJJ Janssens,sent,html gmail wave1
+2026-12-08T12:28:35.484628+00:00,contact@bijouteriecabon.com,Joaillerie Cabon,sent,html gmail wave1
+2026-12-08T12:29:25.456279+00:00,contact@daras-gautier.fr,Joaillerie Daras,sent,html gmail wave1
+2026-12-08T12:30:16.566391+00:00,loiseau.nsl@free.fr,Joaillerie des 4 Routes,sent,html gmail wave1
+2026-12-08T12:31:09.454354+00:00,contact@bijoux-anciens-nantes.com,Joaillerie Guérin,sent,html gmail wave1
+2026-12-08T12:31:59.707686+00:00,serviceclient@zeina.fr,Joaillerie Zeina,sent,html gmail wave1
+2026-12-08T12:32:52.499459+00:00,serviceclient@zeina.fr,Joaillerie Zeina Paris Victoires,sent,html gmail wave1
+2026-12-08T12:33:43.314277+00:00,info@joaillier-prive.be,Joaillier-Privé,sent,html gmail wave1
+2026-12-08T12:34:32.636446+00:00,geral@joalhariadocarmo.pt,Joalharia do Carmo,sent,html gmail wave1
+2026-12-08T12:35:21.938470+00:00,contatonh@scheffler.com.br,Joalheria e Óptica Scheffler,sent,html gmail wave1
+2026-12-08T12:36:14.039416+00:00,joaobijoux@outlook.fr,JOAO,sent,html gmail wave1
+2026-12-08T12:37:12.621029+00:00,info@uhrenschmuckjoas.de,Joas Uhren + Schmuck,sent,html gmail wave1
+2026-12-08T12:38:05.017239+00:00,joel.juwelen@hotmail.de,Joel,sent,html gmail wave1
+2026-12-08T12:38:56.304263+00:00,bijouterie.joffrin@orange.fr,Joffrin,sent,html gmail wave1
+2026-12-08T12:39:52.200578+00:00,capel@brereton.ie,John Brereton,sent,html gmail wave1
+2026-12-08T12:40:43.579215+00:00,contato@joiasmax.com.br,Joiasmax,sent,html gmail wave1
+2026-12-08T12:41:33.283867+00:00,abalcells@joies.e.telefonica.net,Joieria Balcells,sent,html gmail wave1
+2026-12-08T12:42:22.177937+00:00,03175@jorgc.org,Joieria Muria,sent,html gmail wave1
+2026-12-08T12:43:10.980757+00:00,support@jonnajintonsweden.com,Jona Jinton Sweden,sent,html gmail wave1
+2026-12-08T12:44:00.179783+00:00,mateus.jorge0117@orange.fr,Jorge Mateus,sent,html gmail wave1
+2026-12-08T12:44:49.231202+00:00,info@josvandenelzen.nl,Jos van den Elzen,sent,html gmail wave1
+2026-12-08T12:45:37.819025+00:00,info@josephgeorge.com.au,Joseph George Jewellery,sent,html gmail wave1
+2026-12-08T12:46:27.752197+00:00,info@joyeriajoseantonio.es,José Antonio Joyería,sent,html gmail wave1
+2026-12-08T12:47:17.269886+00:00,info@joveniajuveler.se,Jovenia,sent,html gmail wave1
+2026-12-08T12:48:09.302553+00:00,realf@joya36.com,Joya36,sent,html gmail wave1
+2026-12-08T12:48:57.942171+00:00,info@joyeriakatia.com,Joyeria Katia,sent,html gmail wave1
+2026-12-08T12:49:46.706890+00:00,info@calvojoyeros.com,Joyería Calvo,sent,html gmail wave1
+2026-12-08T12:50:38.987801+00:00,joyerialeones@joyerialeones.com,Joyería El Leonés,sent,html gmail wave1
+2026-12-08T12:51:29.344001+00:00,online@joyeriamarcos.com,Joyería Marcos,sent,html gmail wave1
+2026-12-08T12:52:18.889661+00:00,clientes@joyeriamargamira.es,Joyería Marga Mira,sent,html gmail wave1
+2026-12-08T12:53:07.886034+00:00,info@relojeriamilenio.com,Joyería Milenio,sent,html gmail wave1
+2026-12-08T12:53:59.421107+00:00,mirallesjoiers@yahoo.es,Joyería Miralles,sent,html gmail wave1
+2026-12-08T12:54:56.660821+00:00,contacto@joyerianaron.es,Joyería Narón,sent,html gmail wave1
+2026-12-08T12:55:46.046656+00:00,info@divijewelers.com,Joyería Oliveros,sent,html gmail wave1
+2026-12-08T12:56:35.086939+00:00,hola@orleyjoyas.com,Joyería Orley,sent,html gmail wave1
+2026-12-08T12:57:24.319090+00:00,info@joyeriapacoruiz.com,Joyería Paco Ruiz,sent,html gmail wave1
+2026-12-08T12:58:13.874656+00:00,info@joyeriaregente.com,Joyería Regente,sent,html gmail wave1
+2026-12-08T13:08:22.725485+00:00,info@horademoda.com,Joyería Sicilia,sent,html gmail wave1
+2026-12-08T13:09:14.905825+00:00,info@siriusjoyeria.com,Joyería Sirius,sent,html gmail wave1
+2026-12-08T13:10:08.239287+00:00,atc@joyeriasuarez.com,Joyerías Suárez,sent,html gmail wave1
+2026-12-08T13:10:57.714081+00:00,szafirlimanowa@interia.pl,"Jubiler ""Szafir""",sent,html gmail wave1
+2026-12-08T13:11:47.600546+00:00,sklep@jubiler.sklep.pl,Jubiler - Złotnik,sent,html gmail wave1
+2026-12-08T13:12:39.198699+00:00,jarogier@wp.pl,Jubiler - Złotnik - Grawer Jarosław Gierszewski,sent,html gmail wave1
+2026-12-08T13:13:28.613346+00:00,biuro@jubiler-bomar.eu; agjewellery@wp.pl,Jubiler Bomar,sent,html gmail wave1
+2026-12-08T13:14:17.719673+00:00,bizuteria.infinity@o2.pl,Jubiler Infinity,sent,html gmail wave1
+2026-12-08T13:15:07.287574+00:00,zlotnik@rutczynski.com,Jubiler Jacek Rutczyński,sent,html gmail wave1
+2026-12-08T13:15:56.668445+00:00,marcus@jubilermarcus.pl,Jubiler Marcus,sent,html gmail wave1
+2026-12-08T13:16:46.186272+00:00,kontakt@jubileroczadly.pl,Jubiler Oczadły,sent,html gmail wave1
+2026-12-08T13:17:36.374295+00:00,starysacz@jubilersezam.pl,Jubiler SEZAM,sent,html gmail wave1
+2026-12-08T13:18:25.810948+00:00,biuro@jubiler-tarmex.pl,Jubiler Tarmex,sent,html gmail wave1
+2026-12-08T13:19:15.126527+00:00,post@juhls.no,Juhls' Silver Gallery,sent,html gmail wave1
+2026-12-08T13:20:03.971805+00:00,mail@juliaundamely.de,Julia & Amely,sent,html gmail wave1
+2026-12-08T13:20:52.682931+00:00,office@julliany.com,Juliany,sent,html gmail wave1
+2026-12-08T13:21:41.888251+00:00,julias-schmuckdesign@hotmail.de,Julias Schmuckdesign,sent,html gmail wave1
+2026-12-08T13:22:30.396124+00:00,schmuck@julierosen.de,Julie Rosen,sent,html gmail wave1
+2026-12-08T13:23:19.909054+00:00,jdosaintes@orange.fr,Julien d'Orcel Saintes,sent,html gmail wave1
+2026-12-08T13:24:09.253109+00:00,info@rathmayer.la,Julius Rathmayer Goldschmied,sent,html gmail wave1
+2026-12-08T13:24:57.752440+00:00,info@juniorb.it,Junior B,sent,html gmail wave1
+2026-12-08T13:25:47.685167+00:00,info@justbelievejewelry.com,Just Believe,sent,html gmail wave1
+2026-12-08T13:26:38.930214+00:00,justinjewels@skynet.be,JUST'IN JEWELS,sent,html gmail wave1
+2026-12-08T13:27:28.248092+00:00,contact@jutta-behr.com,Jutta Bijoux,sent,html gmail wave1
+2026-12-08T13:28:19.186225+00:00,galerie@jutta-graf.de,Jutta Graf - Galerie für Schmuck,sent,html gmail wave1
+2026-12-08T13:29:08.375943+00:00,info@juvels.ch,juvels,sent,html gmail wave1
+2026-12-08T13:29:57.499748+00:00,karla.mertens@skynet.be,Juweelontwerp Karla Mertens,sent,html gmail wave1
+2026-12-08T13:30:46.195916+00:00,info@juwel-hamburg.de,Juwel Hamburg,sent,html gmail wave1
+2026-12-08T13:31:35.614602+00:00,contact@juwelen-engelen.be,Juwelen Engelen,sent,html gmail wave1
+2026-12-08T13:32:24.270988+00:00,evydor@telenet.be,Juwelen Evy D'or,sent,html gmail wave1
+2026-12-08T13:33:13.651135+00:00,info@kdpeeters.be,Juwelen K.D. Peeters,sent,html gmail wave1
+2026-12-08T13:34:03.502938+00:00,info@navratiel.de,Juweleria Navratiel​,sent,html gmail wave1
+2026-12-08T13:34:52.871693+00:00,kontakt@schmuck-handke.de,Juwelier & Goldschmiede,sent,html gmail wave1
+2026-12-08T13:35:42.144496+00:00,shop@juwelier-goldschmiede-benrath.de,Juwelier & Goldschmiede Benrath,sent,html gmail wave1
+2026-12-08T13:36:31.021438+00:00,info@aumann-juwelier.de,Juwelier & Uhrmachermeister Aumann,sent,html gmail wave1
+2026-12-08T13:37:20.197234+00:00,info@juwelierahrens.de,Juwelier Ahrens,sent,html gmail wave1
+2026-12-08T13:38:09.401513+00:00,oegstgeest@alexanderjuwelier.nl,Juwelier Alexander,sent,html gmail wave1
+2026-12-08T13:38:59.184309+00:00,hannover@altherr.de,Juwelier Altherr,sent,html gmail wave1
+2026-12-08T13:39:48.570853+00:00,info@juwelieramdom.de,Juwelier am Dom,sent,html gmail wave1
+2026-12-08T13:40:38.013284+00:00,info@juwelierangelo.nl,Juwelier Angelo,sent,html gmail wave1
+2026-12-08T13:41:27.671697+00:00,info@juwelier-seifert.de,Juwelier Anna Jäger,sent,html gmail wave1
+2026-12-08T13:42:16.332466+00:00,info@juwelier-barthels.de,Juwelier Barthels Schmuck & Accessoires,sent,html gmail wave1
+2026-12-08T13:43:05.715237+00:00,info@juwelier-baumgartl.de,Juwelier Baumgartl,sent,html gmail wave1
+2026-12-08T13:43:54.219927+00:00,baysal@juwelier-baysal.de,Juwelier Baysal,sent,html gmail wave1
+2026-12-08T13:44:43.041888+00:00,info@juwelier-bektas.de,Juwelier Bektas,sent,html gmail wave1
+2026-12-08T13:45:31.957480+00:00,info@juwelier-berghoff.de,Juwelier Berghoff,sent,html gmail wave1
+2026-12-08T13:46:21.069055+00:00,info@juwelierbethlehem.nl,Juwelier Bethlehem,sent,html gmail wave1
+2026-12-08T13:47:10.377381+00:00,info@juwelierbijland.nl,Juwelier Bijland,sent,html gmail wave1
