@@ -33,7 +33,13 @@ from types import SimpleNamespace
 
 import aiosmtplib
 
+try:
+    import dns.resolver as _dns_resolver
+except Exception:  # dnspython not installed: fall back to no MX gate
+    _dns_resolver = None
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+BLOCK_PATH = PROJECT_ROOT / "data" / "blocked_domains.txt"
 
 
 def _read_dotenv() -> None:
@@ -358,9 +364,46 @@ def daily_cap_from_warmup(base_cap: int, start: str, increase: int) -> int:
     return base_cap + max(0, days) * increase
 
 
+def _load_blocked() -> set[str]:
+    """Domains we must never email: null-MX, NXDOMAIN or a manual block."""
+    if not BLOCK_PATH.is_file():
+        return set()
+    out = set()
+    for line in BLOCK_PATH.read_text(encoding="utf-8").splitlines():
+        d = line.strip().lower()
+        if d and not d.startswith("#"):
+            out.add(d)
+    return out
+
+
+def _domain_mailable(domain: str) -> tuple[bool | None, str]:
+    """Cheap DNS gate: False for null-MX / NXDOMAIN, True for a usable MX,
+    None when DNS could not answer (so the caller does not drop it unfairly).
+    """
+    if _dns_resolver is None:
+        return None, "no-dnspython"
+    try:
+        ans = _dns_resolver.resolve(domain, "MX", lifetime=5)
+        exchanges = [str(x.exchange).rstrip(".") for x in ans]
+        if not exchanges or all(e in ("", ".") for e in exchanges):
+            return False, "null-mx"
+        return True, "ok"
+    except _dns_resolver.NXDOMAIN:
+        return False, "nxdomain"
+    except _dns_resolver.NoAnswer:
+        try:
+            _dns_resolver.resolve(domain, "A", lifetime=5)
+            return None, "no-mx"
+        except Exception:
+            return False, "dead"
+    except Exception:
+        return None, "dns-error"
+
+
 def candidates(csv_path: Path, sent: set[str], skip_free: bool = False,
                countries: set[str] | None = None):
     rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
+    blocked = _load_blocked()
     out = []
     for r in rows:
         email = (r.get("email address") or "").strip().lower()
@@ -380,7 +423,7 @@ def candidates(csv_path: Path, sent: set[str], skip_free: bool = False,
                 or low.endswith("(kopie)")):
             continue
         domain = email.split("@")[-1]
-        if domain in COMPETITOR_DOMAINS:
+        if domain in COMPETITOR_DOMAINS or domain in blocked:
             continue
         if email in sent:
             continue
@@ -594,13 +637,51 @@ def main() -> None:
           f"will send up to {min(remaining, args.limit)}.")
     print(f"  Template: {WAVES[args.wave]['html'].name}; pause {args.pause}s")
 
+    # DNS gate: drop null-MX / NXDOMAIN domains before they bounce. Cache per
+    # domain and check in parallel; only domains we are about to email.
+    want = min(remaining, args.limit)
+    blocked = _load_blocked()
+    dns_cache: dict[str, tuple[bool | None, str]] = {}
+
+    def _check(domain: str):
+        return domain, _domain_mailable(domain)
+
+    probe_domains = []
+    seen_probe = set()
+    for c in queue:
+        d = c["email"].split("@")[-1]
+        if d not in seen_probe and d not in blocked:
+            seen_probe.add(d)
+            probe_domains.append(d)
+        if len(probe_domains) >= want * 2 and want:
+            break
+    if _dns_resolver is not None and probe_domains:
+        import concurrent.futures as _cf
+        with _cf.ThreadPoolExecutor(max_workers=20) as ex:
+            for domain, res in ex.map(_check, probe_domains):
+                dns_cache[domain] = res
+        newly_bad = {d for d, (ok, why) in dns_cache.items() if ok is False}
+        if newly_bad:
+            with BLOCK_PATH.open("a", encoding="utf-8") as f:
+                for d in sorted(newly_bad):
+                    f.write(d + "\n")
+            blocked |= newly_bad
+            print(f"  DNS gate: {len(newly_bad)} dead domain(s) suppressed "
+                  f"(null-MX/NXDOMAIN), added to blocked_domains.txt")
+
     to_send = []
     for c in queue:
+        if len(to_send) >= want:
+            break
+        d = c["email"].split("@")[-1]
+        if d in blocked:
+            continue
+        ok, why = dns_cache.get(d, (None, "unchecked"))
+        if ok is False:
+            continue
         subject, html, text = render(c["first_name"], c["company"], html_tpl, text_tpl,
                                      subject_tpl)
         to_send.append((c, subject, html, text))
-        if len(to_send) >= min(remaining, args.limit):
-            break
 
     if not to_send:
         print("  Nothing to send.")
