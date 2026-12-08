@@ -291,6 +291,17 @@ def is_loopback(host: str) -> bool:
         return False
 
 
+def _preview_hostname() -> str:
+    """A single extra Host allowed for a sandbox preview, or ''.
+
+    Opt-in only: set SELLBIRD_PREVIEW_HOST to the exact preview hostname (for
+    example the host the platform preview proxy forwards) to let that one
+    name through alongside loopback. Unset means the loopback-only rule
+    stands unchanged.
+    """
+    return (os.environ.get("SELLBIRD_PREVIEW_HOST") or "").strip().lower()
+
+
 # ── Sign-in links for the agent's browser pane ──
 #
 # The coding agent can open the dashboard in its app's built-in browser pane
@@ -497,7 +508,9 @@ class DashboardGuard:
         # 1. Host, before anything else.
         hosts = headers.get("host", [])
         host = parse_host(hosts[0]) if len(hosts) == 1 else None
-        if host is None or not is_loopback(host):
+        preview_host = _preview_hostname()
+        if host is None or not (is_loopback(host)
+                                or (preview_host and host == preview_host)):
             return await deny(400, "bad_host",
                               "This dashboard only answers to localhost / 127.0.0.1.")
         host_header = hosts[0].lower()
@@ -530,7 +543,8 @@ class DashboardGuard:
                       and headers.get("sec-fetch-mode", [""])[0] == "navigate"
                       and headers.get("sec-fetch-dest", [""])[0] == "document")
         origins = headers.get("origin", [])
-        if origins and (len(origins) != 1 or origins[0].lower() != f"http://{host_header}"):
+        same_origins = {f"http://{host_header}", f"https://{host_header}"}
+        if origins and (len(origins) != 1 or origins[0].lower() not in same_origins):
             if not navigation:
                 return await deny(403, "cross_origin", "Cross-origin requests are refused.")
         site = headers.get("sec-fetch-site", [])
