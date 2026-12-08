@@ -1,0 +1,27 @@
+# Full addresses that bounced (user-unknown / bad mailbox). Never retry.
+info-gold@online.de
+info@goldwert-kaeding.de
+gebruiker@domein.com
+info@goudpoortjuwelier.nl
+gp@gpjoias.com.br
+ubiler@gryf1877.pl
+hren_gehring@t-online.de
+kiraly@hbnekszer.hu
+abrillpeti@gmail.com
+hakan-juwelier@hotmail.de
+main@white-diamond.ru
+design@houseofmccue.co.uk
+sales@www.huongjewellery.vn
+info@ilive4gems.com
+contato@ilovelusho.com.br
+ilpuntodorovimercate@mail.it
+hello@inthepinkjewellery.com
+obchod@inkasperky.cz
+kitobarrientos@gmail.com
+info@gioielleriazaroisidoro.it
+info@uhren-schmuck-citycarre.de
+info@bosco.ru
+contact@bijoux-anciens-nantes.com
+info@uhrenschmuckjoas.de
+joyerialeones@joyerialeones.com
+info@divijewelers.com

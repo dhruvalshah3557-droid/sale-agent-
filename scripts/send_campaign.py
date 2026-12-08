@@ -40,6 +40,7 @@ except Exception:  # dnspython not installed: fall back to no MX gate
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BLOCK_PATH = PROJECT_ROOT / "data" / "blocked_domains.txt"
+BLOCK_ADDR_PATH = PROJECT_ROOT / "data" / "blocked_addresses.txt"
 
 
 def _read_dotenv() -> None:
@@ -364,6 +365,49 @@ def daily_cap_from_warmup(base_cap: int, start: str, increase: int) -> int:
     return base_cap + max(0, days) * increase
 
 
+_EMAIL_RE = None
+_PLACEHOLDER_DOMAINS = {
+    "domein.com", "domein.nl", "example.com", "example.com.br", "example.org",
+    "domain.com", "domain.tld", "yourdomain.com", "your-domain.com",
+    "domain.com.br", "test.com", "email.com", "mail.it", "mail.com",
+    "email.it", "sito.it", "example.it", "nome.it",
+}
+# Locals that are clearly scraped fragments, not deliverable inboxes.
+_BAD_LOCALS = {
+    "hren", "ubiler", "hr", "herr", "frau", "tel", "fax", "www", "http",
+    "https", "n/a", "na", "none", "null", "test", "user", "email", "yourname",
+    "nome", "cognome", "emailaddress",
+}
+
+
+def _valid_address(email: str) -> bool:
+    """Reject syntax that WP Mail / scrapers leave behind and that bounces.
+
+    Catches www.-prefixed domains, placeholder domains, truncated locals,
+    path/space junk and TLDs that cannot receive mail.
+    """
+    global _EMAIL_RE
+    if _EMAIL_RE is None:
+        import re as _re
+        _EMAIL_RE = _re.compile(r"^[a-z0-9._%+\-]+@([a-z0-9.\-]+\.[a-z]{2,})$")
+    m = _EMAIL_RE.match(email)
+    if not m:
+        return False
+    domain = m.group(1)
+    if domain.startswith("www."):
+        return False
+    if domain in _PLACEHOLDER_DOMAINS:
+        return False
+    local = email.split("@", 1)[0]
+    if local in _BAD_LOCALS:
+        return False
+    # A domain label must not be empty or start/end with a hyphen.
+    for label in domain.split("."):
+        if not label or label.startswith("-") or label.endswith("-"):
+            return False
+    return True
+
+
 def _load_blocked() -> set[str]:
     """Domains we must never email: null-MX, NXDOMAIN or a manual block."""
     if not BLOCK_PATH.is_file():
@@ -373,6 +417,18 @@ def _load_blocked() -> set[str]:
         d = line.strip().lower()
         if d and not d.startswith("#"):
             out.add(d)
+    return out
+
+
+def _load_blocked_addresses() -> set[str]:
+    """Full addresses that already bounced (user-unknown etc.) — never retry."""
+    if not BLOCK_ADDR_PATH.is_file():
+        return set()
+    out = set()
+    for line in BLOCK_ADDR_PATH.read_text(encoding="utf-8").splitlines():
+        a = line.strip().lower()
+        if a and not a.startswith("#") and "@" in a:
+            out.add(a)
     return out
 
 
@@ -404,6 +460,7 @@ def candidates(csv_path: Path, sent: set[str], skip_free: bool = False,
                countries: set[str] | None = None):
     rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
     blocked = _load_blocked()
+    blocked_addrs = _load_blocked_addresses()
     out = []
     for r in rows:
         email = (r.get("email address") or "").strip().lower()
@@ -415,6 +472,8 @@ def candidates(csv_path: Path, sent: set[str], skip_free: bool = False,
             continue
         if not email.isascii():
             continue
+        if not _valid_address(email):
+            continue
         low = company.lower()
         if (low in {"are you human?", "account actived", "yahoo", "home",
                     "index", "untitled", "bot verification", "just a moment"}
@@ -424,6 +483,8 @@ def candidates(csv_path: Path, sent: set[str], skip_free: bool = False,
             continue
         domain = email.split("@")[-1]
         if domain in COMPETITOR_DOMAINS or domain in blocked:
+            continue
+        if email in blocked_addrs:
             continue
         if email in sent:
             continue
