@@ -20,6 +20,10 @@ on:
   schedule:
     # 02:00 UTC = 10:00 Asia/Hong_Kong, inside the send window.
     - cron: "0 2 * * *"
+    # Fallback: if GitHub delays/skips the 02:00 run, this fires 6h later.
+    # send_campaign enforces the 300/day cap and send_state blocks repeats,
+    # so a second firing the same day simply sends the remaining quota or 0.
+    - cron: "0 8 * * *"
   workflow_dispatch:
     inputs:
       limit:
