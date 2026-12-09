@@ -98,5 +98,9 @@ jobs:
             echo "No state change."
           else
             git commit -m "data: daily send $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push origin sheet-sync
+            for i in 1 2 3; do
+              git pull --rebase origin sheet-sync && git push origin sheet-sync && break
+              echo "push attempt $i failed; retrying after rebase"
+              sleep 5
+            done
           fi
