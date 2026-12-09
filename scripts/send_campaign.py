@@ -38,6 +38,13 @@ try:
 except Exception:  # dnspython not installed: fall back to no MX gate
     _dns_resolver = None
 
+try:  # stricter RFC syntax check; optional so sending never hard-depends on it
+    from email_validator import validate_email as _ev_validate
+    from email_validator import EmailNotValidError as _EVError
+except Exception:
+    _ev_validate = None
+    _EVError = Exception
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BLOCK_PATH = PROJECT_ROOT / "data" / "blocked_domains.txt"
 BLOCK_ADDR_PATH = PROJECT_ROOT / "data" / "blocked_addresses.txt"
@@ -404,6 +411,13 @@ def _valid_address(email: str) -> bool:
     # A domain label must not be empty or start/end with a hyphen.
     for label in domain.split("."):
         if not label or label.startswith("-") or label.endswith("-"):
+            return False
+    # If email-validator is installed (the daily-send CI installs it), require
+    # it too: catches IDN/quote/local-length edge cases the regex lets through.
+    if _ev_validate is not None:
+        try:
+            _ev_validate(email, check_deliverability=False)
+        except _EVError:
             return False
     return True
 

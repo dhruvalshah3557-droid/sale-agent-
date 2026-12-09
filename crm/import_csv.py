@@ -10,6 +10,12 @@ from pathlib import Path
 from crm.db import PROJECT_ROOT, connect
 from crm.qualify import email_status, score_prospect
 
+try:  # optional but installed: reject malformed addresses at import
+    from email_validator import validate_email, EmailNotValidError
+except Exception:  # pragma: no cover - graceful when the lib is absent
+    validate_email = None
+    EmailNotValidError = Exception
+
 CSV_PATH = PROJECT_ROOT / "data" / "prospects_sheet.csv"
 STATE_PATH = PROJECT_ROOT / "data" / "send_state.csv"
 
@@ -45,6 +51,12 @@ def load(path: Path | None = None, limit: int = 0) -> dict:
             skipped += 1
             continue
         email = (r.get("email address") or "").strip().lower()
+        if email and validate_email is not None:
+            try:
+                email = validate_email(email, check_deliverability=False).normalized.lower()
+            except EmailNotValidError:
+                skipped += 1
+                continue
         nk = name_key(company)
         ek = email or nk
         score, reason, category = score_prospect({
