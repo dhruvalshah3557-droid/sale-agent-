@@ -230,7 +230,7 @@ class Crm:
             dict(r)
             for r in self.conn.execute(
                 f"""SELECT d.*, p.company_name, p.email, p.country, p.city,
-                           p.score, p.category
+                           p.score, p.category, p.email_status
                     FROM drafts d JOIN prospects p ON p.id = d.prospect_id
                     WHERE {where}
                     ORDER BY d.id DESC LIMIT ? OFFSET ?""",
@@ -242,7 +242,7 @@ class Crm:
     def get_draft(self, did: int) -> dict | None:
         return _row(self.conn.execute(
             """SELECT d.*, p.company_name, p.email, p.country, p.city,
-                      p.person_name, p.score, p.website
+                      p.person_name, p.score, p.website, p.email_status
                FROM drafts d JOIN prospects p ON p.id = d.prospect_id
                WHERE d.id = ?""",
             (did,),
