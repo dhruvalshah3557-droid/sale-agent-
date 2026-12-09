@@ -151,7 +151,10 @@ exclamation marks. Speak to a fellow professional who knows stones.
   Keep this account. A workspace key with accounts:read, warmup:read,
   analytics:read, workspace:read is still needed before Sellbird can read
   mailbox health.
-- Verifier: needs Reoon / ZeroBounce / Hunter key in `.env`
+- Verifier: Reacher (self-hosted, open-source, zero per-check cost) wired via
+  `scripts/verify_reacher.py`, which writes `prospects.email_status`; send gate
+  `python -m crm.send_approved --require-verified` only sends `verified` rows.
+  Reoon / ZeroBounce / Hunter keys remain supported in Sellbird's own pipeline.
 - Daily cap: 30 cold emails, approval required, office hours 09:00-17:30 in the
   recipient's time zone, Mon-Fri. First live day 2026-12-01: 243 custom-domain
   HTML sends (see data/send_state.csv). Order: USA, Hong Kong, Bangkok, rest.
@@ -217,7 +220,8 @@ Discovery stays OSM, Nominatim, Wikidata, HKJMA and website enrich only.
 ## Still to do
 
 1. Add Gmail OAuth client id/secret to `.env`, run `sellbird gmail auth`
-2. Add a verifier key (Reoon is the best free tier: 600/month)
+2. Stand up Reacher (`docker run -p 8080:8080 reacher/reacher`) and run
+   `python scripts/verify_reacher.py` to mark addresses verified before sending
 3. Connect warmup (TrulyInbox) so the mailbox is warmed before cold email
 4. Run discovery for the first city, review the list, then write and approve
    the first batch by hand

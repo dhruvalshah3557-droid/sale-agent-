@@ -54,7 +54,9 @@ sellbird signals         # which signals are confirmed
 sellbird outbox          # review queued email
 python -m crm            # Colour Diam CRM dashboard (approval-only)
 python -m crm.import_csv # load data/prospects_sheet.csv into the CRM
+python scripts/verify_reacher.py --dry-run   # verify emails via self-hosted Reacher
 python -m crm.send_approved --via gmail --pause 45 --dry-run
+python -m crm.send_approved --via gmail --require-verified   # send verified only
 python scripts/sheet_sync.py --dry-run   # preview the Google Sheet sync
 python scripts/sheet_sync.py             # append new prospects to the sheet
 ```
@@ -103,7 +105,8 @@ run the `sheet-sync` workflow (manual trigger, dry-run by default).
 ## Open items
 
 1. Gmail OAuth client id/secret into `.env`, then `sellbird gmail auth`
-2. A verifier key (Reoon free tier is best: 600/month)
+2. Stand up Reacher (`docker run -p 8080:8080 reacher/reacher`) and run
+   `python scripts/verify_reacher.py` to mark addresses verified before sending
 3. Warmup (TrulyInbox) before any cold email
 4. First discovery run, then write and approve the first batch by hand
 5. Service account JSON into `data/service_account.json`, then run

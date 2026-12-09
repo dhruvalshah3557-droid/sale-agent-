@@ -36,7 +36,7 @@ def campaign():
     return _campaign_mod
 
 
-async def run(via: str, pause: float, dry_run: bool) -> int:
+async def run(via: str, pause: float, dry_run: bool, require_verified: bool = False) -> int:
     crm = Crm()
     queue = crm.list_drafts(status="approved", page_size=300)["rows"]
     if not queue:
@@ -50,6 +50,10 @@ async def run(via: str, pause: float, dry_run: bool) -> int:
         email = (row.get("email") or "").strip().lower()
         if not email or crm.is_suppressed(email):
             print(f"  skip {row['company_name']}: suppressed or no email")
+            continue
+        if require_verified and (row.get("email_status") or "") != "verified":
+            print(f"  skip {row['company_name']}: email not verified "
+                  f"({row.get('email_status') or 'unpublished'})")
             continue
         if dry_run:
             print(f"  DRY {email}  {row['company_name']}")
@@ -83,8 +87,10 @@ def main() -> None:
     ap.add_argument("--via", choices=["gmail", "brevo"], default="gmail")
     ap.add_argument("--pause", type=float, default=45)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--require-verified", action="store_true",
+                    help="Only send drafts whose prospect email_status is 'verified'")
     args = ap.parse_args()
-    asyncio.run(run(args.via, args.pause, args.dry_run))
+    asyncio.run(run(args.via, args.pause, args.dry_run, args.require_verified))
 
 
 if __name__ == "__main__":
