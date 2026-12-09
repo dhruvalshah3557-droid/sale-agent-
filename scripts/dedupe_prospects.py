@@ -51,8 +51,7 @@ def load(limit: int = 0) -> pd.DataFrame:
     df["domain"] = df["email"].map(lambda e: e.split("@")[-1] if "@" in e else "")
     df["phone_digits"] = df["phone"].map(lambda p: re.sub(r"\D", "", p or "")[-10:])
     df["unique_id"] = [str(i) for i in range(len(df))]
-    df = df[df["company"].str.strip() != ""].reset_index(drop=True)
-    return df
+    return df.reset_index(drop=True)
 
 
 def fallback_exact_dupes(df: pd.DataFrame) -> pd.DataFrame:
@@ -142,27 +141,37 @@ def main() -> int:
     print(f"Report -> {REPORT} ({len(report)} rows in duplicate groups)")
 
     if args.apply or args.write_master:
-        # Keep one row per cluster: prefer rows that have an email.
-        src = clusters if not clusters.empty else exact
-        keep_ids = set()
-        if not src.empty:
-            for _, grp in src.groupby("cluster_id"):
-                grp = grp.sort_values("email", key=lambda s: s.str.len(), ascending=False)
-                keep_ids.add(str(grp.iloc[0]["sr"]))
-        drop = src[~src["sr"].astype(str).isin(keep_ids)]
-        mask = df["sr"].astype(str).isin(drop["sr"].astype(str))
-        clean = df[~mask]
-        target = SHEET if args.write_master else DEDUPED
+        # Safe policy: never merge distinct branches. Drop only (1) exact
+        # duplicate emails, keeping the most complete row, and (2) rows with no
+        # email that merely repeat a company we already hold with an email.
         cols = ["sr no", "person name", "company name", "country", "city",
                 "address", "email address", "contact number", "instagram", "website"]
-        clean_out = clean.rename(columns={"sr": "sr no", "company": "company name",
-                                          "email": "email address",
-                                          "phone": "contact number"})
         for c in cols:
-            if c not in clean_out.columns:
-                clean_out[c] = ""
-        clean_out[cols].to_csv(target, index=False)
-        print(f"Wrote {len(clean_out)} rows (dropped {len(df) - len(clean_out)}) -> {target}")
+            if c not in df.columns:
+                df[c] = ""
+        work = df.copy()
+        work["_hasweb"] = work["website"].astype(str).str.strip().ne("")
+        work["_filled"] = (work[["company", "country", "phone", "website", "email"]]
+                           .astype(str).apply(lambda r: sum(1 for x in r if x), axis=1))
+        with_email = work[work["email"].ne("")]
+        no_email = work[work["email"].eq("")]
+        kept = with_email.sort_values(["_hasweb", "_filled"], ascending=False)\
+                         .drop_duplicates("email", keep="first")
+        kept_keys = set(zip(kept["name_norm"], kept["country"].str.lower()))
+        keep_empty = ~no_email.apply(
+            lambda r: bool(r["name_norm"])
+            and (r["name_norm"], str(r["country"]).lower()) in kept_keys, axis=1)
+        clean = pd.concat([kept, no_email[keep_empty]])
+        clean = clean.sort_values(
+            "sr", key=lambda s: pd.to_numeric(s, errors="coerce"), na_position="last")
+        removed_email = len(with_email) - len(kept)
+        removed_empty = int((~keep_empty).sum())
+        target = SHEET if args.write_master else DEDUPED
+        tmp = target.with_suffix(target.suffix + ".tmp")
+        clean[cols].to_csv(tmp, index=False)
+        tmp.replace(target)  # atomic: never leave a half-written master
+        print(f"Removed {removed_email} exact-email dupes + {removed_empty} "
+              f"empty-email copies; wrote {len(clean)} rows -> {target}")
     return 0
 
 
