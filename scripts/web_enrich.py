@@ -35,8 +35,30 @@ UA = "ColourDiamBot/1.0 (+https://colourdiam.com; marketing@colourdiam.com)"
 EMAIL_RE = re.compile(r"[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}", re.I)
 BAD = re.compile(r"(sentry|wixpress|godaddy|example\.|domain\.com|email\.com|"
                  r"\.png|\.jpe?g|\.gif|\.webp|\.svg|@2x|@3x)", re.I)
+SOCIAL_SITE = re.compile(r"(instagram|facebook|linkedin|tiktok|twitter|x\.com|"
+                         r"youtube|pinterest)\.", re.I)
+FREE_MAIL = {"gmail.com", "googlemail.com", "yahoo.com", "yahoo.co.id", "ymail.com",
+             "hotmail.com", "outlook.com", "live.com", "icloud.com", "aol.com",
+             "gmail.co.id", "yahoo.com.ph", "gmail.com.ph", "protonmail.com"}
+
+
+def site_root(site: str) -> str:
+    host = urlparse(site).netloc.lower().split(":")[0]
+    return host[4:] if host.startswith("www.") else host
+
+
+def site_filter(emails: list[str], site: str) -> list[str]:
+    """Keep only emails on the business's own domain or a free mailbox."""
+    root = site_root(site)
+    out = []
+    for em in emails:
+        ed = em.split("@")[-1]
+        if ed == root or ed.endswith("." + root) or ed in FREE_MAIL:
+            out.append(em)
+    return out
 CONTACT_PATHS = ["", "/contact", "/contact-us", "/pages/contact",
-                 "/pages/contact-us", "/about", "/about-us"]
+                 "/pages/contact-us", "/about", "/about-us",
+                 "/kontakt", "/impressum", "/imprint", "/nous-contacter"]
 
 _robots: dict[str, robotparser.RobotFileParser | None] = {}
 
@@ -93,7 +115,7 @@ def enrich_playwright(url: str, timeout: int) -> tuple[list[str], str]:
                 text = pg.inner_text("body")
                 mailtos = pg.eval_on_selector_all(
                     "a[href^='mailto:']", "els => els.map(e => e.getAttribute('href'))")
-                got = clean_emails(text, mailtos)
+                got = site_filter(clean_emails(text, mailtos), target)
             except Exception:
                 continue
             for em in got:
@@ -117,7 +139,7 @@ def enrich_crawl4ai(url: str, timeout: int) -> tuple[list[str], str]:
             if not isinstance(md, str):
                 md = getattr(md, "raw_markdown", "") or getattr(md, "fit_markdown", "") or str(md)
             html = getattr(res, "html", "") or ""
-            return clean_emails(md + " " + html, [])
+            return site_filter(clean_emails(md + " " + html, []), url)
 
     try:
         return asyncio.run(_run()), url
@@ -133,7 +155,7 @@ def targets_from_sheet(country: str, limit: int) -> list[dict]:
         if (r.get("email address") or "").strip():
             continue
         site = (r.get("website") or "").strip()
-        if not site:
+        if not site or SOCIAL_SITE.search(site):
             continue
         if country and (r.get("country") or "").strip().lower() != country.lower():
             continue
@@ -152,6 +174,8 @@ def main() -> int:
     ap.add_argument("--engine", choices=["playwright", "crawl4ai"], default="playwright")
     ap.add_argument("--timeout", type=int, default=25)
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--apply", action="store_true",
+                    help="fill blank 'email address' in the sheet (atomic)")
     args = ap.parse_args()
 
     if args.url:
@@ -183,6 +207,34 @@ def main() -> int:
                                               "email_found", "source_page"])
             w.writeheader()
             w.writerows(results)
+
+    if args.apply and results:
+        rows = list(csv.DictReader(SHEET.open(encoding="utf-8")))
+        if rows:
+            fields = list(rows[0].keys())
+            existing = {(r.get("email address") or "").strip().lower()
+                        for r in rows if (r.get("email address") or "").strip()}
+            by_sr = {str(r.get("sr no", "")).strip(): r for r in rows}
+            applied = 0
+            for res in results:
+                em = res["email_found"].strip().lower()
+                row = by_sr.get(str(res.get("sr", "")).strip())
+                if not em or em in existing or row is None:
+                    continue
+                if (row.get("email address") or "").strip():
+                    continue
+                row["email address"] = em
+                existing.add(em)
+                applied += 1
+            if applied:
+                tmp = SHEET.with_suffix(SHEET.suffix + ".tmp")
+                with tmp.open("w", newline="", encoding="utf-8") as f:
+                    w = csv.DictWriter(f, fieldnames=fields)
+                    w.writeheader()
+                    w.writerows(rows)
+                tmp.replace(SHEET)
+            print(f"Applied {applied} new email(s) to {SHEET.name}")
+
     print(f"Found {len(results)} email(s) across {len(items)} site(s) -> {args.out}")
     return 0
 
