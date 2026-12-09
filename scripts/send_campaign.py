@@ -517,7 +517,17 @@ def candidates(csv_path: Path, sent: set[str], skip_free: bool = False,
                     "first_name": first_name_for(r),
                     "free": is_free})
     out.sort(key=lambda c: (c["priority"], c["company"].lower()))
-    return out
+    # Hard guarantee: never queue the same address twice in one run, even if
+    # the sheet still contains duplicate rows. send_state blocks past sends;
+    # this blocks same-run duplicates.
+    seen_emails: set[str] = set()
+    unique = []
+    for c in out:
+        if c["email"] in seen_emails:
+            continue
+        seen_emails.add(c["email"])
+        unique.append(c)
+    return unique
 
 
 FROM_ADDR = "marketing@colourdiam.com"
