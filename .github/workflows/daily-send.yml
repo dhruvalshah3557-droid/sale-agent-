@@ -28,6 +28,9 @@ on:
       dry_run:
         description: "Dry run (true = send nothing)"
         default: "false"
+      country:
+        description: "Only these countries (comma-separated, e.g. Vietnam,Indonesia,Philippines). Blank = normal order."
+        default: ""
 
 concurrency:
   group: daily-send
@@ -72,10 +75,15 @@ jobs:
             echo "::warning::No Brevo API key secret; falling back to SMTP (may hit the IP restriction). Add BREVO_API_KEY with an xkeysib- key to fix the 525 block."
             PIPE="brevo"
           fi
-          PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py \
-            --via "$PIPE" \
-            --limit "${{ github.event.inputs.limit || 300 }}" \
-            --daily-cap 300 $EXTRA
+          ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 300 }}" --daily-cap 300)
+          if [ -n "${{ github.event.inputs.country }}" ]; then
+            IFS=',' read -ra CS <<< "${{ github.event.inputs.country }}"
+            for c in "${CS[@]}"; do
+              c="$(printf '%s' "$c" | xargs)"
+              [ -n "$c" ] && ARGS+=(--country "$c")
+            done
+          fi
+          PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py "${ARGS[@]}" $EXTRA
 
       - name: Commit send state back
         run: |
