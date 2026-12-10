@@ -52,6 +52,9 @@ on:
       country:
         description: "Only these countries (comma-separated, e.g. Vietnam,Indonesia,Philippines). Blank = normal order."
         default: ""
+      test_to:
+        description: "Send ONE test email to this address (via Brevo) and skip the bulk send. Blank = normal run."
+        default: ""
 
 concurrency:
   group: daily-send
@@ -74,7 +77,33 @@ jobs:
       - name: Install
         run: python -m pip install --upgrade pip aiosmtplib httpx python-dotenv email-validator
 
+      - name: Send ONE test via Brevo
+        if: ${{ github.event.inputs.test_to != '' }}
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY || secrets.BREVO_KEY || secrets.BREVO_API || secrets.SENDINBLUE_API_KEY }}
+          BREVO_SMTP_HOST: ${{ secrets.BREVO_SMTP_HOST || secrets.SMTP_HOST }}
+          BREVO_SMTP_PORT: ${{ secrets.BREVO_SMTP_PORT || secrets.SMTP_PORT }}
+          BREVO_SMTP_USERNAME: ${{ secrets.BREVO_SMTP_USERNAME || secrets.SMTP_USERNAME }}
+          BREVO_SMTP_PASSWORD: ${{ secrets.BREVO_SMTP_PASSWORD || secrets.SMTP_PASSWORD }}
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+          IMAP_PORT: ${{ secrets.IMAP_PORT }}
+          IMAP_USERNAME: ${{ secrets.IMAP_USERNAME }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+        run: |
+          EXTRA=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          if [ -n "${BREVO_API_KEY:-}" ]; then
+            PIPE="brevo-api"
+          elif [ -n "${BREVO_SMTP_PASSWORD:-}" ]; then
+            PIPE="brevo"
+          else
+            echo "::error::No Brevo API key or SMTP password secret; cannot send the test."
+            exit 1
+          fi
+          PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py --via "$PIPE" --wave 1 --test-to "${{ github.event.inputs.test_to }}" $EXTRA
+
       - name: Send via Brevo (300/day)
+        if: ${{ github.event.inputs.test_to == '' }}
         env:
           # Brevo transactional HTTP API key. The API is not subject to the
           # SMTP "Authorized IPs" restriction (525 / 5.7.1) that shared CI
@@ -110,6 +139,7 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py "${ARGS[@]}" $EXTRA
 
       - name: Send directly via Workspace SMTP (300/day)
+        if: ${{ github.event.inputs.test_to == '' }}
         env:
           SMTP_HOST: ${{ secrets.GMAIL_SMTP_HOST || 'smtp.gmail.com' }}
           SMTP_PORT: ${{ secrets.GMAIL_SMTP_PORT || '587' }}
