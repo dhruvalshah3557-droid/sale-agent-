@@ -72,7 +72,7 @@ permissions:
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -138,7 +138,7 @@ jobs:
             echo "::warning::No Brevo API key or SMTP password; skipping the Brevo pipe."
             exit 0
           fi
-          ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause 30)
+          ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause 15)
           if [ -n "${{ github.event.inputs.country }}" ]; then
             IFS=',' read -ra CS <<< "${{ github.event.inputs.country }}"
             for c in "${CS[@]}"; do
@@ -168,7 +168,7 @@ jobs:
             echo "::warning::GMAIL_SMTP_PASSWORD not set; skipping the direct Workspace pipe. Add it (app password for marketing@colourdiam.com) to send 300/day direct."
             exit 0
           fi
-          ARGS=(--via gmail --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause 30)
+          ARGS=(--via gmail --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause 15)
           if [ -n "${{ github.event.inputs.country }}" ]; then
             IFS=',' read -ra CS <<< "${{ github.event.inputs.country }}"
             for c in "${CS[@]}"; do
@@ -206,7 +206,7 @@ jobs:
               echo "::warning::$PIPE mailbox not configured (EMAIL_0N / EMAIL_0N_PASS); skipping."
               continue
             fi
-            ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause 30)
+            ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause 15)
             if [ -n "${{ github.event.inputs.country }}" ]; then
               IFS=',' read -ra CS <<< "${{ github.event.inputs.country }}"
               for c in "${CS[@]}"; do
