@@ -668,6 +668,47 @@ async def send_one(env, to_email: str, subject: str, html: str, text: str,
     return "sent"
 
 
+async def _send_test(env, via: str, wave: int, to_email: str,
+                     dry_run: bool) -> None:
+    """Send exactly one test email to ``to_email`` and exit.
+
+    Uses the same template and From/List-Unsubscribe headers as a live send, but
+    does not read the sheet, does not write send_state, and does not count
+    toward the daily cap. Intended for checking rendering and deliverability.
+    """
+    to_email = (to_email or "").strip()
+    if "@" not in to_email:
+        sys.exit(f"\n  --test-to needs a valid address, got: {to_email!r}\n")
+    subject_tpl, html_tpl, text_tpl = load_templates(wave)
+    # A named local-part greeting is fine for a test; fall back to the company.
+    local = to_email.split("@", 1)[0]
+    subject, html, text = render(local.capitalize() if local.isalpha() else "",
+                                 "", html_tpl, text_tpl, subject_tpl)
+    print(f"  TEST via {via}: {to_email}")
+    print(f"  Subject: {subject}")
+    print(f"  Words: {words(text)}")
+    if dry_run:
+        print("  DRY RUN: nothing sent.")
+        return
+    use_api = via == "brevo-api"
+    client = None
+    sent_box = None if use_api else ImapSentBox(env)
+    try:
+        if use_api:
+            import httpx
+            client = httpx.AsyncClient(timeout=30)
+            status = await send_via_brevo_api(env, to_email, subject, html, text,
+                                              client)
+        else:
+            status = await send_one(env, to_email, subject, html, text, sent_box)
+        print(f"  {status}: {to_email}")
+    finally:
+        if sent_box is not None:
+            sent_box.close()
+        if client is not None:
+            await client.aclose()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Send the cold trade email to custom domains.")
     ap.add_argument("--csv", default=str(CSV_PATH))
@@ -688,10 +729,19 @@ def main() -> None:
                     help="Only send to this country (repeatable, exact match)")
     ap.add_argument("--warmup-start", default="", help="YYYY-MM-DD ramp start")
     ap.add_argument("--warmup-increase", type=int, default=2, help="+N per day")
+    ap.add_argument("--test-to", default="",
+                    help="Send exactly ONE test email to this address and exit. "
+                         "Bypasses the sheet queue and does not touch send_state "
+                         "or the daily cap.")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
     env = load_env(args.via)
+
+    if args.test_to:
+        asyncio.run(_send_test(env, args.via, args.wave, args.test_to,
+                               args.dry_run))
+        return
     state_path = Path(args.state)
     sent, attempted, per_day = load_state(state_path, args.wave)
     today = date.today().isoformat()
