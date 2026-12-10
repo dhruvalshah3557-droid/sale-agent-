@@ -9,9 +9,15 @@ invented.
 
     .venv/bin/python scripts/enrich_emails.py --dry-run
     .venv/bin/python scripts/enrich_emails.py --limit 50
+    .venv/bin/python scripts/enrich_emails.py --render-js --limit 50
 
 The website column is not in the sheet, so pass --websites FILE (a CSV of
 company,website) to enrich from a known list, or let the script guess domains.
+
+Pass --render-js to re-fetch pages that yield no email through headless
+Chromium (Playwright) for single-page jeweller sites that ship an empty shell
+to plain HTTP clients. Requires `playwright install chromium` once; without it
+the flag is a no-op and the script behaves exactly as before.
 """
 
 from __future__ import annotations
@@ -92,8 +98,57 @@ def slug_candidates(name: str) -> list[str]:
 
 MAX_BODY = 1_500_000
 
+# JS rendering fallback. Many jeweller sites are single-page apps that ship an
+# empty shell to httpx and fill the DOM client-side, so the mailbox never
+# appears in the raw HTML. When --render-js is set, a page that yields nothing
+# over httpx is re-fetched through headless Chromium (Playwright, already a
+# dependency). The browser is launched once and reused; if Playwright or its
+# browser binary is missing, rendering is silently skipped and the script
+# behaves exactly as before.
+_RENDER_JS = False
+_browser = None
+_playwright = None
 
-def fetch_text(client: httpx.Client, url: str) -> str:
+
+def _render_html(url: str) -> str:
+    """Render a URL with headless Chromium and return the resulting HTML."""
+    global _browser, _playwright
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:  # Playwright not installed: no JS rendering
+        return ""
+    try:
+        if _browser is None:
+            _playwright = sync_playwright().start()
+            _browser = _playwright.chromium.launch(headless=True)
+        page = _browser.new_page(user_agent=HEADERS["User-Agent"])
+        try:
+            page.goto(url, timeout=15000, wait_until="networkidle")
+            body = page.content() or ""
+        finally:
+            page.close()
+        return body[:MAX_BODY]
+    except Exception:  # noqa: BLE001 - a broken page must not stop the run
+        return ""
+
+
+def _close_browser() -> None:
+    global _browser, _playwright
+    try:
+        if _browser is not None:
+            _browser.close()
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        if _playwright is not None:
+            _playwright.stop()
+    except Exception:  # noqa: BLE001
+        pass
+    _browser = None
+    _playwright = None
+
+
+def _fetch_httpx(client: httpx.Client, url: str) -> str:
     try:
         r = client.get(url, follow_redirects=True, timeout=8)
         ctype = r.headers.get("content-type", "")
@@ -121,6 +176,13 @@ def fetch_text(client: httpx.Client, url: str) -> str:
     except Exception:  # noqa: BLE001 - dead domains are expected
         return ""
     return ""
+
+
+def fetch_text(client: httpx.Client, url: str) -> str:
+    body = _fetch_httpx(client, url)
+    if not body and _RENDER_JS:
+        body = _render_html(url)
+    return body
 
 
 def site_host(url: str) -> str:
@@ -254,7 +316,13 @@ def main() -> None:
                          "is on file (risky: may email the wrong company)")
     ap.add_argument("--dry-run", action="store_true", help="Print without writing")
     ap.add_argument("--delay", type=float, default=0.5, help="Seconds between sites")
+    ap.add_argument("--render-js", action="store_true",
+                    help="Re-fetch pages that yield no email through headless "
+                         "Chromium (Playwright) for JS-only sites")
     args = ap.parse_args()
+
+    global _RENDER_JS
+    _RENDER_JS = args.render_js
 
     csv_path = Path(args.csv)
     if not csv_path.is_file():
@@ -316,6 +384,7 @@ def main() -> None:
                 print(f"    {company:<34} -> (none found)", file=sys.stderr)
             time.sleep(args.delay)
 
+    _close_browser()
     print(f"\n  Found {found} new email(s).", file=sys.stderr)
     if args.dry_run:
         print("  (dry run; nothing written)", file=sys.stderr)

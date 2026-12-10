@@ -54,6 +54,7 @@ sellbird signals         # which signals are confirmed
 sellbird outbox          # review queued email
 python -m crm            # Colour Diam CRM dashboard (approval-only)
 python -m crm.import_csv # load data/prospects_sheet.csv into the CRM
+python scripts/enrich_emails.py --render-js --limit 50   # JS-only jeweller sites
 python scripts/verify_reacher.py --dry-run   # verify emails via self-hosted Reacher
 python -m crm.send_approved --via gmail --pause 45 --dry-run
 python -m crm.send_approved --via gmail --require-verified   # send verified only
