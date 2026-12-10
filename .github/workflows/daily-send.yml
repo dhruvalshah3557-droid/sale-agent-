@@ -1,14 +1,17 @@
-# Interval cold-email send: 300/day via Brevo + 300/day direct (Workspace SMTP).
+# Interval cold-email send: 300/day via Brevo + 300/day direct (Workspace SMTP)
+# + 300/day per extra Workspace mailbox (email01/02/03).
 #
-# Two pipes, same From (marketing@colourdiam.com), shared data/send_state.csv
-# so nobody is emailed twice:
+# Each pipe has its own From and its own 300/day cap, sharing
+# data/send_state.csv so nobody is emailed twice:
 #   1. Brevo transactional HTTP API (--via brevo-api) or Brevo SMTP (--via brevo)
-#   2. Google Workspace SMTP direct (--via gmail, smtp.gmail.com)
-# Each pipe has its own 300/day cap, so the pair sends up to 600/day. Brevo
-# Free counts 300 recipients/day; the Workspace mailbox adds the other 300.
+#      from marketing@colourdiam.com
+#   2. Google Workspace SMTP direct (--via gmail, smtp.gmail.com) from marketing@
+#   3. Extra Workspace mailboxes (--via email01/email02/email03) from EMAIL_0N
+# With Brevo + marketing@ + 3 extra mailboxes that is up to 1500/day. Brevo
+# Free counts 300 recipients/day; each Workspace mailbox adds 300.
 # A per-message SMTP BCC to marketing@ would count as a second recipient and
-# halve the Brevo reach, so the campaign files a copy into marketing@ over IMAP
-# instead (no quota cost).
+# halve the Brevo reach, so the campaign files a copy into the sender's Sent
+# folder over IMAP instead (no quota cost).
 #
 # Each run:
 #   1. sends the newsletter_intro.html template to the next batch of unsent
@@ -32,6 +35,9 @@
 #                           GMAIL_SMTP_HOST (default smtp.gmail.com)
 #                           GMAIL_SMTP_PORT (default 587)
 #                           GMAIL_SMTP_USERNAME (default marketing@colourdiam.com)
+#   Extra Workspace mailboxes:  EMAIL_01 EMAIL_01_PASS
+#                               EMAIL_02 EMAIL_02_PASS
+#                               EMAIL_03 EMAIL_03_PASS
 #   IMAP copy into marketing@:  IMAP_HOST IMAP_PORT IMAP_USERNAME IMAP_PASSWORD
 name: daily-send
 
@@ -171,6 +177,46 @@ jobs:
             done
           fi
           PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py "${ARGS[@]}" $EXTRA
+
+      - name: Send via extra Workspace mailboxes (300/day each)
+        if: ${{ github.event.inputs.test_to == '' }}
+        env:
+          EMAIL_01: ${{ secrets.EMAIL_01 }}
+          EMAIL_01_PASS: ${{ secrets.EMAIL_01_PASS }}
+          EMAIL_02: ${{ secrets.EMAIL_02 }}
+          EMAIL_02_PASS: ${{ secrets.EMAIL_02_PASS }}
+          EMAIL_03: ${{ secrets.EMAIL_03 }}
+          EMAIL_03_PASS: ${{ secrets.EMAIL_03_PASS }}
+          GMAIL_SMTP_HOST: ${{ secrets.GMAIL_SMTP_HOST || 'smtp.gmail.com' }}
+          GMAIL_SMTP_PORT: ${{ secrets.GMAIL_SMTP_PORT || '587' }}
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+          IMAP_PORT: ${{ secrets.IMAP_PORT }}
+          TRULYINBOX_API_KEY: ${{ secrets.TRULYINBOX_API_KEY }}
+          TRULYINBOX_WORKSPACE_ID: ${{ secrets.TRULYINBOX_WORKSPACE_ID }}
+        run: |
+          EXTRA=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          for PIPE in email01 email02 email03; do
+            case "$PIPE" in
+              email01) ADDR="${EMAIL_01:-}"; PASS="${EMAIL_01_PASS:-}" ;;
+              email02) ADDR="${EMAIL_02:-}"; PASS="${EMAIL_02_PASS:-}" ;;
+              email03) ADDR="${EMAIL_03:-}"; PASS="${EMAIL_03_PASS:-}" ;;
+            esac
+            if [ -z "$ADDR" ] || [ -z "$PASS" ]; then
+              echo "::warning::$PIPE mailbox not configured (EMAIL_0N / EMAIL_0N_PASS); skipping."
+              continue
+            fi
+            ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause 30)
+            if [ -n "${{ github.event.inputs.country }}" ]; then
+              IFS=',' read -ra CS <<< "${{ github.event.inputs.country }}"
+              for c in "${CS[@]}"; do
+                c="$(printf '%s' "$c" | xargs)"
+                [ -n "$c" ] && ARGS+=(--country "$c")
+              done
+            fi
+            echo "Sending via $PIPE ($ADDR)"
+            PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py "${ARGS[@]}" $EXTRA
+          done
 
       - name: Commit send state back
         run: |

@@ -61,11 +61,28 @@ def _read_dotenv() -> None:
         os.environ.setdefault(k, v)
 
 
+# Extra Workspace sending mailboxes. Each pipe sends from its own address
+# (EMAIL_0N) with its own app password (EMAIL_0N_PASS) and its own 300/day
+# cap, so the fleet adds 300/day per mailbox on top of marketing@.
+SENDER_VIA = {
+    "email01": ("EMAIL_01", "EMAIL_01_PASS"),
+    "email02": ("EMAIL_02", "EMAIL_02_PASS"),
+    "email03": ("EMAIL_03", "EMAIL_03_PASS"),
+}
+
+
 def load_env(via: str = "gmail"):
     """SMTP from Workspace (SMTP_*), Brevo SMTP (BREVO_SMTP_*) or the Brevo
-    transactional HTTP API (BREVO_API_KEY). IMAP is always marketing@."""
+    transactional HTTP API (BREVO_API_KEY). The email01/02/03 pipes send from
+    their own Workspace mailbox (EMAIL_0N / EMAIL_0N_PASS). IMAP copies default
+    to marketing@; a sender pipe files its copy in its own Sent folder."""
     _read_dotenv()
     api_key = ""
+    imap_host = os.getenv("IMAP_HOST", "").strip()
+    imap_port = int(os.getenv("IMAP_PORT", "993").strip() or 993)
+    imap_username = os.getenv("IMAP_USERNAME", "").strip()
+    imap_password = os.getenv("IMAP_PASSWORD", "").strip()
+    from_addr = FROM_ADDR
     if via == "brevo-api":
         for name in ("BREVO_API_KEY", "BREVO_KEY", "BREVO_API",
                      "SENDINBLUE_API_KEY", "BREVO_API_KEY_ALT"):
@@ -79,6 +96,16 @@ def load_env(via: str = "gmail"):
         port = int((os.getenv("BREVO_SMTP_PORT") or "587").strip() or 587)
         user = (os.getenv("BREVO_SMTP_USERNAME") or "").strip()
         password = (os.getenv("BREVO_SMTP_PASSWORD") or "").strip()
+    elif via in SENDER_VIA:
+        addr_var, pass_var = SENDER_VIA[via]
+        from_addr = (os.getenv(addr_var) or "").strip()
+        host = (os.getenv("GMAIL_SMTP_HOST") or "smtp.gmail.com").strip()
+        port = int((os.getenv("GMAIL_SMTP_PORT") or "587").strip() or 587)
+        user = from_addr
+        password = (os.getenv(pass_var) or "").strip()
+        imap_host = imap_host or "imap.gmail.com"
+        imap_username = from_addr
+        imap_password = password
     else:
         host = os.getenv("SMTP_HOST", "").strip()
         port = int(os.getenv("SMTP_PORT", "587").strip() or 587)
@@ -86,15 +113,16 @@ def load_env(via: str = "gmail"):
         password = os.getenv("SMTP_PASSWORD", "").strip()
     return SimpleNamespace(
         via=via,
+        from_addr=from_addr,
         brevo_api_key=api_key,
         smtp_host=host,
         smtp_port=port,
         smtp_username=user,
         smtp_password=password,
-        imap_host=os.getenv("IMAP_HOST", "").strip(),
-        imap_port=int(os.getenv("IMAP_PORT", "993").strip() or 993),
-        imap_username=os.getenv("IMAP_USERNAME", "").strip(),
-        imap_password=os.getenv("IMAP_PASSWORD", "").strip(),
+        imap_host=imap_host,
+        imap_port=imap_port,
+        imap_username=imap_username,
+        imap_password=imap_password,
     )
 
 
@@ -279,11 +307,14 @@ def _priority(country: str, city: str, domain: str) -> int:
 
 def _row_via(row: dict) -> str:
     via = (row.get("via") or "").strip().lower()
-    if via in {"gmail", "brevo", "brevo-api"}:
+    if via in {"gmail", "brevo", "brevo-api", *SENDER_VIA}:
         return "brevo" if via.startswith("brevo") else via
     note = (row.get("note") or "").lower()
     if "brevo" in note:
         return "brevo"
+    for name in SENDER_VIA:
+        if name in note:
+            return name
     return "gmail"
 
 
@@ -533,15 +564,17 @@ def candidates(csv_path: Path, sent: set[str], skip_free: bool = False,
 FROM_ADDR = "marketing@colourdiam.com"
 
 
-def _build_message(to_email: str, subject: str, html: str, text: str) -> EmailMessage:
+def _build_message(to_email: str, subject: str, html: str, text: str,
+                   from_addr: str = FROM_ADDR) -> EmailMessage:
+    from_addr = from_addr or FROM_ADDR
     msg = EmailMessage()
-    msg["From"] = f"Colour Diam <{FROM_ADDR}>"
+    msg["From"] = f"Colour Diam <{from_addr}>"
     msg["To"] = to_email
     msg["Subject"] = subject
     msg["Date"] = formatdate(localtime=True)
     msg["Message-ID"] = make_msgid(domain="colourdiam.com")
-    msg["Reply-To"] = FROM_ADDR
-    msg["List-Unsubscribe"] = f"<mailto:{FROM_ADDR}?subject=unsubscribe>"
+    msg["Reply-To"] = from_addr
+    msg["List-Unsubscribe"] = f"<mailto:{from_addr}?subject=unsubscribe>"
     msg["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")
@@ -620,14 +653,15 @@ async def send_via_brevo_api(env, to_email: str, subject: str, html: str,
     (bad key) aborts the whole batch, transient 429/5xx can be retried.
     """
     payload = {
-        "sender": {"name": "Colour Diam", "email": FROM_ADDR},
+        "sender": {"name": "Colour Diam",
+                   "email": getattr(env, "from_addr", FROM_ADDR) or FROM_ADDR},
         "to": [{"email": to_email}],
         "subject": subject,
         "htmlContent": html,
         "textContent": text,
-        "replyTo": {"email": FROM_ADDR},
+        "replyTo": {"email": getattr(env, "from_addr", FROM_ADDR) or FROM_ADDR},
         "headers": {
-            "List-Unsubscribe": f"<mailto:{FROM_ADDR}?subject=unsubscribe>",
+            "List-Unsubscribe": f"<mailto:{getattr(env, 'from_addr', FROM_ADDR) or FROM_ADDR}?subject=unsubscribe>",
             "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
         },
     }
@@ -646,7 +680,8 @@ async def send_via_brevo_api(env, to_email: str, subject: str, html: str,
 
 async def send_one(env, to_email: str, subject: str, html: str, text: str,
                    sent_box: ImapSentBox | None = None) -> str:
-    msg = _build_message(to_email, subject, html, text)
+    msg = _build_message(to_email, subject, html, text,
+                         getattr(env, "from_addr", FROM_ADDR))
     await aiosmtplib.send(
         msg,
         hostname=env.smtp_host,
@@ -716,9 +751,12 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=300, help="Max sends this run")
     ap.add_argument("--daily-cap", type=int, default=300,
                     help="Hard cap for this pipe today (Workspace and Brevo each 300)")
-    ap.add_argument("--via", choices=["gmail", "brevo", "brevo-api"], default="gmail",
+    ap.add_argument("--via", choices=["gmail", "brevo", "brevo-api", *SENDER_VIA],
+                    default="gmail",
                     help="gmail = Workspace SMTP_*; brevo = BREVO_SMTP_*; "
-                         "brevo-api = Brevo transactional HTTP API (BREVO_API_KEY)")
+                         "brevo-api = Brevo transactional HTTP API (BREVO_API_KEY); "
+                         "email01/02/03 = extra Workspace mailboxes "
+                         "(EMAIL_0N / EMAIL_0N_PASS), each with its own 300/day cap")
     ap.add_argument("--wave", type=int, choices=[1, 2], default=1,
                     help="1 = intro, 2 = follow-up to the same list")
     ap.add_argument("--pause", type=float, default=8,
