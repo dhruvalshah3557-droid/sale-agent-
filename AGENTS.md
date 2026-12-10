@@ -88,9 +88,10 @@ run the `sheet-sync` workflow (manual trigger, dry-run by default).
   smtp-relay.brevo.com, key `xsmtpsib-...`) and the Brevo transactional HTTP
   API (`--via brevo-api`, key `xkeysib-...`). Each pipe cap 300/day (Brevo SMTP
   and API share the same 300). Never SMTP-BCC. SMTP pipes copy into marketing@
-  over IMAP. `.github/workflows/daily-send.yml` runs at 02:00 UTC; it uses
-  `--via brevo-api` when a `BREVO_API_KEY` secret (xkeysib-) is set, else falls
-  back to `--via brevo`.
+  over IMAP. `.github/workflows/daily-send.yml` runs every 30 minutes inside
+  09:00-17:30 HKT (01:00-09:30 UTC, Mon-Fri), 20 per run until the 300/day cap;
+  it uses `--via brevo-api` when a `BREVO_API_KEY` secret (xkeysib-) is set,
+  else falls back to `--via brevo`.
 - Brevo SMTP is IP-restricted: GitHub runner IPs intermittently get
   `525 5.7.1 Unauthorized IP address`. The HTTP API is not IP-restricted, so add
   an `xkeysib-` key as the `BREVO_API_KEY` secret to make the daily action

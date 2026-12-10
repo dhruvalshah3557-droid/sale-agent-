@@ -135,8 +135,10 @@ exclamation marks. Speak to a fellow professional who knows stones.
   halves the Free-plan reach). The campaign files each sent message into
   marketing@ over IMAP instead, so 300 real prospects go out per day AND every
   send is visible. Target 300/day, automated by .github/workflows/daily-send.yml
-  (02:00 UTC = 10:00 HKT). Order: USA, Hong Kong, Bangkok/Thailand, rest;
-  custom domains first, then free-provider inboxes. TrulyInbox for warmup.
+  every 30 minutes inside 09:00-17:30 HKT (01:00-09:30 UTC, Mon-Fri), 20 per
+  run until the 300/day cap is reached. Order: USA, Hong Kong,
+  Bangkok/Thailand, rest; custom domains first, then free-provider inboxes.
+  TrulyInbox for warmup.
 - Inbox: marketing@colourdiam.com on Google Workspace (imap.gmail.com:993).
   App password is in `.env` as IMAP_PASSWORD. Campaign copies file into Gmail
   Sent over IMAP, never SMTP BCC. Keep this mailbox.

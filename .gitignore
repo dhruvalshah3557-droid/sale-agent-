@@ -66,3 +66,6 @@ harvey.yaml.*
 
 # Local env copy with real credentials (use .env.example)
 env
+
+# Crawlee crawl state (request queues, key-value stores)
+storage/
