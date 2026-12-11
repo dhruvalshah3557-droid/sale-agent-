@@ -62,13 +62,20 @@ def _read_dotenv() -> None:
 
 
 # Extra Workspace sending mailboxes. Each pipe sends from its own address
-# (EMAIL_0N) with its own app password (EMAIL_0N_PASS) and its own 300/day
-# cap, so the fleet adds 300/day per mailbox on top of marketing@.
+# (EMAIL_0N) with its own 300/day cap, so the fleet adds 300/day per mailbox
+# on top of marketing@. These send through the Gmail API with OAuth2, not
+# SMTP: Google silently drops SMTP AUTH from shared CI runner IPs (535 /
+# SMTPServerDisconnected), while the REST API is not IP-restricted. Each
+# mailbox needs a refresh token (EMAIL_0N_REFRESH_TOKEN) minted once with
+# scripts/gmail_oauth_mailbox.py, plus the shared GMAIL_CLIENT_ID /
+# GMAIL_CLIENT_SECRET OAuth client.
 SENDER_VIA = {
-    "email01": ("EMAIL_01", "EMAIL_01_PASS"),
-    "email02": ("EMAIL_02", "EMAIL_02_PASS"),
-    "email03": ("EMAIL_03", "EMAIL_03_PASS"),
+    "email01": ("EMAIL_01", "EMAIL_01_REFRESH_TOKEN"),
+    "email02": ("EMAIL_02", "EMAIL_02_REFRESH_TOKEN"),
+    "email03": ("EMAIL_03", "EMAIL_03_REFRESH_TOKEN"),
 }
+GMAIL_TOKEN_URL = "https://oauth2.googleapis.com/token"
+GMAIL_API_BASE = "https://gmail.googleapis.com/gmail/v1/users/me"
 
 
 def load_env(via: str = "gmail"):
@@ -97,15 +104,9 @@ def load_env(via: str = "gmail"):
         user = (os.getenv("BREVO_SMTP_USERNAME") or "").strip()
         password = (os.getenv("BREVO_SMTP_PASSWORD") or "").strip()
     elif via in SENDER_VIA:
-        addr_var, pass_var = SENDER_VIA[via]
+        addr_var, token_var = SENDER_VIA[via]
         from_addr = (os.getenv(addr_var) or "").strip()
-        host = (os.getenv("GMAIL_SMTP_HOST") or "smtp.gmail.com").strip()
-        port = int((os.getenv("GMAIL_SMTP_PORT") or "587").strip() or 587)
-        user = from_addr
-        password = (os.getenv(pass_var) or "").strip()
-        imap_host = imap_host or "imap.gmail.com"
-        imap_username = from_addr
-        imap_password = password
+        host, port, user, password = "gmail.googleapis.com", 0, from_addr, ""
     else:
         host = os.getenv("SMTP_HOST", "").strip()
         port = int(os.getenv("SMTP_PORT", "587").strip() or 587)
@@ -119,6 +120,11 @@ def load_env(via: str = "gmail"):
         smtp_port=port,
         smtp_username=user,
         smtp_password=password,
+        gmail_client_id=(os.getenv("GMAIL_CLIENT_ID") or "").strip(),
+        gmail_client_secret=(os.getenv("GMAIL_CLIENT_SECRET") or "").strip(),
+        gmail_refresh_token=(
+            (os.getenv(SENDER_VIA[via][1]) or "").strip()
+            if via in SENDER_VIA else ""),
         imap_host=imap_host,
         imap_port=imap_port,
         imap_username=imap_username,
@@ -703,6 +709,55 @@ async def send_one(env, to_email: str, subject: str, html: str, text: str,
     return "sent"
 
 
+async def _gmail_access_token(env, client) -> str:
+    """Mint a short-lived access token from the mailbox's refresh token."""
+    cid = getattr(env, "gmail_client_id", "")
+    secret = getattr(env, "gmail_client_secret", "")
+    refresh = getattr(env, "gmail_refresh_token", "")
+    if not (cid and secret and refresh):
+        raise RuntimeError(
+            "Gmail API pipe needs GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET and "
+            f"{SENDER_VIA.get(env.via, ('', 'EMAIL_0N_REFRESH_TOKEN'))[1]}")
+    resp = await client.post(GMAIL_TOKEN_URL, data={
+        "client_id": cid,
+        "client_secret": secret,
+        "refresh_token": refresh,
+        "grant_type": "refresh_token",
+    })
+    if resp.status_code != 200:
+        raise RuntimeError(f"Gmail token refresh failed ({resp.status_code}): "
+                           f"{resp.text[:160]}")
+    token = (resp.json() or {}).get("access_token")
+    if not token:
+        raise RuntimeError("Gmail token refresh returned no access token")
+    return token
+
+
+async def send_via_gmail_api(env, to_email: str, subject: str, html: str,
+                             text: str, client, token: str) -> str:
+    """Send one email through the Gmail REST API (not IP-restricted like SMTP).
+
+    The raw RFC 822 message we already build is base64url-encoded and POSTed to
+    /messages/send as the signed-in mailbox, so From/Reply-To/List-Unsubscribe
+    all match the SMTP path.
+    """
+    import base64
+    from_addr = getattr(env, "from_addr", FROM_ADDR) or FROM_ADDR
+    msg = _build_message(to_email, subject, html, text, from_addr)
+    raw = base64.urlsafe_b64encode(msg.as_bytes()).decode()
+    resp = await client.post(
+        f"{GMAIL_API_BASE}/messages/send",
+        json={"raw": raw},
+        headers={"Authorization": f"Bearer {token}", "accept": "application/json"},
+    )
+    if resp.status_code in (200, 202):
+        return "sent"
+    body = (resp.text or "")[:200]
+    if resp.status_code in (401, 403):
+        raise RuntimeError(f"Gmail API {resp.status_code} (bad/expired token): {body}")
+    raise RuntimeError(f"Gmail API {resp.status_code}: {body}")
+
+
 async def _send_test(env, via: str, wave: int, to_email: str,
                      dry_run: bool) -> None:
     """Send exactly one test email to ``to_email`` and exit.
@@ -725,11 +780,17 @@ async def _send_test(env, via: str, wave: int, to_email: str,
     if dry_run:
         print("  DRY RUN: nothing sent.")
         return
-    use_api = via == "brevo-api"
+    use_api = via in SENDER_VIA
     client = None
     sent_box = None if use_api else ImapSentBox(env)
     try:
         if use_api:
+            import httpx
+            client = httpx.AsyncClient(timeout=30)
+            token = await _gmail_access_token(env, client)
+            status = await send_via_gmail_api(env, to_email, subject, html, text,
+                                              client, token)
+        elif via == "brevo-api":
             import httpx
             client = httpx.AsyncClient(timeout=30)
             status = await send_via_brevo_api(env, to_email, subject, html, text,
@@ -874,17 +935,26 @@ def main() -> None:
 
     async def run():
         backlog = []
-        use_api = args.via == "brevo-api"
+        use_gmail_api = args.via in SENDER_VIA
+        use_brevo_api = args.via == "brevo-api"
+        use_api = use_gmail_api or use_brevo_api
         sent_box = None if use_api else ImapSentBox(env)
         client = None
+        gmail_token = ""
         if use_api:
             import httpx
             client = httpx.AsyncClient(timeout=30)
+        if use_gmail_api:
+            gmail_token = await _gmail_access_token(env, client)
         try:
             for i, (c, subject, html, text) in enumerate(to_send):
                 blocked = False
                 try:
-                    if use_api:
+                    if use_gmail_api:
+                        status = await send_via_gmail_api(
+                            env, c["email"], subject, html, text, client,
+                            gmail_token)
+                    elif use_brevo_api:
                         status = await send_via_brevo_api(
                             env, c["email"], subject, html, text, client)
                     else:
@@ -913,7 +983,8 @@ def main() -> None:
                     note = f"{type(ex).__name__}: {err} {args.via} wave{args.wave}"
                     low = err.lower()
                     if ("unsolicited" in low or "message blocked" in low
-                            or "5.7.1" in low):
+                            or "5.7.1" in low
+                            or "bad/expired token" in low):
                         blocked = True
                         note += " blocked"
                 row = {
