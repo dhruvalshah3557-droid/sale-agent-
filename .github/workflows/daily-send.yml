@@ -178,17 +178,17 @@ jobs:
           fi
           PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py "${ARGS[@]}" $EXTRA
 
-      - name: Send via extra Workspace mailboxes (300/day each)
+      - name: Send via extra Workspace mailboxes (Gmail API, 300/day each)
         if: ${{ github.event.inputs.test_to == '' }}
         env:
           EMAIL_01: ${{ secrets.EMAIL_01 }}
-          EMAIL_01_PASS: ${{ secrets.EMAIL_01_PASS }}
+          EMAIL_01_REFRESH_TOKEN: ${{ secrets.EMAIL_01_REFRESH_TOKEN }}
           EMAIL_02: ${{ secrets.EMAIL_02 }}
-          EMAIL_02_PASS: ${{ secrets.EMAIL_02_PASS }}
+          EMAIL_02_REFRESH_TOKEN: ${{ secrets.EMAIL_02_REFRESH_TOKEN }}
           EMAIL_03: ${{ secrets.EMAIL_03 }}
-          EMAIL_03_PASS: ${{ secrets.EMAIL_03_PASS }}
-          GMAIL_SMTP_HOST: ${{ secrets.GMAIL_SMTP_HOST || 'smtp.gmail.com' }}
-          GMAIL_SMTP_PORT: ${{ secrets.GMAIL_SMTP_PORT || '587' }}
+          EMAIL_03_REFRESH_TOKEN: ${{ secrets.EMAIL_03_REFRESH_TOKEN }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
           IMAP_HOST: ${{ secrets.IMAP_HOST }}
           IMAP_PORT: ${{ secrets.IMAP_PORT }}
           TRULYINBOX_API_KEY: ${{ secrets.TRULYINBOX_API_KEY }}
@@ -196,14 +196,18 @@ jobs:
         run: |
           EXTRA=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          if [ -z "${GMAIL_CLIENT_ID:-}" ] || [ -z "${GMAIL_CLIENT_SECRET:-}" ]; then
+            echo "::warning::GMAIL_CLIENT_ID / GMAIL_CLIENT_SECRET not set; skipping the extra mailbox pipes."
+            exit 0
+          fi
           for PIPE in email01 email02 email03; do
             case "$PIPE" in
-              email01) ADDR="${EMAIL_01:-}"; PASS="${EMAIL_01_PASS:-}" ;;
-              email02) ADDR="${EMAIL_02:-}"; PASS="${EMAIL_02_PASS:-}" ;;
-              email03) ADDR="${EMAIL_03:-}"; PASS="${EMAIL_03_PASS:-}" ;;
+              email01) ADDR="${EMAIL_01:-}"; TOK="${EMAIL_01_REFRESH_TOKEN:-}" ;;
+              email02) ADDR="${EMAIL_02:-}"; TOK="${EMAIL_02_REFRESH_TOKEN:-}" ;;
+              email03) ADDR="${EMAIL_03:-}"; TOK="${EMAIL_03_REFRESH_TOKEN:-}" ;;
             esac
-            if [ -z "$ADDR" ] || [ -z "$PASS" ]; then
-              echo "::warning::$PIPE mailbox not configured (EMAIL_0N / EMAIL_0N_PASS); skipping."
+            if [ -z "$ADDR" ] || [ -z "$TOK" ]; then
+              echo "::warning::$PIPE mailbox not configured (EMAIL_0N / EMAIL_0N_REFRESH_TOKEN); skipping."
               continue
             fi
             ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause 15)
@@ -214,7 +218,7 @@ jobs:
                 [ -n "$c" ] && ARGS+=(--country "$c")
               done
             fi
-            echo "Sending via $PIPE ($ADDR)"
+            echo "Sending via $PIPE ($ADDR) through the Gmail API"
             PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py "${ARGS[@]}" $EXTRA
           done
 
