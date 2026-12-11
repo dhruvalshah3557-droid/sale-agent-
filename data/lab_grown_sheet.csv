@@ -8,7 +8,7 @@ sr no,person name,company name,country,city,address,email address,contact number
 7,,MiaDonna,United States,Portland,,help@miadonna.com,,,https://www.miadonna.com
 8,,Ritani,United States,New York,,,,,https://www.ritani.com
 9,,James Allen,United States,New York,,,,,https://www.jamesallen.com
-10,,Blue Nile,United States,Seattle,,service@bluenile.com,,,https://www.bluenile.com
+10,,Blue Nile,United States,Seattle,,,,,https://www.bluenile.com
 11,,12FIFTEEN Diamonds,United States,Los Angeles,,,,,https://www.12fifteen.com
 12,,Frank Darling,United States,San Francisco,,hello@frankdarling.com,,,https://frankdarling.com
 13,,Grown Brilliance,United States,New York,,,,,https://grownbrilliance.com
@@ -38,7 +38,7 @@ sr no,person name,company name,country,city,address,email address,contact number
 37,,Diamond Tree,India,Mumbai,,,,,https://www.diamondtree.com
 38,,Limelight Diamonds,India,Mumbai,,contact@limelightdiamonds.com,,,https://limelightdiamonds.com
 39,,J'EVAR,India,Mumbai,,,,,https://www.jevar.com
-40,,Fenix Diamonds,India,Mumbai,,naman@fenixdiamonds.com,,,https://www.fenixdiamonds.com
+40,,Fenix Diamonds,India,Mumbai,,,,,https://www.fenixdiamonds.com
 41,,Greenlab Diamonds,India,Surat,,,,,https://www.greenlabdiamonds.com
 42,,Ethereal Diamonds,India,Mumbai,,,,,https://etherealdiamonds.com
 43,,Kira Jewels,United States,New York,,care@kirajewels.com,,,https://www.kirajewels.com
