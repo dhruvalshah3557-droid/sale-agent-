@@ -903,7 +903,7 @@ def rows_from_elements(elements: list[dict], country: str, city_fallback: str,
         em = email(tags)
         ph = phone(tags)
         web = website(tags)
-        if not (em or ph or web):
+        if not (em or ph):
             continue
         if require_email and not em:
             continue

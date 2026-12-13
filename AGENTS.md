@@ -80,6 +80,9 @@ sheet (matched by company name or email) and renumbers `sr no`. Use
 `--replace` to overwrite the tab instead of appending, `--dry-run` to preview.
 In GitHub Actions, add the `GOOGLE_SERVICE_ACCOUNT_JSON` repository secret and
 run the `sheet-sync` workflow (manual trigger, dry-run by default).
+`.github/workflows/auto-discover.yml` runs every 6 hours: country-wide OSM,
+Nominatim, Wikidata, HKJMA, private-client and luxury channel, then `--replace`
+syncs all tabs. New discovery keeps only rows with a published email or phone.
 
 ## Sending (current setup, 2026-12-01)
 

@@ -72,7 +72,7 @@ def collect_labgrown_city(city, country, bbox, seen_names, seen_emails,
         em = email(tags)
         ph = phone(tags)
         web = website(tags)
-        if not (em or ph or web):
+        if not (em or ph):
             continue
         if require_email and not em:
             continue

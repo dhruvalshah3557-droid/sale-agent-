@@ -218,6 +218,34 @@ reject each intro; then run `python -m crm.send_approved --via gmail --pause 45`
 
 OpenProspector and OpenOutreach are out (paid enrich keys / auto-send).
 Discovery stays OSM, Nominatim, Wikidata, HKJMA and website enrich only.
+No Yellow Pages / Justdial / Google Maps scraper, no private-collector lists.
+
+## High-value / UHNW channel (2026-12-13)
+
+User asked to keep finding UHNW / high-spend customers for survey verification
+(email or phone required). Legitimate route is the businesses that already
+serve them, not private individuals' personal contacts:
+
+- `scripts/discover_private_clients.py` -> `data/private_client_sheet.csv`
+  (family offices, private banks, wealth managers, concierges, fine-art /
+  antique galleries, high-jewellery ateliers).
+- `scripts/discover_luxury.py` -> `data/luxury_channel_sheet.csv`
+  (luxury car dealers and prime real-estate agencies).
+
+2026-12-13: merged 860 private-client + 28 luxury rows that had a published
+email or phone into `data/prospects_sheet.csv` and imported into the CRM
+(19,362 prospects, 10,933 with email, 16,883 contactable). New discovery
+keeps only rows with email or phone.
+
+## Auto sheet + discovery (2026-12-13)
+
+User asked to auto-add all data to Google and keep finding new data.
+`.github/workflows/auto-discover.yml` runs every 6 hours: country-wide OSM
+(`--iso`), Nominatim, Wikidata, HKJMA, private-client and luxury channel,
+then `--replace` syncs all tabs into the Colour Diam Google Sheet
+(`116BuWk9-R5UR4Gy6DeyxCs2ugbsqbnhlSVN9TwQHx4M`). Needs the
+`GOOGLE_SERVICE_ACCOUNT_JSON` repository secret; local `data/service_account.json`
+is still missing in this checkout.
 
 ## Still to do
 
@@ -225,8 +253,5 @@ Discovery stays OSM, Nominatim, Wikidata, HKJMA and website enrich only.
 2. Stand up Reacher (`docker run -p 8080:8080 reacher/reacher`) and run
    `python scripts/verify_reacher.py` to mark addresses verified before sending
 3. Connect warmup (TrulyInbox) so the mailbox is warmed before cold email
-4. Run discovery for the first city, review the list, then write and approve
-   the first batch by hand
-5. Write `data/prospects_sheet.csv` into the Google Sheet (needs a Google
-   OAuth token or a service account with edit access; the API returns 401
-   without one)
+4. Drop `data/service_account.json` (or set `GOOGLE_SERVICE_ACCOUNT_JSON`) so
+   local `python scripts/sheet_sync.py` can push without waiting for GitHub Actions
