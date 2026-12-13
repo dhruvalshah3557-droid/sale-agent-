@@ -92,7 +92,7 @@ syncs all tabs. New discovery keeps only rows with a published email or phone.
   API (`--via brevo-api`, key `xkeysib-...`). Each pipe cap 300/day (Brevo SMTP
   and API share the same 300). Never SMTP-BCC. SMTP pipes copy into marketing@
   over IMAP. `.github/workflows/daily-send.yml` runs every 30 minutes inside
-  09:00-17:30 HKT (01:00-09:30 UTC, Mon-Fri), 20 per run until the 300/day cap;
+  09:00-17:30 HKT (01:00-09:30 UTC, every day), 20 per run until the 300/day cap;
   it uses `--via brevo-api` when a `BREVO_API_KEY` secret (xkeysib-) is set,
   else falls back to `--via brevo`.
 - Brevo SMTP is IP-restricted: GitHub runner IPs intermittently get
