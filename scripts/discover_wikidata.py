@@ -91,7 +91,7 @@ def main() -> None:
         website = _val(b, "website")
         email = _val(b, "email").replace("mailto:", "").lower()
         phone = _val(b, "phone")
-        if not (website or email or phone):
+        if not (email or phone):
             continue
         pk = phone_key(phone) if phone else ""
         if (email and email in seen_emails) or (pk and pk in seen_phones):

@@ -154,7 +154,7 @@ def main() -> None:
                     web = (extra.get("website") or extra.get("contact:website")
                            or extra.get("url") or "").strip()
                     time.sleep(args.delay)
-                if not (email or phone or web):
+                if not (email or phone):
                     continue
                 pk = phone_key(phone) if phone else ""
                 if (email and email.lower() in seen_emails) or (pk and pk in seen_phones):
