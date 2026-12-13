@@ -157,9 +157,11 @@ exclamation marks. Speak to a fellow professional who knows stones.
   `scripts/verify_reacher.py`, which writes `prospects.email_status`; send gate
   `python -m crm.send_approved --require-verified` only sends `verified` rows.
   Reoon / ZeroBounce / Hunter keys remain supported in Sellbird's own pipeline.
-- Daily cap: 30 cold emails, approval required, office hours 09:00-17:30 in the
-  recipient's time zone, Mon-Fri. First live day 2026-12-01: 243 custom-domain
-  HTML sends (see data/send_state.csv). Order: USA, Hong Kong, Bangkok, rest.
+- Daily cap: 300/pipe cold emails via `.github/workflows/daily-send.yml`,
+  office hours 09:00-17:30 HKT, **every day** (user 2026-12-13: auto-send
+  email everyday; cron was Mon-Fri and skipped weekends). First live day
+  2026-12-01: 243 custom-domain HTML sends (see data/send_state.csv).
+  Order: USA, Hong Kong, Bangkok, rest.
 - Quiet hours: 20:00-08:00 Asia/Hong_Kong
 
 ## First prospect list (Hong Kong, researched 2026-11-27)
