@@ -159,9 +159,11 @@ exclamation marks. Speak to a fellow professional who knows stones.
   Reoon / ZeroBounce / Hunter keys remain supported in Sellbird's own pipeline.
 - Daily cap: 300/pipe cold emails via `.github/workflows/daily-send.yml`,
   office hours 09:00-17:30 HKT, **every day** (user 2026-12-13: auto-send
-  email everyday; cron was Mon-Fri and skipped weekends). First live day
-  2026-12-01: 243 custom-domain HTML sends (see data/send_state.csv).
-  Order: USA, Hong Kong, Bangkok, rest.
+  email everyday; cron was Mon-Fri and skipped weekends). Pause between
+  emails is 15s on the schedule; workflow_dispatch accepts `pause=0` to
+  send a batch with no wait (user 2026-12-13: send all 300 now, ignore
+  the 15s pause). First live day 2026-12-01: 243 custom-domain HTML sends
+  (see data/send_state.csv). Order: USA, Hong Kong, Bangkok, rest.
 - Quiet hours: 20:00-08:00 Asia/Hong_Kong
 
 ## First prospect list (Hong Kong, researched 2026-11-27)
