@@ -106,7 +106,16 @@ def load_env(via: str = "gmail"):
     elif via in SENDER_VIA:
         addr_var, token_var = SENDER_VIA[via]
         from_addr = (os.getenv(addr_var) or "").strip()
-        host, port, user, password = "gmail.googleapis.com", 0, from_addr, ""
+        pw = (os.getenv(addr_var + "_PASS") or "").strip()
+        if pw:
+            # App-password SMTP (smtp.gmail.com) for this mailbox: simplest
+            # setup, one secret per address, no OAuth client required.
+            host = (os.getenv("GMAIL_SMTP_HOST") or "smtp.gmail.com").strip()
+            port = int((os.getenv("GMAIL_SMTP_PORT") or "587").strip() or 587)
+            user, password = from_addr, pw
+        else:
+            # No app password: fall back to the Gmail REST API (OAuth2).
+            host, port, user, password = "gmail.googleapis.com", 0, from_addr, ""
     else:
         host = os.getenv("SMTP_HOST", "").strip()
         port = int(os.getenv("SMTP_PORT", "587").strip() or 587)
@@ -780,7 +789,7 @@ async def _send_test(env, via: str, wave: int, to_email: str,
     if dry_run:
         print("  DRY RUN: nothing sent.")
         return
-    use_api = via in SENDER_VIA
+    use_api = via in SENDER_VIA and not getattr(env, "smtp_password", "")
     client = None
     sent_box = None if use_api else ImapSentBox(env)
     try:
@@ -935,7 +944,9 @@ def main() -> None:
 
     async def run():
         backlog = []
-        use_gmail_api = args.via in SENDER_VIA
+        # email01/02/03 send over Gmail API only when no app password is set;
+        # with EMAIL_0N_PASS present they use SMTP like the main mailbox.
+        use_gmail_api = args.via in SENDER_VIA and not getattr(env, "smtp_password", "")
         use_brevo_api = args.via == "brevo-api"
         use_api = use_gmail_api or use_brevo_api
         sent_box = None if use_api else ImapSentBox(env)

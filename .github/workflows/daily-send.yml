@@ -35,9 +35,12 @@
 #                           GMAIL_SMTP_HOST (default smtp.gmail.com)
 #                           GMAIL_SMTP_PORT (default 587)
 #                           GMAIL_SMTP_USERNAME (default marketing@colourdiam.com)
-#   Extra Workspace mailboxes:  EMAIL_01 EMAIL_01_PASS
+#   Extra Workspace mailboxes (easiest: app-password SMTP):
+#                               EMAIL_01 EMAIL_01_PASS
 #                               EMAIL_02 EMAIL_02_PASS
 #                               EMAIL_03 EMAIL_03_PASS
+#     (Or, instead of EMAIL_0N_PASS, use the Gmail API: EMAIL_0N_REFRESH_TOKEN
+#      plus GMAIL_CLIENT_ID / GMAIL_CLIENT_SECRET.)
 #   IMAP copy into marketing@:  IMAP_HOST IMAP_PORT IMAP_USERNAME IMAP_PASSWORD
 name: daily-send
 
@@ -185,32 +188,39 @@ jobs:
         if: ${{ github.event.inputs.test_to == '' }}
         env:
           EMAIL_01: ${{ secrets.EMAIL_01 }}
+          EMAIL_01_PASS: ${{ secrets.EMAIL_01_PASS }}
           EMAIL_01_REFRESH_TOKEN: ${{ secrets.EMAIL_01_REFRESH_TOKEN }}
           EMAIL_02: ${{ secrets.EMAIL_02 }}
+          EMAIL_02_PASS: ${{ secrets.EMAIL_02_PASS }}
           EMAIL_02_REFRESH_TOKEN: ${{ secrets.EMAIL_02_REFRESH_TOKEN }}
           EMAIL_03: ${{ secrets.EMAIL_03 }}
+          EMAIL_03_PASS: ${{ secrets.EMAIL_03_PASS }}
           EMAIL_03_REFRESH_TOKEN: ${{ secrets.EMAIL_03_REFRESH_TOKEN }}
+          GMAIL_SMTP_HOST: ${{ secrets.GMAIL_SMTP_HOST || 'smtp.gmail.com' }}
+          GMAIL_SMTP_PORT: ${{ secrets.GMAIL_SMTP_PORT || '587' }}
           GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
           GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
           IMAP_HOST: ${{ secrets.IMAP_HOST }}
           IMAP_PORT: ${{ secrets.IMAP_PORT }}
+          IMAP_USERNAME: ${{ secrets.IMAP_USERNAME }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
           TRULYINBOX_API_KEY: ${{ secrets.TRULYINBOX_API_KEY }}
           TRULYINBOX_WORKSPACE_ID: ${{ secrets.TRULYINBOX_WORKSPACE_ID }}
         run: |
           EXTRA=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
-          if [ -z "${GMAIL_CLIENT_ID:-}" ] || [ -z "${GMAIL_CLIENT_SECRET:-}" ]; then
-            echo "::warning::GMAIL_CLIENT_ID / GMAIL_CLIENT_SECRET not set; skipping the extra mailbox pipes."
-            exit 0
-          fi
           for PIPE in email01 email02 email03; do
             case "$PIPE" in
-              email01) ADDR="${EMAIL_01:-}"; TOK="${EMAIL_01_REFRESH_TOKEN:-}" ;;
-              email02) ADDR="${EMAIL_02:-}"; TOK="${EMAIL_02_REFRESH_TOKEN:-}" ;;
-              email03) ADDR="${EMAIL_03:-}"; TOK="${EMAIL_03_REFRESH_TOKEN:-}" ;;
+              email01) ADDR="${EMAIL_01:-}"; PW="${EMAIL_01_PASS:-}"; TOK="${EMAIL_01_REFRESH_TOKEN:-}" ;;
+              email02) ADDR="${EMAIL_02:-}"; PW="${EMAIL_02_PASS:-}"; TOK="${EMAIL_02_REFRESH_TOKEN:-}" ;;
+              email03) ADDR="${EMAIL_03:-}"; PW="${EMAIL_03_PASS:-}"; TOK="${EMAIL_03_REFRESH_TOKEN:-}" ;;
             esac
-            if [ -z "$ADDR" ] || [ -z "$TOK" ]; then
-              echo "::warning::$PIPE mailbox not configured (EMAIL_0N / EMAIL_0N_REFRESH_TOKEN); skipping."
+            if [ -z "$ADDR" ]; then
+              echo "::warning::$PIPE address (EMAIL_0N) not set; skipping."
+              continue
+            fi
+            if [ -z "$PW" ] && { [ -z "$TOK" ] || [ -z "${GMAIL_CLIENT_ID:-}" ] || [ -z "${GMAIL_CLIENT_SECRET:-}" ]; }; then
+              echo "::warning::$PIPE not configured (set EMAIL_0N_PASS, or EMAIL_0N_REFRESH_TOKEN + GMAIL_CLIENT_ID/SECRET); skipping."
               continue
             fi
           ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause "${{ github.event.inputs.pause || 15 }}")
@@ -221,7 +231,11 @@ jobs:
                 [ -n "$c" ] && ARGS+=(--country "$c")
               done
             fi
-            echo "Sending via $PIPE ($ADDR) through the Gmail API"
+            if [ -n "$PW" ]; then
+              echo "Sending via $PIPE ($ADDR) over SMTP (app password)"
+            else
+              echo "Sending via $PIPE ($ADDR) through the Gmail API"
+            fi
             PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py "${ARGS[@]}" $EXTRA
           done
 
