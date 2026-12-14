@@ -544,20 +544,46 @@ class DashboardGuard:
                       and headers.get("sec-fetch-mode", [""])[0] == "navigate"
                       and headers.get("sec-fetch-dest", [""])[0] == "document")
         origins = headers.get("origin", [])
-        # Compare on hostname, not the raw host:port string. A reverse proxy
-        # forwards `Host: <name>:443` while the browser hides the default port
-        # in `Origin` (`https://<name>`), so a literal match wrongly 403s.
         host_name = host  # parse_host already lowercased and dropped the port
-        def _origin_host(origin: str) -> str | None:
+        try:
+            _host_port = urlsplit("//" + host_header).port
+        except ValueError:
+            _host_port = None
+        if _host_port is None:
+            _host_port = 80  # loopback dashboard URLs always carry an explicit port
+
+        def _origin_hostport(origin: str) -> tuple[str | None, int | None]:
             try:
-                netloc = urlsplit(origin).netloc
+                parts = urlsplit(origin)
             except ValueError:
-                return None
-            if not netloc:
-                return None
-            return parse_host(netloc)
-        if origins and (len(origins) != 1
-                        or _origin_host(origins[0]) != host_name):
+                return None, None
+            if not parts.netloc:
+                return None, None
+            name = parse_host(parts.netloc)
+            try:
+                port = parts.port
+            except ValueError:
+                return None, None
+            if port is None:
+                port = 443 if parts.scheme == "https" else 80 if parts.scheme == "http" else None
+            return name, port
+
+        def _origin_ok(origin: str) -> bool:
+            name, port = _origin_hostport(origin)
+            if name is None:
+                return False
+            # The preview proxy forwards `Host: <name>:443`/`<name>` while the
+            # browser sends `Origin: https://<name>` and rewrites the port, so
+            # for the opted-in preview host compare the hostname alone.
+            if preview_host and host_name == preview_host:
+                return name == preview_host
+            # Loopback is same-origin only: a different port is a different
+            # origin and must not reach the API (e.g. 127.0.0.1:3000).
+            if port != _host_port:
+                return False
+            return name == host_name
+
+        if origins and (len(origins) != 1 or not _origin_ok(origins[0])):
             if not navigation:
                 return await deny(403, "cross_origin", "Cross-origin requests are refused.")
         site = headers.get("sec-fetch-site", [])
