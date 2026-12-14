@@ -159,8 +159,8 @@ jobs:
         env:
           SMTP_HOST: ${{ secrets.GMAIL_SMTP_HOST || 'smtp.gmail.com' }}
           SMTP_PORT: ${{ secrets.GMAIL_SMTP_PORT || '587' }}
-          SMTP_USERNAME: ${{ secrets.GMAIL_SMTP_USERNAME || 'marketing@colourdiam.com' }}
-          SMTP_PASSWORD: ${{ secrets.GMAIL_SMTP_PASSWORD }}
+          SMTP_USERNAME: ${{ secrets.GMAIL_SMTP_USERNAME || secrets.EMAIL_ADDRESS || secrets.EMAIL_ADDREE || 'marketing@colourdiam.com' }}
+          SMTP_PASSWORD: ${{ secrets.GMAIL_SMTP_PASSWORD || secrets.EMAIL_PASSWORD }}
           IMAP_HOST: ${{ secrets.IMAP_HOST }}
           IMAP_PORT: ${{ secrets.IMAP_PORT }}
           IMAP_USERNAME: ${{ secrets.IMAP_USERNAME }}
