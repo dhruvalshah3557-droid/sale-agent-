@@ -107,9 +107,37 @@ syncs all tabs. New discovery keeps only rows with a published email or phone.
   wave 2 when wave 1 is done).
 - Warmup: TrulyInbox workspace 21899; add marketing@ there to start warmup.
 
+### 4-mailbox fleet (2026-12-14)
+
+- Four Google Workspace mailboxes: marketing@ (main), marketing01@,
+  marketing02@, marketing03@ (`--via gmail|email01|email02|email03`), each its
+  own 300/day cap; plus Brevo. Aim: up to 1,500/day.
+- Secrets saved (4 days ago): `EMAIL_01/02/03` + `EMAIL_01/02/03_PASS` (Google
+  app passwords). Main mailbox creds saved under `EMAIL_ADDRESS` (typo
+  `EMAIL_ADDREE`) + `EMAIL_PASSWORD`; `daily-send.yml` accepts these as the
+  marketing@ `SMTP_*` fallback. `GMAIL_SMTP_PASSWORD` is NOT set.
+- **CRITICAL: Google app-password SMTP does not work from GitHub Actions.**
+  Live test 2026-12-14: Brevo `sent 2/2`; all four Google mailboxes failed
+  instantly with `SMTPServerDisconnected: Connection lost` / `Unexpected EOF`
+  — GitHub runner IPs are dropped at SMTP AUTH. App passwords load fine
+  (dry-run passes) but the network path is refused. Historically Gmail SMTP
+  sent 887 mails (Dec 2-8) then stopped. Do NOT spend time on SMTP app
+  passwords for CI; it is an IP block, not a password problem.
+- Working path for the extra mailboxes = **Gmail REST API + OAuth2**
+  (`--via email01/02/03` picks the API automatically when `EMAIL_0N_PASS` is
+  empty and a refresh token is present). Needs, per mailbox:
+  `GMAIL_CLIENT_ID` + `GMAIL_CLIENT_SECRET` (Desktop OAuth client) and
+  `EMAIL_0N_REFRESH_TOKEN` minted once via
+  `python scripts/gmail_oauth_mailbox.py <mailbox>` (opens a browser).
+  Brevo (`brevo-api`, IP-independent) is the only pipe reliably sending today.
+
 ## Open items
 
-1. Gmail OAuth client id/secret into `.env`, then `sellbird gmail auth`
+1. **Gmail API OAuth for the 4 mailboxes** (the only way to send from Google on
+   CI): create a Desktop OAuth client in Google Cloud (Gmail API enabled), add
+   `GMAIL_CLIENT_ID`/`GMAIL_CLIENT_SECRET` secrets, then run
+   `scripts/gmail_oauth_mailbox.py <mailbox>` once per mailbox and save each
+   printed token as `EMAIL_0N_REFRESH_TOKEN`. Brevo keeps sending meanwhile.
 2. Stand up Reacher (`docker run -p 8080:8080 reacher/reacher`) and run
    `python scripts/verify_reacher.py` to mark addresses verified before sending
 3. Warmup (TrulyInbox) before any cold email
