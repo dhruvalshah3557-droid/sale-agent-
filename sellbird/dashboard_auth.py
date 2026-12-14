@@ -56,6 +56,7 @@ import stat
 import threading
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{43,128}")
 _PORT_RE = re.compile(r":[0-9]{1,5}")
@@ -543,8 +544,20 @@ class DashboardGuard:
                       and headers.get("sec-fetch-mode", [""])[0] == "navigate"
                       and headers.get("sec-fetch-dest", [""])[0] == "document")
         origins = headers.get("origin", [])
-        same_origins = {f"http://{host_header}", f"https://{host_header}"}
-        if origins and (len(origins) != 1 or origins[0].lower() not in same_origins):
+        # Compare on hostname, not the raw host:port string. A reverse proxy
+        # forwards `Host: <name>:443` while the browser hides the default port
+        # in `Origin` (`https://<name>`), so a literal match wrongly 403s.
+        host_name = host  # parse_host already lowercased and dropped the port
+        def _origin_host(origin: str) -> str | None:
+            try:
+                netloc = urlsplit(origin).netloc
+            except ValueError:
+                return None
+            if not netloc:
+                return None
+            return parse_host(netloc)
+        if origins and (len(origins) != 1
+                        or _origin_host(origins[0]) != host_name):
             if not navigation:
                 return await deny(403, "cross_origin", "Cross-origin requests are refused.")
         site = headers.get("sec-fetch-site", [])
