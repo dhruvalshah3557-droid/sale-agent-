@@ -26,6 +26,15 @@
 # send_campaign.py enforces the 300/day cap per pipe and send_state blocks
 # repeats, so once a pipe's daily quota is spent its remaining runs send 0.
 #
+# SKIP_GOOGLE_SMTP (reversible kill switch): GitHub runner IPs are dropped at
+# Google SMTP AUTH, so the marketing@ and email01/02/03 app-password SMTP pipes
+# fail instantly (SMTPServerDisconnected / Unexpected EOF) and just waste the
+# run's time. When SKIP_GOOGLE_SMTP=true this workflow skips those SMTP steps;
+# the Gmail REST API (OAuth2) path and both Brevo pipes keep working. Resolve
+# order: a workflow_dispatch input, then the repository variable
+# SKIP_GOOGLE_SMTP, then the default "true". Set vars.SKIP_GOOGLE_SMTP=false
+# (or pass skip_google_smtp=false) to re-enable the Google SMTP pipes.
+#
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
 #   Brevo API (preferred, not IP-restricted):  BREVO_API_KEY  (xkeysib-...)
 #   Brevo SMTP (fallback):  BREVO_SMTP_HOST BREVO_SMTP_PORT
@@ -67,6 +76,9 @@ on:
       pause:
         description: "Seconds between emails. 0 = no pause."
         default: "15"
+      skip_google_smtp:
+        description: "Skip the Google app-password SMTP pipes (IP-blocked on CI). Blank = use vars.SKIP_GOOGLE_SMTP then default true."
+        default: ""
 
 concurrency:
   group: daily-send
@@ -88,6 +100,17 @@ jobs:
           python-version: "3.11"
       - name: Install
         run: python -m pip install --upgrade pip aiosmtplib httpx python-dotenv email-validator
+
+      # Resolve the Google SMTP kill switch once: dispatch input > repo variable
+      # > default "true". Brevo and the Gmail REST API path are never gated.
+      - name: Resolve send flags
+        id: flags
+        run: |
+          SKIP="${{ github.event.inputs.skip_google_smtp }}"
+          if [ -z "$SKIP" ]; then SKIP="${{ vars.SKIP_GOOGLE_SMTP }}"; fi
+          if [ -z "$SKIP" ]; then SKIP="true"; fi
+          echo "skip_google_smtp=$SKIP" >> "$GITHUB_OUTPUT"
+          echo "Google SMTP pipes skipped: $SKIP (Brevo and Gmail API stay on)."
 
       - name: Send ONE test via Brevo
         if: ${{ github.event.inputs.test_to != '' }}
@@ -155,7 +178,7 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py "${ARGS[@]}" $EXTRA
 
       - name: Send directly via Workspace SMTP (300/day)
-        if: ${{ github.event.inputs.test_to == '' }}
+        if: ${{ github.event.inputs.test_to == '' && steps.flags.outputs.skip_google_smtp != 'true' }}
         env:
           SMTP_HOST: ${{ secrets.GMAIL_SMTP_HOST || 'smtp.gmail.com' }}
           SMTP_PORT: ${{ secrets.GMAIL_SMTP_PORT || '587' }}
@@ -211,9 +234,9 @@ jobs:
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
           for PIPE in email01 email02 email03; do
             case "$PIPE" in
-              email01) ADDR="${EMAIL_01:-}"; PW="${EMAIL_01_PASS:-}"; TOK="${EMAIL_01_REFRESH_TOKEN:-}" ;;
-              email02) ADDR="${EMAIL_02:-}"; PW="${EMAIL_02_PASS:-}"; TOK="${EMAIL_02_REFRESH_TOKEN:-}" ;;
-              email03) ADDR="${EMAIL_03:-}"; PW="${EMAIL_03_PASS:-}"; TOK="${EMAIL_03_REFRESH_TOKEN:-}" ;;
+              email01) ADDR="${EMAIL_01:-}"; PW="${EMAIL_01_PASS:-}"; TOK="${EMAIL_01_REFRESH_TOKEN:-}"; PASSVAR="EMAIL_01_PASS" ;;
+              email02) ADDR="${EMAIL_02:-}"; PW="${EMAIL_02_PASS:-}"; TOK="${EMAIL_02_REFRESH_TOKEN:-}"; PASSVAR="EMAIL_02_PASS" ;;
+              email03) ADDR="${EMAIL_03:-}"; PW="${EMAIL_03_PASS:-}"; TOK="${EMAIL_03_REFRESH_TOKEN:-}"; PASSVAR="EMAIL_03_PASS" ;;
             esac
             if [ -z "$ADDR" ]; then
               echo "::warning::$PIPE address (EMAIL_0N) not set; skipping."
@@ -223,7 +246,20 @@ jobs:
               echo "::warning::$PIPE not configured (set EMAIL_0N_PASS, or EMAIL_0N_REFRESH_TOKEN + GMAIL_CLIENT_ID/SECRET); skipping."
               continue
             fi
-          ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause "${{ github.event.inputs.pause || 15 }}")
+            # App-password SMTP is IP-blocked from CI runners; skip it when the
+            # kill switch is on and fall back to the Gmail API when a token
+            # exists. The API path below is never gated.
+            if [ -n "$PW" ] && [ "${{ steps.flags.outputs.skip_google_smtp }}" = "true" ]; then
+              if [ -n "$TOK" ] && [ -n "${GMAIL_CLIENT_ID:-}" ] && [ -n "${GMAIL_CLIENT_SECRET:-}" ]; then
+                echo "::notice::$PIPE app-password SMTP skipped (SKIP_GOOGLE_SMTP); using the Gmail API."
+                export "$PASSVAR="   # make load_env pick the API path (no app password)
+                PW=""
+              else
+                echo "::notice::$PIPE app-password SMTP skipped (SKIP_GOOGLE_SMTP); no refresh token, skipping."
+                continue
+              fi
+            fi
+            ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause "${{ github.event.inputs.pause || 15 }}")
             if [ -n "${{ github.event.inputs.country }}" ]; then
               IFS=',' read -ra CS <<< "${{ github.event.inputs.country }}"
               for c in "${CS[@]}"; do

@@ -48,7 +48,7 @@ def _read_dotenv() -> None:
 def main() -> None:
     import os
 
-    from sellbird.integrations.gmail import run_auth_flow
+    from sellbird.integrations.gmail import client_config_problem, run_auth_flow
 
     _read_dotenv()
     if len(sys.argv) < 2 or "@" not in sys.argv[1]:
@@ -56,8 +56,9 @@ def main() -> None:
     address = sys.argv[1].strip().lower()
     client_id = (os.getenv("GMAIL_CLIENT_ID") or "").strip()
     client_secret = (os.getenv("GMAIL_CLIENT_SECRET") or "").strip()
-    if not (client_id and client_secret):
-        sys.exit("Set GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in .env first "
+    problem = client_config_problem(client_id, client_secret)
+    if problem:
+        sys.exit(problem + "\nSet GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in .env first "
                  "(Google Cloud Console -> APIs & Services -> Credentials -> "
                  "OAuth client, Desktop app).")
 

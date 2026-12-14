@@ -340,6 +340,33 @@ def _row_wave(row: dict) -> int:
     return 1
 
 
+# Connection-level failures: the message never reached the recipient, so the
+# address is not poisoned and a later run may retry it. Live logs show these as
+# SMTPServerDisconnected with "Connection lost" or "Unexpected EOF received".
+_TRANSIENT_NOTE_MARKERS = (
+    "smtpserverdisconnected", "connection lost", "unexpected eof",
+    "connection reset", "connection refused", "connection aborted",
+    "timed out", "timeout", "temporarily unavailable", "try again",
+    "server disconnected", "eof occurred", "broken pipe",
+)
+# A real rejection is permanent: never retry the same address.
+_PERMANENT_NOTE_MARKERS = (
+    "user unknown", "unknown user", "does not exist", "no such user",
+    "invalid address", "invalid recipient", "recipient address rejected",
+    "mailbox unavailable", "address rejected", "not permitted",
+    "smtpnotsupported", "unsolicited", "message blocked",
+)
+
+
+def _is_transient_failure(note: str) -> bool:
+    """True when a failed send was a connection/timeout/EOF problem, not a
+    permanent rejection, so the address may be retried later."""
+    low = (note or "").lower()
+    if any(marker in low for marker in _PERMANENT_NOTE_MARKERS):
+        return False
+    return any(marker in low for marker in _TRANSIENT_NOTE_MARKERS)
+
+
 def load_state(path: Path,
                wave: int = 1) -> tuple[set[str], set[str], dict[tuple[str, str], int]]:
     """Return (sent this wave, already attempted any wave, per-day sent counts).
@@ -361,7 +388,7 @@ def load_state(path: Path,
             if not email:
                 continue
             # A connection failure is not a delivery outcome; allow a retry.
-            transient = "smtpserverdisconnected" in note or "connection lost" in note
+            transient = _is_transient_failure(note)
             if status == "failed" and not transient:
                 if _row_wave(row) == wave:
                     attempted.add(email)
@@ -727,6 +754,10 @@ async def _gmail_access_token(env, client) -> str:
         raise RuntimeError(
             "Gmail API pipe needs GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET and "
             f"{SENDER_VIA.get(env.via, ('', 'EMAIL_0N_REFRESH_TOKEN'))[1]}")
+    from sellbird.integrations.gmail import client_config_problem
+    problem = client_config_problem(cid, secret)
+    if problem:
+        raise RuntimeError(problem)
     resp = await client.post(GMAIL_TOKEN_URL, data={
         "client_id": cid,
         "client_secret": secret,
