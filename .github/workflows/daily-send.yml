@@ -229,14 +229,23 @@ jobs:
         run: |
           git config user.name "colourdiam-autopilot"
           git config user.email "sales@colourdiam.com"
+          # The DNS gate rewrites blocked_domains.txt during the send; if it is
+          # left unstaged, `git pull --rebase` aborts with "You have unstaged
+          # changes" and the send_state never reaches origin. Stage every data
+          # file the run may have touched so the rebase is clean.
           git add -f data/send_state.csv 2>/dev/null || true
+          git add -f data/blocked_domains.txt 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No state change."
           else
             git commit -m "data: interval send $(date -u +%Y-%m-%dT%H:%MZ)"
             for i in 1 2 3; do
-              git pull --rebase origin sheet-sync && git push origin sheet-sync && break
+              if git pull --rebase --autostash origin sheet-sync && git push origin sheet-sync; then
+                echo "State pushed."
+                break
+              fi
               echo "push attempt $i failed; retrying after rebase"
+              git rebase --abort 2>/dev/null || true
               sleep 5
             done
           fi
