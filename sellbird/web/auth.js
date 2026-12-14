@@ -13,7 +13,7 @@ const AUTH_KEY = 'sellbird-dashboard-token';
 // The key under Harvey, Sellbird's old name: a tab open across the update
 // keeps its token instead of being signed out.
 const LEGACY_AUTH_KEY = 'harvey-dashboard-token';
-const AUTH_TOKEN_RE = /^[A-Za-z0-9_-]{43,128}$/;
+const AUTH_TOKEN_RE = /^[A-Za-z0-9_-]{9,128}$/;
 
 // A sign-in link from the agent's browser pane carries a one-use code, not
 // the token. It is swapped once for a pane session before any other request
