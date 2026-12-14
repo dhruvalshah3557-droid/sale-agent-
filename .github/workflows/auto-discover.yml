@@ -52,9 +52,16 @@ jobs:
       - name: Discover trade prospects (country-wide, contactable)
         continue-on-error: true
         run: |
+          # 49 mapped jewellery markets, not just 14: the extra countries keep
+          # each 6-hour cycle finding customers the US/GB/HK/AE pool has run dry.
           python scripts/discover_osm.py \
             --iso US --iso HK --iso TH --iso GB --iso AE --iso SG --iso IN \
             --iso IT --iso FR --iso DE --iso CH --iso BE --iso CA --iso AU \
+            --iso ES --iso NL --iso JP --iso KR --iso TW --iso MY --iso ID \
+            --iso PH --iso VN --iso SA --iso QA --iso KW --iso BH --iso OM \
+            --iso TR --iso IL --iso ZA --iso BR --iso MX --iso AT --iso IE \
+            --iso NZ --iso PL --iso SE --iso DK --iso NO --iso PT --iso GR \
+            --iso CZ \
             --limit "${{ github.event.inputs.trade_limit || 120 }}" || true
 
       - name: Discover Nominatim / Wikidata / HKJMA
