@@ -18,6 +18,7 @@ import base64
 import codecs
 import json
 import logging
+import re
 import time
 import webbrowser
 from collections.abc import Callable
@@ -59,9 +60,39 @@ _NOT_MAIL_CHARSETS = frozenset({"punycode", "idna", "utf_7", "unicode_escape", "
 MAX_DECODE_BYTES = 200_000
 # _request's answer for a 404 when the caller asked to know.
 _GONE = object()
+# A real Google OAuth client id: digits, a dash, then .apps.googleusercontent.com.
+_GOOGLE_CLIENT_ID = re.compile(r"^\d+-[0-9a-z]+\.apps\.googleusercontent\.com$")
+# A real Desktop OAuth client secret is ~35 characters, not a 9-char fragment.
+_MIN_CLIENT_SECRET = 24
 
 class GmailError(RuntimeError):
     pass
+
+
+def client_config_problem(client_id: str, client_secret: str) -> str:
+    """Why the Google OAuth client in .env can't work, or "" when it looks real.
+
+    Never repeats the values (they are secrets), only what is wrong, so a
+    mistyped client id or secret is caught before any network call.
+    """
+    client_id = (client_id or "").strip()
+    client_secret = (client_secret or "").strip()
+    if not client_id and not client_secret:
+        return "GMAIL_CLIENT_ID / GMAIL_CLIENT_SECRET missing from .env"
+    if not client_id:
+        return "GMAIL_CLIENT_ID missing from .env"
+    if not client_secret:
+        return "GMAIL_CLIENT_SECRET missing from .env"
+    if "@" in client_id:
+        return ("GMAIL_CLIENT_ID looks like an email address, not a Google OAuth "
+                "client id (expected ...apps.googleusercontent.com)")
+    if not _GOOGLE_CLIENT_ID.match(client_id):
+        return ("GMAIL_CLIENT_ID isn't a real Google OAuth client id "
+                "(expected 123456789-abc123.apps.googleusercontent.com)")
+    if len(client_secret) < _MIN_CLIENT_SECRET:
+        return ("GMAIL_CLIENT_SECRET looks too short for a Google OAuth client "
+                "secret (expected about 35 characters)")
+    return ""
 
 
 def _entry_id(entry, page: int) -> str:
@@ -568,8 +599,9 @@ class GmailProvider(MailProvider):
         return ""
 
     async def test_connection(self) -> tuple[bool, str]:
-        if not self.client_id or not self.client_secret:
-            return False, "GMAIL_CLIENT_ID / GMAIL_CLIENT_SECRET missing from .env"
+        problem = client_config_problem(self.client_id, self.client_secret)
+        if problem:
+            return False, problem
         if not self._load():
             return False, missing_token_text(
                 self._tokens, "Not authorized yet — run 'sellbird gmail auth'")
@@ -611,6 +643,11 @@ def run_auth_flow(client_id: str, client_secret: str, *,
 
     if not client_id or not client_secret:
         print("  Set GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in .env first.")
+        print("  (Google Cloud Console → APIs → Credentials → OAuth client, Desktop app)")
+        return False
+    problem = client_config_problem(client_id, client_secret)
+    if problem:
+        print(f"  {problem}")
         print("  (Google Cloud Console → APIs → Credentials → OAuth client, Desktop app)")
         return False
 

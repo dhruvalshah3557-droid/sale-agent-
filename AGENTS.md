@@ -130,6 +130,16 @@ syncs all tabs. New discovery keeps only rows with a published email or phone.
   `EMAIL_0N_REFRESH_TOKEN` minted once via
   `python scripts/gmail_oauth_mailbox.py <mailbox>` (opens a browser).
   Brevo (`brevo-api`, IP-independent) is the only pipe reliably sending today.
+- **SKIP_GOOGLE_SMTP kill switch** (2026-12-14): because the Google SMTP pipes
+  fail instantly on GitHub runners, `daily-send.yml` now resolves
+  `skip_google_smtp` as dispatch input > repo variable `vars.SKIP_GOOGLE_SMTP`
+  > default `true`. When true it skips the marketing@ Workspace SMTP step and,
+  for email01/02/03, clears the app password so `--via email0N` uses the Gmail
+  API instead. Brevo (api/smtp) and the Gmail API path are never gated. Set
+  `vars.SKIP_GOOGLE_SMTP=false` (or pass `skip_google_smtp=false`) to re-enable
+  the Google SMTP pipes. `gmail.client_config_problem()` now rejects an email
+  address or a too-short secret for `GMAIL_CLIENT_ID`/`GMAIL_CLIENT_SECRET`
+  before any network call.
 
 ## Open items
 
