@@ -3781,3 +3781,503 @@ timestamp,email,company,status,note
 2026-12-14T13:29:22.059977+00:00,info@bulfinchrealty.com,Bulfinch Boston Realty,failed,SMTPServerDisconnected: Connection lost email02 wave1
 2026-12-14T13:29:22.740875+00:00,info@trianglerealtyboston.com,BostonMoves,failed,SMTPServerDisconnected: Connection lost email03 wave1
 2026-12-14T13:29:24.936778+00:00,info@bulfinchrealty.com,Bulfinch Boston Realty,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T13:51:21.928210+00:00,info@trianglerealtyboston.com,BostonMoves,sent,html brevo wave1
+2026-12-14T13:51:38.384646+00:00,info@bulfinchrealty.com,Bulfinch Boston Realty,sent,html brevo wave1
+2026-12-14T13:51:54.797395+00:00,contact@apartmentsboston.com,Capitol Realty Group,sent,html brevo wave1
+2026-12-14T13:52:11.213985+00:00,contact@centercoastrealty.com,Center Coast Realty,sent,html brevo wave1
+2026-12-14T13:52:27.614210+00:00,jenny.rakes@cbcarolinas.com,Coldwell Banker Realty,sent,html brevo wave1
+2026-12-14T13:52:44.076188+00:00,info@fultongrace.com,Fulton Grace Realty,sent,html brevo wave1
+2026-12-14T13:53:00.466882+00:00,jtrcstm@thejcos.com,Jeffries Travis Realty Corp.,sent,html brevo wave1
+2026-12-14T13:53:16.872578+00:00,info@lrgboston.com,LRG,sent,html brevo wave1
+2026-12-14T13:53:33.287714+00:00,info@oldeforgerealty.com,Olde Forge Realty,sent,html brevo wave1
+2026-12-14T13:53:49.659836+00:00,sales@porschepittsburgh.edealerhub.com,Porsche Pittsburgh,sent,html brevo wave1
+2026-12-14T13:54:06.153210+00:00,info@thecharlesrealty.com,The Charles Realty,sent,html brevo wave1
+2026-12-14T13:54:22.538646+00:00,medi1234@tmprestige.com,TM Prestige Home Cash Buyer,sent,html brevo wave1
+2026-12-14T13:54:38.926684+00:00,tom@tcgroup.realty,Tom Campone Real Estate | South Loop,sent,html brevo wave1
+2026-12-14T13:54:55.400563+00:00,william.montero@sothebysrealty.com,"William Montero, Sotheby's International Realty, Senior Broker",sent,html brevo wave1
+2026-12-14T13:55:11.936024+00:00,joaillier-bossard@bbox.fr,Bossard,sent,html brevo wave1
+2026-12-14T13:55:28.358547+00:00,goldschmiede-mauch@t-online.de,Goldschmiede Mauch,sent,html brevo wave1
+2026-12-14T13:55:44.866322+00:00,kontakt@winsauerschmuck.de,Goldschmiede Winsauer,sent,html brevo wave1
+2026-12-14T13:56:01.290546+00:00,info@gueney-juwelier.de,GÜNEY Juwelier,sent,html brevo wave1
+2026-12-14T13:56:17.777280+00:00,support@lovgirly.com,Lovgirly,sent,html brevo wave1
+2026-12-14T13:56:34.324879+00:00,luckychandra@loyalwatch1975.com,Loyal Watch 1975,sent,html brevo wave1
+2026-12-14T13:56:50.729954+00:00,info@luccerings.com,LUCCE - Vertis North,sent,html brevo wave1
+2026-12-14T13:57:07.281081+00:00,css@lucerneluxe.net,Lucerne,sent,html brevo wave1
+2026-12-14T13:57:23.689136+00:00,contact@lucybuidiamond.com,Lucy Bui Diamond & Jewelry,sent,html brevo wave1
+2026-12-14T13:57:40.113591+00:00,info@vistavn.net,LUGI - Hộp Trang Sức Cao Cấp,sent,html brevo wave1
+2026-12-14T13:57:56.552775+00:00,nguyenha@amejewellery.com,Lukfook Jewellery,sent,html brevo wave1
+2026-12-14T13:58:12.977025+00:00,luxetime.tp@timetickindo.com,LUXETIME Tunjungan Plaza 3,sent,html brevo wave1
+2026-12-14T13:58:29.464379+00:00,sales@luxshopping.vn,Luxury Shopping,sent,html brevo wave1
+2026-12-14T13:58:45.877382+00:00,info@trangsucvn.com,Lắc chân vàng,sent,html brevo wave1
+2026-12-14T13:59:02.198980+00:00,lacvangnam@evt.vn,Lắc Tay Nam Vàng 10k 12k 14k 18k - EVT.VN,sent,html brevo wave1
+2026-12-14T13:59:18.702999+00:00,support@mandcojewellery.com,M&Co,sent,html brevo wave1
+2026-12-14T13:59:35.193507+00:00,phamduyhung@mldiamond.com.vn,M&L Diamond,sent,html brevo wave1
+2026-12-14T13:59:51.622867+00:00,inquiry@mbaguirre.ph,M.B. Aguirre Pawnshop,sent,html brevo wave1
+2026-12-14T14:00:08.342603+00:00,cs@maisya.id,Maisya Jewellery,sent,html brevo wave1
+2026-12-14T14:00:25.032662+00:00,info@malaelements.com,Mala Elements,sent,html brevo wave1
+2026-12-14T14:00:41.781791+00:00,malyarijewels@google.com,Malyari,sent,html brevo wave1
+2026-12-14T14:00:58.383014+00:00,info@maniladiamondstudio.com,Manila Diamond Studio,sent,html brevo wave1
+2026-12-14T14:01:14.900853+00:00,gigi@maangelica.com,Maria Angelica,sent,html brevo wave1
+2026-12-14T14:01:31.389712+00:00,info@marinoantiquariato.it,Marino antiquariato,sent,html brevo wave1
+2026-12-14T14:01:47.985906+00:00,info@marognagioielli.com,Marogna,sent,html brevo wave1
+2026-12-14T14:02:04.650175+00:00,eetc@pworld.net.ph,Marry Me The Bridal Jewelry,sent,html brevo wave1
+2026-12-14T14:02:21.235579+00:00,bahasyim.martapura@yahoo.co.id,Martapura Baru,sent,html brevo wave1
+2026-12-14T14:02:37.634038+00:00,info@marubali.com,Maru Bali Jewelry,sent,html brevo wave1
+2026-12-14T14:02:54.130058+00:00,sales@masdewa.co.id,MASDEWA,sent,html brevo wave1
+2026-12-14T14:03:10.724963+00:00,customercare@matusrings.com,Matus Jewelry,sent,html brevo wave1
+2026-12-14T14:03:27.097485+00:00,gallery@maxgoelitz.com,max goelitz,sent,html brevo wave1
+2026-12-14T14:03:43.501632+00:00,info@meezjewelry.com,Meez Jewelry,sent,html brevo wave1
+2026-12-14T14:04:00.014715+00:00,inquire@meiceljewelry.com,Meicel Jewelry,sent,html brevo wave1
+2026-12-14T14:04:16.629894+00:00,s.sereni@mercanteantiquario.it,Mercante Antiquario,sent,html brevo wave1
+2026-12-14T14:04:33.125065+00:00,info@metropol.se,Metropol,sent,html brevo wave1
+2026-12-14T14:04:49.579787+00:00,sales@meycauayanjewelries.com,Meycauayan Jewelries,sent,html brevo wave1
+2026-12-14T14:05:06.370766+00:00,michael@michaelallenantiques.com,Michael Allen Antiques,sent,html brevo wave1
+2026-12-14T14:05:23.153248+00:00,antiquitaeten@hupf.at,Michael Hupf,sent,html brevo wave1
+2026-12-14T14:05:39.748431+00:00,info@galeriegiraud.com,Michel Giraud,sent,html brevo wave1
+2026-12-14T14:05:56.106991+00:00,info@mickyfields.nl,Micky Fields,sent,html brevo wave1
+2026-12-14T14:06:12.555220+00:00,miladay.trinoma@miladayjewels.com,Miladay,sent,html brevo wave1
+2026-12-14T14:06:29.362266+00:00,miladay.atc@miladayjewels.com,Miladay Fine Jewels,sent,html brevo wave1
+2026-12-14T14:06:45.761769+00:00,miladay.g4@miladayjewels.com,Miladay Jewels,sent,html brevo wave1
+2026-12-14T14:07:02.124362+00:00,sales@vydomingo.com,Military Brotherhood Rings,sent,html brevo wave1
+2026-12-14T14:07:18.611779+00:00,minhanhjewelry@edu.com,Minh Anh Jewelry - Trang Sức Mạ Vàng Cao Cấp,sent,html brevo wave1
+2026-12-14T14:07:34.892002+00:00,gold@miragejewels.ph,Mirage Jewels Philippines,sent,html brevo wave1
+2026-12-14T14:07:51.260261+00:00,admin@mirageofficial.com,MIRAGE.Officialid,sent,html brevo wave1
+2026-12-14T14:08:07.627701+00:00,boutique@misterchrono.ph,MisterChrono Paris - Manila,sent,html brevo wave1
+2026-12-14T14:08:24.029690+00:00,work@miven.tech,Miven Technology,sent,html brevo wave1
+2026-12-14T14:08:40.365146+00:00,sales@tomodachi-imports.com,Mofa Jewelry,sent,html brevo wave1
+2026-12-14T14:08:56.728294+00:00,vinhcara@vinhcara.com,Moments in Love - Vĩnh Cara ECZ,sent,html brevo wave1
+2026-12-14T14:09:13.206629+00:00,info@moortgat-juweliers.be,Moortgat Juweliers,sent,html brevo wave1
+2026-12-14T14:09:29.572169+00:00,info@mooyyy.cz,MOOYYY,sent,html brevo wave1
+2026-12-14T14:09:46.032710+00:00,ribeirao@morana.com.br,Morana,sent,html brevo wave1
+2026-12-14T14:10:02.479532+00:00,kontakt@juwelier-morawitz.de,Morawitz,sent,html brevo wave1
+2026-12-14T14:10:18.924369+00:00,mail@moreletfils.com,Morel,sent,html brevo wave1
+2026-12-14T14:10:35.406743+00:00,info@moritz-goldstein.de,Moritz Goldstein,sent,html brevo wave1
+2026-12-14T14:10:51.751125+00:00,info@moskito-schmuck.de,Moskito,sent,html brevo wave1
+2026-12-14T14:11:08.419781+00:00,spijkenisse@mostert-juweliers.nl,Mostert Juweliers,sent,html brevo wave1
+2026-12-14T14:11:25.055236+00:00,info@mtn.nl,MTN-Giethoorn,sent,html brevo wave1
+2026-12-14T14:11:41.426413+00:00,info@juweliermulderij.nl,Mulderij,sent,html brevo wave1
+2026-12-14T14:11:57.784227+00:00,admin@muliagold.com,Mulia Gold,sent,html brevo wave1
+2026-12-14T14:12:14.135280+00:00,info@mugioielli.com,Murano Glass & Preziosi,sent,html brevo wave1
+2026-12-14T14:12:30.494957+00:00,mutiara_classic@yahoo.co.id,Mutiara Classic,sent,html brevo wave1
+2026-12-14T14:12:46.859583+00:00,contact@mvmtvietnam.com,MVMT Vietnam,sent,html brevo wave1
+2026-12-14T14:13:03.271569+00:00,info@myaga.vn,My Aga - Vòng trầm hương thiên nhiên.,sent,html brevo wave1
+2026-12-14T14:13:19.655047+00:00,info@mysilver.nl,My Silver,sent,html brevo wave1
+2026-12-14T14:13:36.083345+00:00,mywatch@thewatchgroup.com.ph,My Watch,sent,html brevo wave1
+2026-12-14T14:13:52.589505+00:00,goldschmiede@maerris.de,Märris Goldschmiede,sent,html brevo wave1
+2026-12-14T14:14:09.108573+00:00,contact@mosaisparis.com,MØSAÏS,sent,html brevo wave1
+2026-12-14T14:14:25.469287+00:00,info@muenzhandel-nass.de,Münzhandel Nass,sent,html brevo wave1
+2026-12-14T14:14:41.893923+00:00,info@oldenburger-muenzstube.de,Münzstube,sent,html brevo wave1
+2026-12-14T14:14:58.370332+00:00,info@sternschmuck.com,N's Goldschmied & Juwelier,sent,html brevo wave1
+2026-12-14T14:15:14.745367+00:00,hello@nachbijoux.com,Nach,sent,html brevo wave1
+2026-12-14T14:15:31.266724+00:00,info@nadinewijnants.be,Nadine Wijnants,sent,html brevo wave1
+2026-12-14T14:15:47.835056+00:00,konstanz@nadja-danzeisen.de,Nadja Danzeisen - Goldschmiede,sent,html brevo wave1
+2026-12-14T14:16:04.462626+00:00,anickherdysoon@yahoo.co.id,Nadya Silver,sent,html brevo wave1
+2026-12-14T14:16:21.056200+00:00,amanda@namnsmycken.com,Namnsmycken,sent,html brevo wave1
+2026-12-14T14:16:37.712182+00:00,s.nanda@freemail.hu,Nanda Art Gallery,sent,html brevo wave1
+2026-12-14T14:16:54.014092+00:00,mail@naneadam.de,Nane Adam Schmuckdesign,sent,html brevo wave1
+2026-12-14T14:17:10.434429+00:00,naning@naning.hu,Naning,sent,html brevo wave1
+2026-12-14T14:17:27.016155+00:00,info@nana-aristova.com,Nanà Aristova Jewels,sent,html brevo wave1
+2026-12-14T14:17:43.391087+00:00,inquiry@naomi.com.ph,NAOMI JEWELRY | Mandaluyong,sent,html brevo wave1
+2026-12-14T14:17:59.921047+00:00,kera4@wp.pl,Naprawa biżuterii złotej-srebrnej,sent,html brevo wave1
+2026-12-14T14:18:16.547515+00:00,info@nardelliegarzettiorafi.it,Nardelli & Garzetti orafi,sent,html brevo wave1
+2026-12-14T14:18:32.969526+00:00,nature-k@outlook.fr,Nature-K,sent,html brevo wave1
+2026-12-14T14:18:40.928575+00:00,patzi@natuerlich-gold.de,natürlich gold,failed,SMTPServerDisconnected: Unexpected EOF received gmail wave1
+2026-12-14T14:18:47.080969+00:00,info@nebo-jewelry.ru,Nebo,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:18:53.258672+00:00,help@necklays.de,necklays,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:18:59.475234+00:00,bazar@nekazanka.cz,Nekázanka,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:19:05.644134+00:00,lin@new-jewel.be,New Jewel,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:19:11.826100+00:00,info@newmoon.ie,New Moon,failed,SMTPServerDisconnected: Unexpected EOF received gmail wave1
+2026-12-14T14:19:17.978216+00:00,cskh@ngochienpearl.com,Ngoc Hien Pearl farm,failed,SMTPServerDisconnected: Unexpected EOF received gmail wave1
+2026-12-14T14:19:24.150275+00:00,tuyendung@ngoctham.com,Ngoc Tham Jewelry,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:19:30.364435+00:00,nguyennghiawatch@gmail.vn,Nguyễn Nghĩa Watch,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:19:36.536587+00:00,lienhe@ngocbaohan.vn,Ngọc Bảo Hân,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:19:42.713082+00:00,thophan@ngocthienhy.com,Ngọc Thiên Hy,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:19:48.895419+00:00,info@hoanggiapearl.com,Ngọc Trai Hoàng Gia,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:19:55.064855+00:00,info@ngocdantam.com,Ngọc Đan Tâm,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:20:01.229322+00:00,tuvan@kimngocthuy.com,Nhẫn Cưới Kim Ngọc Thủy,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:20:07.500141+00:00,emvatoi@trangsucvn.com,Nhẫn Vàng Nữ,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:20:13.670961+00:00,info@niallmullenantiques.com,Niall Mullen Antiques,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:20:19.841187+00:00,infos@nicholasdiamonds.com,Nicholas Diamonds,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:20:26.639467+00:00,joel@nichollsfinejewellery.com,Nicholls Fine Jewellery,failed,SMTPServerDisconnected: Unexpected EOF received gmail wave1
+2026-12-14T14:20:32.880255+00:00,an@nick-uhren-schmuck.de,Nick Uhren & Schmuck,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:20:39.064454+00:00,winkel@nicotaeymans.be,Nico Taeymans,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:20:45.219867+00:00,nicolasbernard.joaillier@orange.fr,Nicolas Bernard,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:20:51.399334+00:00,nicolas.tourrel@wanadoo.fr,Nicolas Tourrel,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:20:57.604350+00:00,eniederbracht@t-online.de,Niederbracht,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:21:03.819782+00:00,ivcornelissen@nieuwstraat1.nl,Nieuwstraat1,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:21:09.999704+00:00,katowice@jubilernieweglowski.pl,Niewęgłowski,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:21:16.178263+00:00,wageningen@juweliernijhof.nl,Nijhof,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:21:22.330664+00:00,support@nikaylajewelry.com,Nikayla Jewelry,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:21:28.520707+00:00,contact@nilgallery.com,Nil Gallery,failed,SMTPServerDisconnected: Unexpected EOF received gmail wave1
+2026-12-14T14:21:34.705543+00:00,nitsch@nitsch.de,Nitsch Juweliere,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:21:40.913236+00:00,contact@noblecovn.com,Nobleco - Trang Sức Kim Cương,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:21:47.055241+00:00,nolfjc@telenet.be,Nolf Jewel Creations,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:21:53.253929+00:00,info@goldschmiede-nolte.de,Nolte Goldschmiede,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:21:59.415660+00:00,contact@noma.id,NOMA Jewelry & Accessories,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:22:05.600114+00:00,miltonkeynes.store@nomination.com,Nomination Italy,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:22:11.786516+00:00,cs@nordtime.co.id,Nordtime,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:22:17.926558+00:00,laurel@northwoodjewelry.com,Northwood Custom Jewelry,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:22:24.095084+00:00,sales@noverika.com,Noverika Jewelry,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:22:30.279510+00:00,info@ntjewels.com,NT Jade & Jewelry,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:22:36.452069+00:00,info@joyasnefele.es,Néfele,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:22:42.648027+00:00,zlatnictvinemecek@seznam.cz,Němeček,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:22:48.823227+00:00,info.saomaijewerly@gmai.com,Nước Rửa Trang Sức Cao Cấp Sao Mai Jewerly,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:22:54.996707+00:00,geral@omanuscritohistorico.pt,O Manuscrito Histórico,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:23:01.183256+00:00,info@o-jewelry.com,O!,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:23:07.375296+00:00,info@osullivanantiques.com,O'Sullivan Antiques,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:23:13.562746+00:00,contact@oafineart.com,OA Fine Art,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:23:19.746138+00:00,clients@objectanddawn.com,Object & Dawn,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:23:25.910032+00:00,lucy@oddzbin.co.za,Oddzbin,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:23:32.083853+00:00,info@odenssmycke.se,Oden smycke,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:23:38.251394+00:00,steinreichodenwald@freenet.de,Odenwälder SteinReich,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:23:44.441335+00:00,info@ody.vn,ODY Watch,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:23:50.603843+00:00,cs@suarezweddingrings.com,Odysseus Suarez Wedding Rings - Ayala Subic,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:23:56.777061+00:00,juwelier@oeding-erdel.de,Oeding-Erdel,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:24:02.976491+00:00,info@okkerartgallery.com,Okker Art Gallery,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:24:09.144614+00:00,contact@olbia.paris,Olbia,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:24:15.369750+00:00,stockholm@olelynggaard.com,Ole Lynggaard Copenhagen,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:24:21.543525+00:00,contact@olevsstore.com,Olevsstore,failed,SMTPServerDisconnected: Unexpected EOF received gmail wave1
+2026-12-14T14:24:27.717525+00:00,emma@oliverose.co.uk,Olive Rose,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:24:33.869933+00:00,info@oliverhabel.com,Oliver Habel,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:24:40.004865+00:00,mail@oliviaschaffner.ch,Olivia Schaffner,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:24:46.189131+00:00,helsinki@ojl.fi,Olli Johan Lindroos,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:24:52.380161+00:00,info@juwelier-horst-mueller.de,Onlineshop Juwelier Müller,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:24:58.562102+00:00,sklep@onyks.eu,Onyks,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:25:04.728786+00:00,info@oonaghyoung.com,Oonagh Young Gallery,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:25:10.909541+00:00,mail@openeyegallery.co.uk,Open Eye Gallery,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:25:17.077482+00:00,info@operawatches.ch,Opera Watches,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:25:23.253629+00:00,kontakt@ophirum.de,Ophirum,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:25:29.391796+00:00,info@optic-aschenbrenner.de,Optic Aschenbrenner,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:25:35.553735+00:00,contact@bijouterie-orair.com,Or'Air,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:25:41.762970+00:00,info@oreade.it,Oreade,failed,SMTPServerDisconnected: Unexpected EOF received gmail wave1
+2026-12-14T14:25:47.947918+00:00,info@oreficeriacampagnuta.it,Oreficeria Campagnuta,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:25:54.127740+00:00,info@gioielleriagoldin.it,Oreficeria Goldin Antonella,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:26:00.307863+00:00,info@oreficeriazanetti.com,Oreficeria Zanetti,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:26:06.478010+00:00,orfega@orfega.com,Orfega,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:26:12.654848+00:00,info@cervellini.ch,Orfèvrerie Cervellini,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:26:18.827709+00:00,info@orianadiamondsph.com,Oriana Diamonds PH,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:26:25.098380+00:00,orisboutique@watchworks.com.ph,Oris Boutique Manila,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:26:31.299194+00:00,info@orobilbao.com,ORO Bilbao,failed,SMTPServerDisconnected: Unexpected EOF received gmail wave1
+2026-12-14T14:26:37.458920+00:00,admin@oroitaliafinejewelry.com,Oro Italia Fine Jewelry,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:26:43.635860+00:00,info@orotriunfo.com,Oro Triunfo,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:26:49.874072+00:00,info@oroyhora.com,Oro y Hora,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:26:56.041714+00:00,info@orobriz.es,Orobriz,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:27:02.214728+00:00,vilanova@orocaja.es,Orocaja,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:27:08.371470+00:00,info@oro-line.com,Oroline,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:27:14.572699+00:00,orologeriabali@yahoo.it,Orologeria Balì,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:27:20.735723+00:00,rolliponiz@tiscali.it,Orologeria oreficeria Rolli Poniz,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:27:26.914993+00:00,post@oronda.de,Oronda,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:27:33.089146+00:00,info@orsinidiamonds.com,Orsini Diamonds,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:27:39.254995+00:00,info@oskarsguld.se,Oskars guld & silver,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:27:45.537496+00:00,ourivesariaconfianca@portugalmail.pt,Ourivesaria Confiança,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:27:51.709370+00:00,ourivesariaferreira@ns.pt,Ourivesaria Ferreira,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:27:57.861981+00:00,geral@ourivesariafonseca.com,Ourivesaria Fonseca,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:28:04.037203+00:00,ourivesariamatos@sapo.pt,Ourivesaria Matos,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:28:10.183596+00:00,geral@ourivesariapires.com,Ourivesaria Pires,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:28:16.361443+00:00,info@ouropiercings.com,Ouro Fine Jewellery and Piercings,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:28:22.529106+00:00,contact@ovation-bijoux.com,Ovation Bijoux,failed,SMTPServerDisconnected: Unexpected EOF received gmail wave1
+2026-12-14T14:28:28.701634+00:00,sales@pwhouse.co.uk,P W House,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:28:34.867100+00:00,pab@pab.pt,P. Aguiar-Branco,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:28:41.050691+00:00,pagels@pagels.de,Pagels,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:28:47.250243+00:00,varuzlet@palantic.hu,Palantic,failed,SMTPServerDisconnected: Connection lost gmail wave1
+2026-12-14T14:28:53.423601+00:00,admin@palawanauthenticsouthseapearls.com,Palawan Authenticity South Sea Pearl Shop,failed,SMTPServerDisconnected: Unexpected EOF received gmail wave1
+2026-12-14T14:29:01.232225+00:00,patzi@natuerlich-gold.de,natürlich gold,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:29:07.426869+00:00,info@nebo-jewelry.ru,Nebo,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:29:13.637381+00:00,help@necklays.de,necklays,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:29:19.900216+00:00,bazar@nekazanka.cz,Nekázanka,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:29:26.131936+00:00,lin@new-jewel.be,New Jewel,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:29:32.383996+00:00,info@newmoon.ie,New Moon,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:29:38.597477+00:00,cskh@ngochienpearl.com,Ngoc Hien Pearl farm,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:29:44.796837+00:00,tuyendung@ngoctham.com,Ngoc Tham Jewelry,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:29:51.017707+00:00,nguyennghiawatch@gmail.vn,Nguyễn Nghĩa Watch,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:29:57.232218+00:00,lienhe@ngocbaohan.vn,Ngọc Bảo Hân,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:30:03.464154+00:00,thophan@ngocthienhy.com,Ngọc Thiên Hy,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:30:09.673661+00:00,info@hoanggiapearl.com,Ngọc Trai Hoàng Gia,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:30:15.912212+00:00,info@ngocdantam.com,Ngọc Đan Tâm,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:30:22.102787+00:00,tuvan@kimngocthuy.com,Nhẫn Cưới Kim Ngọc Thủy,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:30:28.316503+00:00,emvatoi@trangsucvn.com,Nhẫn Vàng Nữ,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:30:34.590358+00:00,info@niallmullenantiques.com,Niall Mullen Antiques,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:30:40.820125+00:00,infos@nicholasdiamonds.com,Nicholas Diamonds,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:30:47.296208+00:00,joel@nichollsfinejewellery.com,Nicholls Fine Jewellery,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:30:53.490227+00:00,an@nick-uhren-schmuck.de,Nick Uhren & Schmuck,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:30:59.730534+00:00,winkel@nicotaeymans.be,Nico Taeymans,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:31:05.928359+00:00,nicolasbernard.joaillier@orange.fr,Nicolas Bernard,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:31:12.181747+00:00,nicolas.tourrel@wanadoo.fr,Nicolas Tourrel,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:31:18.408375+00:00,eniederbracht@t-online.de,Niederbracht,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:31:24.635416+00:00,ivcornelissen@nieuwstraat1.nl,Nieuwstraat1,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:31:31.452091+00:00,katowice@jubilernieweglowski.pl,Niewęgłowski,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:31:37.654890+00:00,wageningen@juweliernijhof.nl,Nijhof,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:31:43.866988+00:00,support@nikaylajewelry.com,Nikayla Jewelry,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:31:50.067324+00:00,contact@nilgallery.com,Nil Gallery,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:31:56.478770+00:00,nitsch@nitsch.de,Nitsch Juweliere,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:32:02.699244+00:00,contact@noblecovn.com,Nobleco - Trang Sức Kim Cương,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:32:08.915067+00:00,nolfjc@telenet.be,Nolf Jewel Creations,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:32:15.180214+00:00,info@goldschmiede-nolte.de,Nolte Goldschmiede,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:32:21.380642+00:00,contact@noma.id,NOMA Jewelry & Accessories,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:32:27.595845+00:00,miltonkeynes.store@nomination.com,Nomination Italy,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:32:33.787376+00:00,cs@nordtime.co.id,Nordtime,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:32:39.997961+00:00,laurel@northwoodjewelry.com,Northwood Custom Jewelry,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:32:46.226062+00:00,sales@noverika.com,Noverika Jewelry,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:32:52.470722+00:00,info@ntjewels.com,NT Jade & Jewelry,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:32:58.675190+00:00,info@joyasnefele.es,Néfele,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:33:04.883145+00:00,zlatnictvinemecek@seznam.cz,Němeček,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:33:11.118040+00:00,info.saomaijewerly@gmai.com,Nước Rửa Trang Sức Cao Cấp Sao Mai Jewerly,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:33:17.312659+00:00,geral@omanuscritohistorico.pt,O Manuscrito Histórico,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:33:23.525146+00:00,info@o-jewelry.com,O!,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:33:29.715701+00:00,info@osullivanantiques.com,O'Sullivan Antiques,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:33:35.917679+00:00,contact@oafineart.com,OA Fine Art,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:33:42.167300+00:00,clients@objectanddawn.com,Object & Dawn,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:33:48.377654+00:00,lucy@oddzbin.co.za,Oddzbin,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:33:54.587345+00:00,info@odenssmycke.se,Oden smycke,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:34:00.776162+00:00,steinreichodenwald@freenet.de,Odenwälder SteinReich,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:34:06.979204+00:00,info@ody.vn,ODY Watch,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:34:13.197780+00:00,cs@suarezweddingrings.com,Odysseus Suarez Wedding Rings - Ayala Subic,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:34:19.452417+00:00,juwelier@oeding-erdel.de,Oeding-Erdel,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:34:25.677889+00:00,info@okkerartgallery.com,Okker Art Gallery,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:34:31.882405+00:00,contact@olbia.paris,Olbia,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:34:38.087154+00:00,stockholm@olelynggaard.com,Ole Lynggaard Copenhagen,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:34:44.366281+00:00,contact@olevsstore.com,Olevsstore,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:34:50.560243+00:00,emma@oliverose.co.uk,Olive Rose,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:34:56.762400+00:00,info@oliverhabel.com,Oliver Habel,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:35:02.994875+00:00,mail@oliviaschaffner.ch,Olivia Schaffner,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:35:09.261537+00:00,helsinki@ojl.fi,Olli Johan Lindroos,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:35:15.464267+00:00,info@juwelier-horst-mueller.de,Onlineshop Juwelier Müller,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:35:21.663369+00:00,sklep@onyks.eu,Onyks,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:35:27.858872+00:00,info@oonaghyoung.com,Oonagh Young Gallery,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:35:34.120322+00:00,mail@openeyegallery.co.uk,Open Eye Gallery,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:35:40.333431+00:00,info@operawatches.ch,Opera Watches,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:35:46.542319+00:00,kontakt@ophirum.de,Ophirum,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:35:52.732598+00:00,info@optic-aschenbrenner.de,Optic Aschenbrenner,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:35:58.981680+00:00,contact@bijouterie-orair.com,Or'Air,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:36:05.184457+00:00,info@oreade.it,Oreade,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:36:11.370647+00:00,info@oreficeriacampagnuta.it,Oreficeria Campagnuta,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:36:17.596514+00:00,info@gioielleriagoldin.it,Oreficeria Goldin Antonella,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:36:23.827461+00:00,info@oreficeriazanetti.com,Oreficeria Zanetti,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:36:30.012945+00:00,orfega@orfega.com,Orfega,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:36:36.264985+00:00,info@cervellini.ch,Orfèvrerie Cervellini,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:36:42.475893+00:00,info@orianadiamondsph.com,Oriana Diamonds PH,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:36:48.681549+00:00,orisboutique@watchworks.com.ph,Oris Boutique Manila,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:36:54.883441+00:00,info@orobilbao.com,ORO Bilbao,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:37:01.071045+00:00,admin@oroitaliafinejewelry.com,Oro Italia Fine Jewelry,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:37:07.252162+00:00,info@orotriunfo.com,Oro Triunfo,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:37:13.477393+00:00,info@oroyhora.com,Oro y Hora,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:37:19.692092+00:00,info@orobriz.es,Orobriz,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:37:25.928398+00:00,vilanova@orocaja.es,Orocaja,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:37:32.153336+00:00,info@oro-line.com,Oroline,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:37:38.366323+00:00,orologeriabali@yahoo.it,Orologeria Balì,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:37:44.567316+00:00,rolliponiz@tiscali.it,Orologeria oreficeria Rolli Poniz,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:37:50.772226+00:00,post@oronda.de,Oronda,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:37:56.975015+00:00,info@orsinidiamonds.com,Orsini Diamonds,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:38:03.199655+00:00,info@oskarsguld.se,Oskars guld & silver,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:38:09.422061+00:00,ourivesariaconfianca@portugalmail.pt,Ourivesaria Confiança,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:38:15.654411+00:00,ourivesariaferreira@ns.pt,Ourivesaria Ferreira,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:38:21.881511+00:00,geral@ourivesariafonseca.com,Ourivesaria Fonseca,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:38:28.110472+00:00,ourivesariamatos@sapo.pt,Ourivesaria Matos,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:38:34.316602+00:00,geral@ourivesariapires.com,Ourivesaria Pires,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:38:40.599146+00:00,info@ouropiercings.com,Ouro Fine Jewellery and Piercings,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:38:46.849790+00:00,contact@ovation-bijoux.com,Ovation Bijoux,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:38:53.060165+00:00,sales@pwhouse.co.uk,P W House,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:38:59.264653+00:00,pab@pab.pt,P. Aguiar-Branco,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:39:05.684253+00:00,pagels@pagels.de,Pagels,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:39:11.887395+00:00,varuzlet@palantic.hu,Palantic,failed,SMTPServerDisconnected: Unexpected EOF received email01 wave1
+2026-12-14T14:39:18.076302+00:00,admin@palawanauthenticsouthseapearls.com,Palawan Authenticity South Sea Pearl Shop,failed,SMTPServerDisconnected: Connection lost email01 wave1
+2026-12-14T14:39:25.626884+00:00,patzi@natuerlich-gold.de,natürlich gold,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:39:31.798767+00:00,info@nebo-jewelry.ru,Nebo,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:39:37.977787+00:00,help@necklays.de,necklays,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:39:44.181285+00:00,bazar@nekazanka.cz,Nekázanka,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:39:50.345192+00:00,lin@new-jewel.be,New Jewel,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:39:56.537183+00:00,info@newmoon.ie,New Moon,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:40:02.787210+00:00,cskh@ngochienpearl.com,Ngoc Hien Pearl farm,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:40:08.977507+00:00,tuyendung@ngoctham.com,Ngoc Tham Jewelry,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:40:15.182419+00:00,nguyennghiawatch@gmail.vn,Nguyễn Nghĩa Watch,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:40:21.386502+00:00,lienhe@ngocbaohan.vn,Ngọc Bảo Hân,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:40:27.630017+00:00,thophan@ngocthienhy.com,Ngọc Thiên Hy,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:40:33.839750+00:00,info@hoanggiapearl.com,Ngọc Trai Hoàng Gia,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:40:40.042142+00:00,info@ngocdantam.com,Ngọc Đan Tâm,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:40:46.277717+00:00,tuvan@kimngocthuy.com,Nhẫn Cưới Kim Ngọc Thủy,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:40:52.448767+00:00,emvatoi@trangsucvn.com,Nhẫn Vàng Nữ,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:40:58.635247+00:00,info@niallmullenantiques.com,Niall Mullen Antiques,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:41:04.819855+00:00,infos@nicholasdiamonds.com,Nicholas Diamonds,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:41:10.991294+00:00,joel@nichollsfinejewellery.com,Nicholls Fine Jewellery,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:41:17.171400+00:00,an@nick-uhren-schmuck.de,Nick Uhren & Schmuck,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:41:23.375094+00:00,winkel@nicotaeymans.be,Nico Taeymans,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:41:29.553422+00:00,nicolasbernard.joaillier@orange.fr,Nicolas Bernard,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:41:35.724985+00:00,nicolas.tourrel@wanadoo.fr,Nicolas Tourrel,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:41:41.889750+00:00,eniederbracht@t-online.de,Niederbracht,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:41:48.064743+00:00,ivcornelissen@nieuwstraat1.nl,Nieuwstraat1,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:41:54.354631+00:00,katowice@jubilernieweglowski.pl,Niewęgłowski,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:42:00.527394+00:00,wageningen@juweliernijhof.nl,Nijhof,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:42:06.704217+00:00,support@nikaylajewelry.com,Nikayla Jewelry,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:42:12.879449+00:00,contact@nilgallery.com,Nil Gallery,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:42:19.054519+00:00,nitsch@nitsch.de,Nitsch Juweliere,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:42:25.240963+00:00,contact@noblecovn.com,Nobleco - Trang Sức Kim Cương,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:42:31.448865+00:00,nolfjc@telenet.be,Nolf Jewel Creations,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:42:37.622548+00:00,info@goldschmiede-nolte.de,Nolte Goldschmiede,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:42:43.857232+00:00,contact@noma.id,NOMA Jewelry & Accessories,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:42:50.030484+00:00,miltonkeynes.store@nomination.com,Nomination Italy,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:42:56.253870+00:00,cs@nordtime.co.id,Nordtime,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:43:02.444998+00:00,laurel@northwoodjewelry.com,Northwood Custom Jewelry,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:43:08.629058+00:00,sales@noverika.com,Noverika Jewelry,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:43:14.803725+00:00,info@ntjewels.com,NT Jade & Jewelry,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:43:20.984668+00:00,info@joyasnefele.es,Néfele,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:43:27.159067+00:00,zlatnictvinemecek@seznam.cz,Němeček,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:43:33.330976+00:00,info.saomaijewerly@gmai.com,Nước Rửa Trang Sức Cao Cấp Sao Mai Jewerly,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:43:39.507399+00:00,geral@omanuscritohistorico.pt,O Manuscrito Histórico,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:43:45.705704+00:00,info@o-jewelry.com,O!,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:43:51.878133+00:00,info@osullivanantiques.com,O'Sullivan Antiques,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:43:58.092427+00:00,contact@oafineart.com,OA Fine Art,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:44:04.285716+00:00,clients@objectanddawn.com,Object & Dawn,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:44:10.454193+00:00,lucy@oddzbin.co.za,Oddzbin,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:44:16.634656+00:00,info@odenssmycke.se,Oden smycke,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:44:22.808784+00:00,steinreichodenwald@freenet.de,Odenwälder SteinReich,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:44:28.979553+00:00,info@ody.vn,ODY Watch,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:44:35.180293+00:00,cs@suarezweddingrings.com,Odysseus Suarez Wedding Rings - Ayala Subic,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:44:41.356281+00:00,juwelier@oeding-erdel.de,Oeding-Erdel,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:44:47.528257+00:00,info@okkerartgallery.com,Okker Art Gallery,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:44:53.703115+00:00,contact@olbia.paris,Olbia,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:44:59.873059+00:00,stockholm@olelynggaard.com,Ole Lynggaard Copenhagen,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:45:06.049694+00:00,contact@olevsstore.com,Olevsstore,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:45:12.242561+00:00,emma@oliverose.co.uk,Olive Rose,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:45:18.459929+00:00,info@oliverhabel.com,Oliver Habel,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:45:24.635906+00:00,mail@oliviaschaffner.ch,Olivia Schaffner,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:45:30.818701+00:00,helsinki@ojl.fi,Olli Johan Lindroos,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:45:36.999667+00:00,info@juwelier-horst-mueller.de,Onlineshop Juwelier Müller,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:45:43.172426+00:00,sklep@onyks.eu,Onyks,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:45:49.346418+00:00,info@oonaghyoung.com,Oonagh Young Gallery,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:45:55.530381+00:00,mail@openeyegallery.co.uk,Open Eye Gallery,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:46:01.712356+00:00,info@operawatches.ch,Opera Watches,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:46:07.911469+00:00,kontakt@ophirum.de,Ophirum,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:46:14.082417+00:00,info@optic-aschenbrenner.de,Optic Aschenbrenner,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:46:20.267971+00:00,contact@bijouterie-orair.com,Or'Air,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:46:26.452769+00:00,info@oreade.it,Oreade,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:46:32.648109+00:00,info@oreficeriacampagnuta.it,Oreficeria Campagnuta,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:46:38.857228+00:00,info@gioielleriagoldin.it,Oreficeria Goldin Antonella,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:46:45.052634+00:00,info@oreficeriazanetti.com,Oreficeria Zanetti,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:46:51.232528+00:00,orfega@orfega.com,Orfega,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:46:57.425298+00:00,info@cervellini.ch,Orfèvrerie Cervellini,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:47:03.603596+00:00,info@orianadiamondsph.com,Oriana Diamonds PH,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:47:09.795253+00:00,orisboutique@watchworks.com.ph,Oris Boutique Manila,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:47:15.972768+00:00,info@orobilbao.com,ORO Bilbao,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:47:22.160334+00:00,admin@oroitaliafinejewelry.com,Oro Italia Fine Jewelry,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:47:28.391897+00:00,info@orotriunfo.com,Oro Triunfo,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:47:34.585302+00:00,info@oroyhora.com,Oro y Hora,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:47:40.779564+00:00,info@orobriz.es,Orobriz,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:47:46.957379+00:00,vilanova@orocaja.es,Orocaja,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:47:53.135895+00:00,info@oro-line.com,Oroline,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:47:59.311058+00:00,orologeriabali@yahoo.it,Orologeria Balì,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:48:05.617196+00:00,rolliponiz@tiscali.it,Orologeria oreficeria Rolli Poniz,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:48:11.801133+00:00,post@oronda.de,Oronda,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:48:18.003309+00:00,info@orsinidiamonds.com,Orsini Diamonds,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:48:24.177576+00:00,info@oskarsguld.se,Oskars guld & silver,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:48:30.343257+00:00,ourivesariaconfianca@portugalmail.pt,Ourivesaria Confiança,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:48:36.514345+00:00,ourivesariaferreira@ns.pt,Ourivesaria Ferreira,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:48:42.707593+00:00,geral@ourivesariafonseca.com,Ourivesaria Fonseca,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:48:48.885660+00:00,ourivesariamatos@sapo.pt,Ourivesaria Matos,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:48:55.059357+00:00,geral@ourivesariapires.com,Ourivesaria Pires,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:49:01.247315+00:00,info@ouropiercings.com,Ouro Fine Jewellery and Piercings,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:49:07.432795+00:00,contact@ovation-bijoux.com,Ovation Bijoux,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:49:13.603525+00:00,sales@pwhouse.co.uk,P W House,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:49:19.778506+00:00,pab@pab.pt,P. Aguiar-Branco,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:49:25.956925+00:00,pagels@pagels.de,Pagels,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:49:32.141106+00:00,varuzlet@palantic.hu,Palantic,failed,SMTPServerDisconnected: Connection lost email02 wave1
+2026-12-14T14:49:38.379848+00:00,admin@palawanauthenticsouthseapearls.com,Palawan Authenticity South Sea Pearl Shop,failed,SMTPServerDisconnected: Unexpected EOF received email02 wave1
+2026-12-14T14:49:45.909117+00:00,patzi@natuerlich-gold.de,natürlich gold,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:49:52.059882+00:00,info@nebo-jewelry.ru,Nebo,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:49:58.183090+00:00,help@necklays.de,necklays,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:50:04.339842+00:00,bazar@nekazanka.cz,Nekázanka,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:50:10.477348+00:00,lin@new-jewel.be,New Jewel,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:50:16.621793+00:00,info@newmoon.ie,New Moon,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:50:22.753085+00:00,cskh@ngochienpearl.com,Ngoc Hien Pearl farm,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:50:28.873850+00:00,tuyendung@ngoctham.com,Ngoc Tham Jewelry,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:50:35.003187+00:00,nguyennghiawatch@gmail.vn,Nguyễn Nghĩa Watch,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:50:41.136899+00:00,lienhe@ngocbaohan.vn,Ngọc Bảo Hân,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:50:47.269784+00:00,thophan@ngocthienhy.com,Ngọc Thiên Hy,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:50:53.417189+00:00,info@hoanggiapearl.com,Ngọc Trai Hoàng Gia,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:50:59.547937+00:00,info@ngocdantam.com,Ngọc Đan Tâm,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:51:05.677950+00:00,tuvan@kimngocthuy.com,Nhẫn Cưới Kim Ngọc Thủy,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:51:11.818875+00:00,emvatoi@trangsucvn.com,Nhẫn Vàng Nữ,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:51:17.990199+00:00,info@niallmullenantiques.com,Niall Mullen Antiques,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:51:24.108553+00:00,infos@nicholasdiamonds.com,Nicholas Diamonds,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:51:30.226346+00:00,joel@nichollsfinejewellery.com,Nicholls Fine Jewellery,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:51:36.352207+00:00,an@nick-uhren-schmuck.de,Nick Uhren & Schmuck,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:51:42.473311+00:00,winkel@nicotaeymans.be,Nico Taeymans,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:51:48.607327+00:00,nicolasbernard.joaillier@orange.fr,Nicolas Bernard,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:51:54.728140+00:00,nicolas.tourrel@wanadoo.fr,Nicolas Tourrel,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:52:00.855479+00:00,eniederbracht@t-online.de,Niederbracht,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:52:06.982119+00:00,ivcornelissen@nieuwstraat1.nl,Nieuwstraat1,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:52:13.113836+00:00,katowice@jubilernieweglowski.pl,Niewęgłowski,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:52:19.243431+00:00,wageningen@juweliernijhof.nl,Nijhof,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:52:25.359476+00:00,support@nikaylajewelry.com,Nikayla Jewelry,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:52:31.484879+00:00,contact@nilgallery.com,Nil Gallery,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:52:37.613851+00:00,nitsch@nitsch.de,Nitsch Juweliere,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:52:43.737790+00:00,contact@noblecovn.com,Nobleco - Trang Sức Kim Cương,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:52:49.871324+00:00,nolfjc@telenet.be,Nolf Jewel Creations,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:52:55.993434+00:00,info@goldschmiede-nolte.de,Nolte Goldschmiede,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:53:02.117681+00:00,contact@noma.id,NOMA Jewelry & Accessories,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:53:08.240727+00:00,miltonkeynes.store@nomination.com,Nomination Italy,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:53:14.396399+00:00,cs@nordtime.co.id,Nordtime,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:53:20.523979+00:00,laurel@northwoodjewelry.com,Northwood Custom Jewelry,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:53:26.649123+00:00,sales@noverika.com,Noverika Jewelry,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:53:32.773672+00:00,info@ntjewels.com,NT Jade & Jewelry,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:53:38.903450+00:00,info@joyasnefele.es,Néfele,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:53:45.035013+00:00,zlatnictvinemecek@seznam.cz,Němeček,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:53:51.165191+00:00,info.saomaijewerly@gmai.com,Nước Rửa Trang Sức Cao Cấp Sao Mai Jewerly,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:53:57.320222+00:00,geral@omanuscritohistorico.pt,O Manuscrito Histórico,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:54:03.452028+00:00,info@o-jewelry.com,O!,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:54:09.584365+00:00,info@osullivanantiques.com,O'Sullivan Antiques,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:54:15.717559+00:00,contact@oafineart.com,OA Fine Art,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:54:21.848539+00:00,clients@objectanddawn.com,Object & Dawn,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:54:27.973338+00:00,lucy@oddzbin.co.za,Oddzbin,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:54:34.153440+00:00,info@odenssmycke.se,Oden smycke,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:54:40.291095+00:00,steinreichodenwald@freenet.de,Odenwälder SteinReich,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:54:46.628088+00:00,info@ody.vn,ODY Watch,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:54:52.750954+00:00,cs@suarezweddingrings.com,Odysseus Suarez Wedding Rings - Ayala Subic,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:54:58.871344+00:00,juwelier@oeding-erdel.de,Oeding-Erdel,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:55:05.002654+00:00,info@okkerartgallery.com,Okker Art Gallery,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:55:11.139325+00:00,contact@olbia.paris,Olbia,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:55:17.257094+00:00,stockholm@olelynggaard.com,Ole Lynggaard Copenhagen,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:55:23.392620+00:00,contact@olevsstore.com,Olevsstore,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:55:29.518931+00:00,emma@oliverose.co.uk,Olive Rose,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:55:35.955191+00:00,info@oliverhabel.com,Oliver Habel,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:55:42.078279+00:00,mail@oliviaschaffner.ch,Olivia Schaffner,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:55:48.201145+00:00,helsinki@ojl.fi,Olli Johan Lindroos,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:55:54.327671+00:00,info@juwelier-horst-mueller.de,Onlineshop Juwelier Müller,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:56:00.452864+00:00,sklep@onyks.eu,Onyks,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:56:06.577447+00:00,info@oonaghyoung.com,Oonagh Young Gallery,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:56:12.730089+00:00,mail@openeyegallery.co.uk,Open Eye Gallery,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:56:19.062286+00:00,info@operawatches.ch,Opera Watches,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:56:25.190201+00:00,kontakt@ophirum.de,Ophirum,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:56:31.322474+00:00,info@optic-aschenbrenner.de,Optic Aschenbrenner,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:56:37.458453+00:00,contact@bijouterie-orair.com,Or'Air,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:56:43.596695+00:00,info@oreade.it,Oreade,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:56:49.719365+00:00,info@oreficeriacampagnuta.it,Oreficeria Campagnuta,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:56:55.870613+00:00,info@gioielleriagoldin.it,Oreficeria Goldin Antonella,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:57:01.991857+00:00,info@oreficeriazanetti.com,Oreficeria Zanetti,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:57:08.111972+00:00,orfega@orfega.com,Orfega,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:57:14.234654+00:00,info@cervellini.ch,Orfèvrerie Cervellini,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:57:20.372883+00:00,info@orianadiamondsph.com,Oriana Diamonds PH,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:57:26.512697+00:00,orisboutique@watchworks.com.ph,Oris Boutique Manila,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:57:32.648162+00:00,info@orobilbao.com,ORO Bilbao,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:57:38.790221+00:00,admin@oroitaliafinejewelry.com,Oro Italia Fine Jewelry,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:57:44.918320+00:00,info@orotriunfo.com,Oro Triunfo,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:57:51.059057+00:00,info@oroyhora.com,Oro y Hora,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:57:57.187509+00:00,info@orobriz.es,Orobriz,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:58:03.323775+00:00,vilanova@orocaja.es,Orocaja,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:58:09.459622+00:00,info@oro-line.com,Oroline,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:58:15.589690+00:00,orologeriabali@yahoo.it,Orologeria Balì,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:58:21.734112+00:00,rolliponiz@tiscali.it,Orologeria oreficeria Rolli Poniz,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:58:27.887151+00:00,post@oronda.de,Oronda,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:58:34.032764+00:00,info@orsinidiamonds.com,Orsini Diamonds,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:58:40.178279+00:00,info@oskarsguld.se,Oskars guld & silver,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:58:46.314743+00:00,ourivesariaconfianca@portugalmail.pt,Ourivesaria Confiança,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:58:52.483375+00:00,ourivesariaferreira@ns.pt,Ourivesaria Ferreira,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:58:58.626553+00:00,geral@ourivesariafonseca.com,Ourivesaria Fonseca,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:59:04.750236+00:00,ourivesariamatos@sapo.pt,Ourivesaria Matos,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:59:10.872083+00:00,geral@ourivesariapires.com,Ourivesaria Pires,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:59:17.023166+00:00,info@ouropiercings.com,Ouro Fine Jewellery and Piercings,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:59:23.202857+00:00,contact@ovation-bijoux.com,Ovation Bijoux,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:59:29.343366+00:00,sales@pwhouse.co.uk,P W House,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:59:35.495087+00:00,pab@pab.pt,P. Aguiar-Branco,failed,SMTPServerDisconnected: Unexpected EOF received email03 wave1
+2026-12-14T14:59:41.625358+00:00,pagels@pagels.de,Pagels,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:59:47.790006+00:00,varuzlet@palantic.hu,Palantic,failed,SMTPServerDisconnected: Connection lost email03 wave1
+2026-12-14T14:59:53.922067+00:00,admin@palawanauthenticsouthseapearls.com,Palawan Authenticity South Sea Pearl Shop,failed,SMTPServerDisconnected: Connection lost email03 wave1
