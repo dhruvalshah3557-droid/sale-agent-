@@ -58,7 +58,7 @@ import time
 from pathlib import Path
 from urllib.parse import urlsplit
 
-TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{43,128}")
+TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{9,128}")
 _PORT_RE = re.compile(r":[0-9]{1,5}")
 _IS_WINDOWS = os.name == "nt"
 
