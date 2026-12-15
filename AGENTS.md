@@ -55,7 +55,8 @@ sellbird outbox          # review queued email
 python -m crm            # Colour Diam CRM dashboard (approval-only)
 python -m crm.import_csv # load data/prospects_sheet.csv into the CRM
 python scripts/enrich_emails.py --render-js --limit 50   # JS-only jeweller sites
-python scripts/verify_reacher.py --dry-run   # verify emails via self-hosted Reacher
+python scripts/verify_reacher.py --dry-run   # verify emails via self-hosted Reacher (needs port 25 + Docker)
+python scripts/verify_dns.py --dry-run      # DNS-only: mark dead domains invalid (runs here)
 python -m crm.send_approved --via gmail --pause 45 --dry-run
 python -m crm.send_approved --via gmail --require-verified   # send verified only
 python scripts/sheet_sync.py --dry-run   # preview the Google Sheet sync
@@ -144,12 +145,20 @@ syncs all tabs. New discovery keeps only rows with a published email or phone.
 ## Open items
 
 1. **Gmail API OAuth for the 4 mailboxes** (the only way to send from Google on
-   CI): create a Desktop OAuth client in Google Cloud (Gmail API enabled), add
-   `GMAIL_CLIENT_ID`/`GMAIL_CLIENT_SECRET` secrets, then run
-   `scripts/gmail_oauth_mailbox.py <mailbox>` once per mailbox and save each
-   printed token as `EMAIL_0N_REFRESH_TOKEN`. Brevo keeps sending meanwhile.
-2. Stand up Reacher (`docker run -p 8080:8080 reacher/reacher`) and run
-   `python scripts/verify_reacher.py` to mark addresses verified before sending
+   CI): create a Desktop OAuth client in Google Cloud (Gmail API enabled, consent
+   screen **Internal**), add `GMAIL_CLIENT_ID`/`GMAIL_CLIENT_SECRET`, then run
+   `scripts/gmail_oauth_mailbox.py <mailbox>` once per mailbox] (needs an
+   interactive browser sign-in — cannot run headless) and save each printed token
+   as `EMAIL_0N_REFRESH_TOKEN`. `client_config_problem()` now rejects an
+   email-shaped id / too-short secret. Brevo keeps sending meanwhile.
+2. **Email verification is environment-blocked.** Reacher verifies via SMTP on
+   port 25, but port 25 is unreachable on this sandbox *and* GitHub Actions, and
+   there is no Docker/podman to run it. (Paid HTTP verifiers — Reoon/ZeroBounce/
+   Hunter — work over 443 but need an API key.) What *does* run here is
+   `python scripts/verify_dns.py` (DNS only): it marks an address `invalid` when
+   its domain provably cannot receive mail (NXDOMAIN / null-MX / no A) and leaves
+   free-provider and live-MX rows alone. Full sweep 2026-12-15: 237 marked
+   invalid, 10,811 published. It never sets `verified` — only a real verifier can.
 3. Warmup (TrulyInbox) before any cold email
 4. First discovery run, then write and approve the first batch by hand
 5. Service account JSON into `data/service_account.json`, then run
