@@ -63,7 +63,7 @@ on:
     inputs:
       limit:
         description: "Emails to send per pipe this run (cap 300/day per pipe)"
-        default: "20"
+        default: "300"
       dry_run:
         description: "Dry run (true = send nothing)"
         default: "false"
@@ -75,7 +75,7 @@ on:
         default: ""
       pause:
         description: "Seconds between emails. 0 = no pause."
-        default: "15"
+        default: "5"
       skip_google_smtp:
         description: "Skip the Google app-password SMTP pipes (IP-blocked on CI). Blank = use vars.SKIP_GOOGLE_SMTP then default true."
         default: ""
@@ -167,7 +167,7 @@ jobs:
             echo "::warning::No Brevo API key or SMTP password; skipping the Brevo pipe."
             exit 0
           fi
-          ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause 15)
+          ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 300 }}" --daily-cap 300 --pause "${{ github.event.inputs.pause || 5 }}")
           if [ -n "${{ github.event.inputs.country }}" ]; then
             IFS=',' read -ra CS <<< "${{ github.event.inputs.country }}"
             for c in "${CS[@]}"; do
@@ -197,7 +197,7 @@ jobs:
             echo "::warning::GMAIL_SMTP_PASSWORD not set; skipping the direct Workspace pipe. Add it (app password for marketing@colourdiam.com) to send 300/day direct."
             exit 0
           fi
-          ARGS=(--via gmail --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause "${{ github.event.inputs.pause || 15 }}")
+          ARGS=(--via gmail --limit "${{ github.event.inputs.limit || 300 }}" --daily-cap 300 --pause "${{ github.event.inputs.pause || 5 }}")
           if [ -n "${{ github.event.inputs.country }}" ]; then
             IFS=',' read -ra CS <<< "${{ github.event.inputs.country }}"
             for c in "${CS[@]}"; do
@@ -259,7 +259,7 @@ jobs:
                 continue
               fi
             fi
-            ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 20 }}" --daily-cap 300 --pause "${{ github.event.inputs.pause || 15 }}")
+            ARGS=(--via "$PIPE" --limit "${{ github.event.inputs.limit || 300 }}" --daily-cap 300 --pause "${{ github.event.inputs.pause || 5 }}")
             if [ -n "${{ github.event.inputs.country }}" ]; then
               IFS=',' read -ra CS <<< "${{ github.event.inputs.country }}"
               for c in "${CS[@]}"; do
