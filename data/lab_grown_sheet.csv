@@ -1,6 +1,6 @@
 sr no,person name,company name,country,city,address,email address,contact number,instagram,website
 1,,Brilliant Earth,United States,San Francisco,,,,,https://www.brilliantearth.com
-2,,Clean Origin,United States,New York,,,,,https://www.cleanorigin.com
+2,,Clean Origin,United States,New York,,advisor@cleanorigin.com,,,https://www.cleanorigin.com
 3,,Vrai,United States,Los Angeles,,help@vrai.com,,,https://www.vrai.com
 4,,Lightbox Jewelry,United States,Portland,,,,,https://lightboxjewelry.com
 5,,Diamond Foundry,United States,San Francisco,,,,,https://www.diamondfoundry.com
@@ -14,7 +14,7 @@ sr no,person name,company name,country,city,address,email address,contact number
 13,,Grown Brilliance,United States,New York,,,,,https://grownbrilliance.com
 14,,With Clarity,United States,New York,,,,,https://www.withclarity.com
 15,,Rare Carat,United States,New York,,help@rarecarat.com,,,https://www.rarecarat.com
-16,,Angara,United States,Los Angeles,,,,,https://www.angara.com
+16,,Angara,United States,Los Angeles,,customer.service@angara.com,,,https://www.angara.com
 17,,Do Amore,United States,Houston,,,,,https://doamore.com
 18,,Aether Diamonds,United States,New York,,,,,https://aetherdiamonds.com
 19,,Kimaï,United Kingdom,London,,,,,https://kimaidiamonds.com
@@ -38,7 +38,7 @@ sr no,person name,company name,country,city,address,email address,contact number
 37,,Diamond Tree,India,Mumbai,,,,,https://www.diamondtree.com
 38,,Limelight Diamonds,India,Mumbai,,contact@limelightdiamonds.com,,,https://limelightdiamonds.com
 39,,J'EVAR,India,Mumbai,,,,,https://www.jevar.com
-40,,Fenix Diamonds,India,Mumbai,,,,,https://www.fenixdiamonds.com
+40,,Fenix Diamonds,India,Mumbai,,naman@fenixdiamonds.com,,,https://www.fenixdiamonds.com
 41,,Greenlab Diamonds,India,Surat,,,,,https://www.greenlabdiamonds.com
 42,,Ethereal Diamonds,India,Mumbai,,,,,https://etherealdiamonds.com
 43,,Kira Jewels,United States,New York,,care@kirajewels.com,,,https://www.kirajewels.com
