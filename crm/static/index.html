@@ -223,11 +223,27 @@ async function overview() {
     <p class="lede">Colour Diam trade CRM. Nothing leaves this desk until you approve it.</p>
     <div class="cards">
       <div class="card"><div class="n">${s.prospects}</div><div class="l">Prospects</div></div>
+      <div class="card"><div class="n">${s.new_today ?? 0}</div><div class="l">New today</div></div>
+      <div class="card"><div class="n">${s.new_this_week ?? 0}</div><div class="l">New this week</div></div>
       <div class="card"><div class="n">${s.with_email}</div><div class="l">Published emails</div></div>
+      <div class="card"><div class="n">${s.verified_email ?? 0}</div><div class="l">Verified emails</div></div>
+      <div class="card"><div class="n">${s.unverified_email ?? 0}</div><div class="l">Unverified emails</div></div>
       <div class="card"><div class="n">${s.qualified}</div><div class="l">Qualified</div></div>
       <div class="card"><div class="n">${s.drafts_pending}</div><div class="l">Awaiting review</div></div>
       <div class="card"><div class="n">${s.drafts_approved}</div><div class="l">Approved</div></div>
       <div class="card"><div class="n">${s.sent}</div><div class="l">Sent from CRM</div></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>By priority band</h3>
+        <table><thead><tr><th>Band</th><th>Count</th></tr></thead>
+        <tbody>${(s.by_band||[]).map(r => `<tr><td>${r.band}</td><td>${r.n}</td></tr>`).join("")}</tbody></table>
+      </div>
+      <div>
+        <h3>By profession</h3>
+        <table><thead><tr><th>Profession</th><th>Count</th></tr></thead>
+        <tbody>${(s.by_profession||[]).map(r => `<tr><td>${r.profession}</td><td>${r.n}</td></tr>`).join("")}</tbody></table>
+      </div>
     </div>
     <div class="grid2">
       <div>

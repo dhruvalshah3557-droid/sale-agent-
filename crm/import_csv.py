@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from crm.db import PROJECT_ROOT, connect
-from crm.qualify import email_status, score_prospect
+from crm.qualify import email_status, priority_band, score_prospect
 
 try:  # optional but installed: reject malformed addresses at import
     from email_validator import validate_email, EmailNotValidError
@@ -67,20 +67,25 @@ def load(path: Path | None = None, limit: int = 0) -> dict:
             "email": email,
             "phone": r.get("contact number") or "",
             "instagram": r.get("instagram") or "",
+            "profession": r.get("profession") or "",
+            "designation": r.get("designation") or "",
         })
         prior = sent_map.get(email, "")
         status = "new"
+        marketing_status = "not_contacted"
         if prior == "sent":
             status = "sent"
+            marketing_status = "sent"
         elif prior == "failed":
             status = "failed"
         cur = conn.execute(
             """INSERT OR IGNORE INTO prospects
                (company_name, country, city, address, website, email, phone,
-                instagram, person_name, category, source, source_url,
-                email_status, score, score_reason, qualified, status,
-                name_key, email_key)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                instagram, linkedin, person_name, category, profession,
+                designation, industry, priority_band, marketing_status,
+                source, source_url, email_status, score, score_reason,
+                qualified, status, name_key, email_key)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 company,
                 (r.get("country") or "").strip(),
@@ -90,10 +95,17 @@ def load(path: Path | None = None, limit: int = 0) -> dict:
                 email,
                 (r.get("contact number") or "").strip(),
                 (r.get("instagram") or "").strip(),
+                (r.get("linkedin") or "").strip(),
                 (r.get("person name") or "").strip(),
                 category,
-                "prospects_sheet.csv",
-                (r.get("website") or "").strip(),
+                (r.get("profession") or "").strip(),
+                (r.get("designation") or "").strip(),
+                (r.get("industry") or "").strip(),
+                priority_band(score),
+                marketing_status,
+                (r.get("source") or "").strip() or "prospects_sheet.csv",
+                (r.get("source url") or "").strip()
+                or (r.get("website") or "").strip(),
                 email_status(email),
                 score,
                 reason,

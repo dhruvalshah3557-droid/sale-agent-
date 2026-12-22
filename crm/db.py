@@ -25,6 +25,11 @@ CREATE TABLE IF NOT EXISTS prospects (
     linkedin TEXT DEFAULT '',
     person_name TEXT DEFAULT '',
     category TEXT DEFAULT '',
+    profession TEXT DEFAULT '',
+    designation TEXT DEFAULT '',
+    industry TEXT DEFAULT '',
+    priority_band TEXT DEFAULT '',
+    marketing_status TEXT DEFAULT 'not_contacted',
     source TEXT DEFAULT '',
     source_url TEXT DEFAULT '',
     discovered_at TEXT DEFAULT (datetime('now')),
@@ -35,6 +40,7 @@ CREATE TABLE IF NOT EXISTS prospects (
     status TEXT DEFAULT 'new',
     notes TEXT DEFAULT '',
     follow_up TEXT DEFAULT '',
+    last_contact_at TEXT DEFAULT '',
     name_key TEXT DEFAULT '',
     email_key TEXT DEFAULT '',
     UNIQUE(name_key, email_key)
@@ -103,10 +109,30 @@ CREATE TABLE IF NOT EXISTS settings (
 """
 
 
+_MIGRATIONS = {
+    "profession": "TEXT DEFAULT ''",
+    "designation": "TEXT DEFAULT ''",
+    "industry": "TEXT DEFAULT ''",
+    "priority_band": "TEXT DEFAULT ''",
+    "marketing_status": "TEXT DEFAULT 'not_contacted'",
+    "last_contact_at": "TEXT DEFAULT ''",
+}
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Add columns introduced after the first CRM release to older databases."""
+    have = {r[1] for r in conn.execute("PRAGMA table_info(prospects)")}
+    for name, ddl in _MIGRATIONS.items():
+        if name not in have:
+            conn.execute(f"ALTER TABLE prospects ADD COLUMN {name} {ddl}")
+    conn.commit()
+
+
 def connect(path: Path | None = None) -> sqlite3.Connection:
     db = path or DB_PATH
     db.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    _migrate(conn)
     return conn
