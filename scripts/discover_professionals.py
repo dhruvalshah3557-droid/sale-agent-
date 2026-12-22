@@ -1,0 +1,342 @@
+"""Discover high-value professional businesses from Overture Maps.
+
+Secondary Colour Diam track: clinics, specialist doctors, engineering firms,
+software companies, law firms, financial advisers and similar businesses that
+already publish a BUSINESS email. Never private individuals, never guessed
+addresses, never LinkedIn scrape.
+
+    python scripts/discover_professionals.py --limit 200
+    python scripts/discover_professionals.py --dry-run --limit 20
+
+Writes data/professional_sheet.csv. Data licence: Overture Maps, CDLA-Permissive-2.0.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+import duckdb
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from discover_osm import core_name, is_chain, phone_key  # noqa: E402
+
+PROF_CSV = PROJECT_ROOT / "data" / "professional_sheet.csv"
+PROGRESS_PATH = PROJECT_ROOT / "data" / "professional_progress.txt"
+
+HEADER = [
+    "sr no", "person name", "company name", "country", "city", "address",
+    "email address", "contact number", "instagram", "website",
+    "profession", "designation", "industry", "source",
+    "source_url", "score", "tier", "score_reason",
+]
+COL_COMPANY = HEADER.index("company name")
+COL_EMAIL = HEADER.index("email address")
+COL_PHONE = HEADER.index("contact number")
+
+BASE = "https://overturemaps-us-west-2.s3.amazonaws.com/"
+RELEASE = "2026-11-18.0"
+PREFIX = f"release/{RELEASE}/theme=places/type=place/"
+
+PROFESSION_CATEGORIES = {
+    "doctors_office": ("medical professional", "Doctor / clinic owner", "Healthcare"),
+    "dermatology": ("medical professional", "Dermatologist", "Healthcare"),
+    "plastic_and_reconstructive_surgery": (
+        "medical professional", "Plastic surgeon", "Healthcare"),
+    "cardiology": ("medical professional", "Cardiologist", "Healthcare"),
+    "pediatric_cardiology": ("medical professional", "Pediatric cardiologist", "Healthcare"),
+    "fertility_clinic": ("medical professional", "Fertility clinic", "Healthcare"),
+    "dental_clinic": ("dental professional", "Dentist / clinic owner", "Healthcare"),
+    "general_dentistry": ("dental professional", "Dentist", "Healthcare"),
+    "cosmetic_dentistry": ("dental professional", "Cosmetic dentist", "Healthcare"),
+    "pediatric_dentistry": ("dental professional", "Pediatric dentist", "Healthcare"),
+    "engineering_service": ("engineering", "Engineering firm", "Engineering"),
+    "structural_engineer": ("engineering", "Structural engineer", "Engineering"),
+    "civil_engineer": ("engineering", "Civil engineer", "Engineering"),
+    "mechanical_engineer": ("engineering", "Mechanical engineer", "Engineering"),
+    "software_development": ("technology", "Software company", "Technology"),
+    "information_technology_company": ("technology", "IT company", "Technology"),
+    "biotechnology_company": ("technology", "Biotech company", "Technology"),
+    "attorney_or_law_firm": ("law firm", "Law firm", "Legal"),
+    "financial_advising": ("finance and investment", "Financial adviser", "Finance"),
+    "financial_service": ("finance and investment", "Financial services", "Finance"),
+    "commercial_real_estate": ("real estate", "Commercial real estate", "Real estate"),
+    "architectural_designer": ("architecture and design", "Architectural designer", "Design"),
+    "architect": ("architecture and design", "Architect", "Design"),
+    "business_consulting": ("business owner", "Business consultant", "Consulting"),
+    "real_estate_investment": ("real estate", "Property investor", "Real estate"),
+    "pediatric_clinic": ("medical professional", "Pediatric clinic", "Healthcare"),
+    "primary_care_or_general_clinic": ("medical professional", "Clinic owner", "Healthcare"),
+    "vision_or_eye_care_clinic": ("medical professional", "Eye clinic", "Healthcare"),
+}
+
+COUNTRY_NAMES = {
+    "US": "United States", "GB": "United Kingdom", "UK": "United Kingdom",
+    "IN": "India", "AE": "United Arab Emirates", "SG": "Singapore",
+    "HK": "Hong Kong", "TH": "Thailand", "CH": "Switzerland",
+    "DE": "Germany", "FR": "France", "JP": "Japan", "CN": "China",
+    "AU": "Australia", "CA": "Canada", "IT": "Italy", "NL": "Netherlands",
+}
+
+PRIORITY_GEO = {
+    "india": 15, "mumbai": 15, "delhi": 15, "ahmedabad": 15,
+    "surat": 15, "bengaluru": 15, "bangalore": 15, "hyderabad": 15,
+    "united arab emirates": 15, "uae": 15, "dubai": 15, "abu dhabi": 15,
+    "singapore": 15, "hong kong": 15,
+    "united kingdom": 14, "london": 14,
+    "united states": 14, "new york": 14, "los angeles": 14, "miami": 14,
+    "thailand": 12, "bangkok": 12, "switzerland": 12,
+    "france": 10, "germany": 10, "japan": 10,
+    "australia": 10, "canada": 10, "china": 10, "italy": 10, "netherlands": 10,
+}
+
+# Indicative purchasing-power proxy by profession. Not verified income.
+POWER_PTS = {
+    "plastic surgeon": 28, "cardiologist": 26, "dermatologist": 24,
+    "fertility clinic": 22, "doctor / clinic owner": 20, "dentist": 16,
+    "cosmetic dentist": 20, "law firm": 22, "financial adviser": 26,
+    "financial services": 22, "commercial real estate": 24,
+    "property investor": 26, "real estate agency": 16,
+    "software company": 20, "it company": 16, "biotech company": 22,
+    "engineering firm": 16, "architect": 18, "architectural designer": 16,
+    "business consultant": 14,
+}
+
+CATEGORY_LIST = ",".join(f"'{c}'" for c in PROFESSION_CATEGORIES)
+CATEGORY_SQL = f"taxonomy.primary IN ({CATEGORY_LIST})"
+
+TARGET_COUNTRIES = (
+    "US", "GB", "UK", "IN", "AE", "SG", "HK", "TH", "CH",
+    "AU", "CA", "FR", "DE", "JP", "CN", "IT", "NL",
+)
+COUNTRY_SQL = (
+    "upper(addresses[1].country) IN ("
+    + ",".join(f"'{c}'" for c in TARGET_COUNTRIES)
+    + ")"
+)
+
+SKIP_NAME = re.compile(
+    r"embassy|consulate|high commission|legal aid|ministry of|"
+    r"department of|municipality|city council|chamber of commerce|"
+    r"government of|public school",
+    re.I,
+)
+
+
+def list_parts() -> list[str]:
+    url = BASE + "?list-type=2&prefix=" + PREFIX + "&max-keys=1000"
+    xml = urllib.request.urlopen(url, timeout=60).read().decode()
+    keys = re.findall(r"<Key>([^<]+)</Key>", xml)
+    return [BASE + k for k in keys if k.endswith(".parquet")]
+
+
+def fetch_part(url: str, limit: int) -> list[dict]:
+    con = duckdb.connect()
+    con.execute("INSTALL httpfs; LOAD httpfs;")
+    con.execute("SET threads=4; SET memory_limit='2GB';")
+    q = f"""
+    SELECT names.primary AS name, taxonomy.primary AS cat,
+           array_to_string(emails, ';') AS emails,
+           array_to_string(websites, ';') AS websites,
+           array_to_string(phones, ';') AS phones,
+           addresses[1].locality AS city,
+           addresses[1].country AS country
+     FROM read_parquet('{url}')
+     WHERE {CATEGORY_SQL}
+       AND {COUNTRY_SQL}
+       AND emails IS NOT NULL AND len(emails) > 0
+     LIMIT {int(limit)}
+    """
+    cols = [d[0] for d in con.execute(q).description]
+    return [dict(zip(cols, r)) for r in con.execute(q).fetchall()]
+
+
+def first_email(raw: str) -> str:
+    for e in re.split(r"[;,]", raw or ""):
+        e = e.strip().lower()
+        if re.match(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", e):
+            return e
+    return ""
+
+
+def country_name(raw: str) -> str:
+    code = (raw or "").strip()
+    return COUNTRY_NAMES.get(code.upper(), code)
+
+
+def score_row(profession: str, designation: str, country: str, city: str,
+              email: str, website: str) -> tuple[int, str, str]:
+    """Indicative fit score. Purchasing power is a profession proxy, not income."""
+    geo = f"{country} {city}".lower()
+    geo_pts = 0
+    for key, pts in PRIORITY_GEO.items():
+        if key in geo:
+            geo_pts = max(geo_pts, pts)
+    power = POWER_PTS.get((designation or "").lower(), 12)
+    success = 10
+    if website:
+        success += 10
+    if email and not email.split("@")[-1] in {
+        "gmail.com", "yahoo.com", "hotmail.com", "outlook.com",
+    }:
+        success += 5
+    luxury = 6
+    low = f"{profession} {designation}".lower()
+    if any(w in low for w in ("plastic", "dermatolog", "wealth", "finance",
+                              "real estate", "architect", "surgeon")):
+        luxury += 8
+    contact = 10 if email else 0
+    score = min(100, power + success + luxury + geo_pts + contact)
+    if score >= 80:
+        tier = "Tier 1 UHNW potential (indicative)"
+    elif score >= 65:
+        tier = "Tier 2 HNW potential (indicative)"
+    else:
+        tier = "Tier 3 affluent professional (indicative)"
+    reason = (
+        f"profession proxy {power}/30; public business signals {success}/25; "
+        f"luxury-adjacent {luxury}/20; market {geo_pts}/15; published email "
+        f"{contact}/10. Income not verified."
+    )
+    return score, tier, reason
+
+
+def first_value(raw: str) -> str:
+    for v in re.split(r"[;,]", raw or ""):
+        v = v.strip()
+        if v:
+            return v
+    return ""
+
+
+def load_existing(path: Path) -> tuple[list[list[str]], set[str], set[str], set[str]]:
+    if not path.is_file():
+        return [], set(), set(), set()
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+    names, emails, phones = set(), set(), set()
+    for row in rows[1:]:
+        if len(row) > COL_COMPANY and row[COL_COMPANY].strip():
+            names.add(core_name(row[COL_COMPANY]))
+        if len(row) > COL_EMAIL and row[COL_EMAIL].strip():
+            emails.add(row[COL_EMAIL].strip().lower())
+        if len(row) > COL_PHONE and row[COL_PHONE].strip():
+            phones.add(phone_key(row[COL_PHONE]))
+    return rows, names, emails, phones
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(
+        description="Discover high-value professional businesses from Overture.")
+    ap.add_argument("--limit", type=int, default=200)
+    ap.add_argument("--csv", default=str(PROF_CSV))
+    ap.add_argument("--progress", default=str(PROGRESS_PATH))
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    csv_path = Path(args.csv)
+    progress_path = Path(args.progress)
+    existing, seen_names, seen_emails, seen_phones = load_existing(csv_path)
+    next_no = (len(existing) - 1 if existing else 0) + 1
+
+    done: set[str] = set()
+    if progress_path.is_file():
+        done = {ln.strip() for ln in progress_path.read_text().splitlines() if ln.strip()}
+
+    parts = list_parts()
+    if not parts:
+        print("  Overture list returned no parts; will retry next run.", file=sys.stderr)
+        return 0
+
+    added = 0
+    write_header = not csv_path.is_file() or csv_path.stat().st_size == 0
+    out_rows: list[list[str]] = []
+
+    for url in parts:
+        if url in done:
+            continue
+        if args.limit and added >= args.limit:
+            break
+        try:
+            rows = fetch_part(url, max(args.limit * 8, 800))
+        except Exception as exc:  # noqa: BLE001
+            print(f"  part failed ({type(exc).__name__}): {exc}", file=sys.stderr)
+            continue
+
+        batch: list[list[str]] = []
+        for r in rows:
+            name = (r.get("name") or "").strip()
+            if not name or is_chain(name) or SKIP_NAME.search(name):
+                continue
+            nm = core_name(name)
+            if nm in seen_names:
+                continue
+            email = first_email(r.get("emails"))
+            if not email or email in seen_emails:
+                continue
+            phone = first_value(r.get("phones"))
+            phone_k = phone_key(phone) if phone else ""
+            if phone_k and phone_k in seen_phones:
+                continue
+
+            cat = (r.get("cat") or "").strip()
+            profession, designation, industry = PROFESSION_CATEGORIES.get(
+                cat, ("professional business", "", ""))
+
+            seen_names.add(nm)
+            seen_emails.add(email)
+            if phone_k:
+                seen_phones.add(phone_k)
+
+            city = (r.get("city") or "").strip()
+            country = country_name(r.get("country") or "")
+            website = first_value(r.get("websites"))
+            score, tier, reason = score_row(
+                profession, designation, country, city, email, website)
+            batch.append([
+                "", "", name, country, city, city,
+                email, phone, "", website,
+                profession, designation, industry, "overture",
+                website, str(score), tier, reason,
+            ])
+            if args.limit and added + len(batch) >= args.limit:
+                break
+
+        if batch:
+            out_rows.extend(batch)
+            added += len(batch)
+            print(f"  +{len(batch)} from {url.split('/')[-1][:36]}", file=sys.stderr)
+        if not args.dry_run:
+            with progress_path.open("a", encoding="utf-8") as f:
+                f.write(url + "\n")
+        time.sleep(1)
+
+    if args.dry_run:
+        print(f"Would add {added} professional business contact(s).")
+        for row in out_rows[:8]:
+            print(f"  {row[2]:<40} {row[10]:<24} {row[6]}")
+        return 0
+
+    if out_rows:
+        with csv_path.open("a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            if write_header:
+                w.writerow(HEADER)
+            for row in out_rows:
+                row[0] = str(next_no)
+                next_no += 1
+                w.writerow(row)
+
+    print(f"Added {added} professional business contact(s) to {csv_path}.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

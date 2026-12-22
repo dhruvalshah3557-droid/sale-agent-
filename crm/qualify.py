@@ -102,6 +102,29 @@ def score_prospect(row: dict) -> tuple[int, str, str]:
     if instagram:
         score += 2
 
+    # High-value professional track (published business contacts only). A
+    # senior title is a public fact, not proof of personal income, so it only
+    # nudges the score where the company sits in a priority market.
+    title = _blob(row.get("designation") or "", row.get("profession") or "")
+    if any(w in title for w in (
+        "founder", "owner", "ceo", "managing director", "chief executive",
+        "principal", "partner", "president",
+    )):
+        score += 14
+        reasons.append("senior / owner-level title (public)")
+    elif any(w in title for w in (
+        "director", "surgeon", "specialist", "consultant", "partner",
+        "head of", "buyer", "creative director", "design director",
+    )):
+        score += 8
+        reasons.append("senior professional title (public)")
+    if "surgeon" in title or "doctor" in title or "physician" in title:
+        score += 4
+        reasons.append("medical professional (public)")
+    if "founder" in title or "owner" in title:
+        score += 4
+        reasons.append("business ownership stated (public)")
+
     if any(w in text for w in CHAIN_WORDS):
         score -= 25
         reasons.append("large chain / not independent ICP")
@@ -110,6 +133,17 @@ def score_prospect(row: dict) -> tuple[int, str, str]:
     if not reasons:
         reasons.append("insufficient public trade signals")
     return score, "; ".join(reasons), category
+
+
+def priority_band(score: int) -> str:
+    """Map a 0-100 fit score to the business priority band."""
+    if score >= 90:
+        return "VIP"
+    if score >= 75:
+        return "High"
+    if score >= 60:
+        return "Qualified"
+    return "Low priority"
 
 
 def email_status(email: str) -> str:

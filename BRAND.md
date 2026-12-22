@@ -241,6 +241,25 @@ email or phone into `data/prospects_sheet.csv` and imported into the CRM
 (19,362 prospects, 10,933 with email, 16,883 contactable). New discovery
 keeps only rows with email or phone.
 
+## Professional businesses (secondary, 2026-12-22)
+
+User asked for a high-income professional list (doctors, engineers, finance,
+law, tech) as a secondary track. Legitimate source is Overture Maps places
+that already publish a BUSINESS email. Not private individuals, not guessed
+addresses, not LinkedIn scrape, not verified net worth.
+
+- Script: `scripts/discover_professionals.py`
+- Sheet: `data/professional_sheet.csv` (tab "Professionals" on Google Sheet)
+- First batch 2026-12-22: 1,570 unique published emails, all United States
+  (Overture parts 0-3 are US-heavy; later parts continue on the 6h schedule).
+  Mix: 452 dental, 312 medical, 294 finance, 230 law, 143 technology,
+  54 architecture, 45 engineering, 33 commercial real estate / investors.
+  Score is an indicative profession/geo proxy (404 Tier 1, 1,021 Tier 2,
+  145 Tier 3). Income is not verified.
+- Generic residential real-estate agencies were dropped; they drowned the list.
+- Do not merge this sheet into `prospects_sheet.csv` and do not auto-send.
+  Trade jewellers stay the primary ICP.
+
 ## Auto sheet + discovery (2026-12-13)
 
 User asked to auto-add all data to Google and keep finding new data.

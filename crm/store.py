@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 from crm.db import connect
 from crm.drafts import build
-from crm.qualify import email_status, score_prospect
+from crm.qualify import email_status, priority_band, score_prospect
 
 STATUSES = (
     "new", "qualified", "drafted", "pending", "approved", "rejected",
@@ -52,10 +52,40 @@ class Crm:
                 "SELECT status, COUNT(*) AS n FROM prospects GROUP BY status"
             )
         ]
+        by_band = [
+            {"band": r["band"], "n": r["n"]}
+            for r in c.execute(
+                "SELECT priority_band AS band, COUNT(*) AS n FROM prospects "
+                "WHERE priority_band != '' GROUP BY priority_band ORDER BY n DESC"
+            )
+        ]
+        by_profession = [
+            {"profession": r["profession"] or "(trade)", "n": r["n"]}
+            for r in c.execute(
+                "SELECT profession, COUNT(*) AS n FROM prospects "
+                "GROUP BY profession ORDER BY n DESC LIMIT 20"
+            )
+        ]
+        new_today = n(
+            "SELECT COUNT(*) FROM prospects WHERE date(discovered_at) = date('now')"
+        )
+        new_week = n(
+            "SELECT COUNT(*) FROM prospects "
+            "WHERE discovered_at >= datetime('now', '-7 days')"
+        )
         return {
             "prospects": n("SELECT COUNT(*) FROM prospects"),
+            "new_today": new_today,
+            "new_this_week": new_week,
             "with_email": n(
                 "SELECT COUNT(*) FROM prospects WHERE email != '' AND email LIKE '%@%'"
+            ),
+            "verified_email": n(
+                "SELECT COUNT(*) FROM prospects WHERE email_status = 'verified'"
+            ),
+            "unverified_email": n(
+                "SELECT COUNT(*) FROM prospects "
+                "WHERE email != '' AND email LIKE '%@%' AND email_status != 'verified'"
             ),
             "qualified": n("SELECT COUNT(*) FROM prospects WHERE qualified = 1"),
             "drafts_pending": n("SELECT COUNT(*) FROM drafts WHERE status = 'pending'"),
@@ -65,6 +95,8 @@ class Crm:
             "suppressed": n("SELECT COUNT(*) FROM suppressions"),
             "by_country": by_country,
             "by_status": by_status,
+            "by_band": by_band,
+            "by_profession": by_profession,
             "sending": "approval-only",
         }
 
@@ -146,6 +178,8 @@ class Crm:
         allowed = {
             "status", "notes", "follow_up", "person_name", "email", "phone",
             "website", "instagram", "linkedin", "category", "city", "country",
+            "profession", "designation", "industry", "priority_band",
+            "marketing_status",
         }
         sets = []
         params = []
@@ -333,8 +367,9 @@ class Crm:
                 (_now(), did),
             )
             self.conn.execute(
-                "UPDATE prospects SET status='sent' WHERE id=?",
-                (row["prospect_id"],),
+                "UPDATE prospects SET status='sent', marketing_status='sent', "
+                "last_contact_at=? WHERE id=?",
+                (_now(), row["prospect_id"]),
             )
         else:
             self.conn.execute(
@@ -391,8 +426,9 @@ class Crm:
         score, reason, category = score_prospect(row)
         self.conn.execute(
             "UPDATE prospects SET score=?, score_reason=?, category=?, "
-            "qualified=? WHERE id=?",
-            (score, reason, category, 1 if score >= 55 else 0, pid),
+            "priority_band=?, qualified=? WHERE id=?",
+            (score, reason, category, priority_band(score),
+             1 if score >= 55 else 0, pid),
         )
         self.conn.commit()
         return self.get_prospect(pid)
