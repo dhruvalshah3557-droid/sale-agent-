@@ -585,11 +585,15 @@ def candidates(csv_path: Path, sent: set[str], skip_free: bool = False,
         # Custom domains first (0-3), then free-provider inboxes (4-7).
         if is_free:
             rank += 4
+        try:
+            score = int(r.get("score") or 0)
+        except ValueError:
+            score = 0
         out.append({"email": email, "company": company, "city": city,
                     "country": country, "priority": rank,
                     "first_name": first_name_for(r),
-                    "free": is_free})
-    out.sort(key=lambda c: (c["priority"], c["company"].lower()))
+                    "free": is_free, "score": score})
+    out.sort(key=lambda c: (c["priority"], -c["score"], c["company"].lower()))
     # Hard guarantee: never queue the same address twice in one run, even if
     # the sheet still contains duplicate rows. send_state blocks past sends;
     # this blocks same-run duplicates.
@@ -939,12 +943,14 @@ def main() -> None:
         newly_bad = {d for d, (ok, why) in dns_cache.items()
                      if ok is False and d not in FREE_PROVIDERS}
         if newly_bad:
-            with BLOCK_PATH.open("a", encoding="utf-8") as f:
-                for d in sorted(newly_bad):
-                    f.write(d + "\n")
+            if not args.dry_run:
+                with BLOCK_PATH.open("a", encoding="utf-8") as f:
+                    for d in sorted(newly_bad):
+                        f.write(d + "\n")
             blocked |= newly_bad
             print(f"  DNS gate: {len(newly_bad)} dead domain(s) suppressed "
-                  f"(null-MX/NXDOMAIN), added to blocked_domains.txt")
+                  f"(null-MX/NXDOMAIN)"
+                  + ("" if args.dry_run else ", added to blocked_domains.txt"))
 
     to_send = []
     for c in queue:

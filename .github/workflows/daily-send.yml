@@ -76,6 +76,9 @@ on:
       pause:
         description: "Seconds between emails. 0 = no pause."
         default: "5"
+      professionals_limit:
+        description: "Professional-business emails per run after the trade batch (shared 300/day Brevo cap; 0 = off)"
+        default: "50"
       skip_google_smtp:
         description: "Skip the Google app-password SMTP pipes (IP-blocked on CI). Blank = use vars.SKIP_GOOGLE_SMTP then default true."
         default: ""
@@ -138,6 +141,45 @@ jobs:
             exit 1
           fi
           PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py --via "$PIPE" --wave 1 --test-to "${{ github.event.inputs.test_to }}" $EXTRA
+
+      - name: Send professionals via Brevo (same 300/day cap)
+        if: ${{ github.event.inputs.test_to == '' && github.event.inputs.professionals_limit != '0' }}
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY || secrets.BREVO_KEY || secrets.BREVO_API || secrets.SENDINBLUE_API_KEY }}
+          BREVO_SMTP_HOST: ${{ secrets.BREVO_SMTP_HOST || secrets.SMTP_HOST }}
+          BREVO_SMTP_PORT: ${{ secrets.BREVO_SMTP_PORT || secrets.SMTP_PORT }}
+          BREVO_SMTP_USERNAME: ${{ secrets.BREVO_SMTP_USERNAME || secrets.SMTP_USERNAME }}
+          BREVO_SMTP_PASSWORD: ${{ secrets.BREVO_SMTP_PASSWORD || secrets.SMTP_PASSWORD }}
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+          IMAP_PORT: ${{ secrets.IMAP_PORT }}
+          IMAP_USERNAME: ${{ secrets.IMAP_USERNAME }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+          TRULYINBOX_API_KEY: ${{ secrets.TRULYINBOX_API_KEY }}
+          TRULYINBOX_WORKSPACE_ID: ${{ secrets.TRULYINBOX_WORKSPACE_ID }}
+        run: |
+          EXTRA=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; fi
+          if [ ! -f data/professional_sheet.csv ]; then
+            echo "No professional_sheet.csv; skipping."
+            exit 0
+          fi
+          if [ -n "${BREVO_API_KEY:-}" ]; then
+            PIPE="brevo-api"
+          elif [ -n "${BREVO_SMTP_PASSWORD:-}" ]; then
+            PIPE="brevo"
+          else
+            echo "::warning::No Brevo API key or SMTP password; skipping professionals."
+            exit 0
+          fi
+          ARGS=(--csv data/professional_sheet.csv --via "$PIPE" --limit "${{ github.event.inputs.professionals_limit || 50 }}" --daily-cap 300 --pause "${{ github.event.inputs.pause || 5 }}")
+          if [ -n "${{ github.event.inputs.country }}" ]; then
+            IFS=',' read -ra CS <<< "${{ github.event.inputs.country }}"
+            for c in "${CS[@]}"; do
+              c="$(printf '%s' "$c" | xargs)"
+              [ -n "$c" ] && ARGS+=(--country "$c")
+            done
+          fi
+          PYTHONPATH="$GITHUB_WORKSPACE" python scripts/send_campaign.py "${ARGS[@]}" $EXTRA
 
       - name: Send via Brevo (300/day)
         if: ${{ github.event.inputs.test_to == '' }}
