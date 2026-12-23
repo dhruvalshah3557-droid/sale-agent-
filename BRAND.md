@@ -259,6 +259,19 @@ addresses, not LinkedIn scrape, not verified net worth.
 - Generic residential real-estate agencies were dropped; they drowned the list.
 - Do not merge this sheet into `prospects_sheet.csv`. Trade jewellers stay the
   primary ICP.
+- 2026-12-23 (2): user said keep finding more. Scanned all 16 Overture
+  `2026-11-18.0` parts and all 16 parts of `2026-12-16.0`; sheet is now
+  317,313 unique published business emails across 38 countries (US 63k,
+  Germany 38k, India 34k, Italy 23k, Vietnam 19k, Argentina 18k, Mexico 17k,
+  Brazil 17k, Indonesia 10k, Chile 10k, France 9.5k, Netherlands 8k,
+  Australia 6.9k, Greece 5k, South Africa 4.8k, Portugal 4.6k, UK 4.6k,
+  Switzerland 3.1k, UAE 3k, Japan 2.3k). Mix: 64k medical, 63k dental,
+  57k finance, 43k tech, 38k law, 25k architecture, 18k engineering,
+  5.6k real estate, 3.3k business owners. Scored with the wider market map:
+  34,573 Tier 1 (>=80), 168,342 Tier 2 (65-79), 114,398 Tier 3.
+  Tier labels/reasons compacted to keep the CSV at 88 MB (GitHub cap 100 MB).
+  Totals by construction: 317,313 unique emails, 236k with a website,
+  119k free-provider inboxes.
 - 2026-12-23: user approved sending to the professional list. It stays a
   separate CSV/queue (`--csv data/professional_sheet.csv`) so trade and
   professional sends never collide, but shares `data/send_state.csv` and the

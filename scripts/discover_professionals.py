@@ -42,7 +42,7 @@ COL_EMAIL = HEADER.index("email address")
 COL_PHONE = HEADER.index("contact number")
 
 BASE = "https://overturemaps-us-west-2.s3.amazonaws.com/"
-RELEASE = "2026-11-18.0"
+RELEASE = "2026-12-16.0"
 PREFIX = f"release/{RELEASE}/theme=places/type=place/"
 
 PROFESSION_CATEGORIES = {
@@ -75,6 +75,30 @@ PROFESSION_CATEGORIES = {
     "pediatric_clinic": ("medical professional", "Pediatric clinic", "Healthcare"),
     "primary_care_or_general_clinic": ("medical professional", "Clinic owner", "Healthcare"),
     "vision_or_eye_care_clinic": ("medical professional", "Eye clinic", "Healthcare"),
+    "accountant": ("finance and investment", "Accountant", "Finance"),
+    "accounting_service": ("finance and investment", "Accounting firm", "Finance"),
+    "tax_preparation_service": ("finance and investment", "Tax adviser", "Finance"),
+    "investment_firm": ("finance and investment", "Investment firm", "Finance"),
+    "venture_capital_firm": ("finance and investment", "Venture capital", "Finance"),
+    "law_firm": ("law firm", "Law firm", "Legal"),
+    "notary": ("law firm", "Notary", "Legal"),
+    "orthopedic_clinic": ("medical professional", "Orthopedic clinic", "Healthcare"),
+    "oncology_clinic": ("medical professional", "Oncology clinic", "Healthcare"),
+    "ophthalmologist": ("medical professional", "Ophthalmologist", "Healthcare"),
+    "orthodontist": ("dental professional", "Orthodontist", "Healthcare"),
+    "periodontist": ("dental professional", "Periodontist", "Healthcare"),
+    "oral_surgeon": ("dental professional", "Oral surgeon", "Healthcare"),
+    "consulting_service": ("business owner", "Consulting firm", "Consulting"),
+    "management_consulting": ("business owner", "Management consultant", "Consulting"),
+    "chiropractor": ("medical professional", "Chiropractor", "Healthcare"),
+    "veterinarian": ("medical professional", "Veterinarian", "Healthcare"),
+    "psychiatrist": ("medical professional", "Psychiatrist", "Healthcare"),
+    "obstetrician_or_gynecologist": ("medical professional", "Obstetrician / gynecologist", "Healthcare"),
+    "podiatrist": ("medical professional", "Podiatrist", "Healthcare"),
+    "optometrist": ("medical professional", "Optometrist", "Healthcare"),
+    "real_estate_developer": ("real estate", "Property developer", "Real estate"),
+    "private_equity_firm": ("finance and investment", "Private equity firm", "Finance"),
+    "wealth_management": ("finance and investment", "Wealth management", "Finance"),
 }
 
 COUNTRY_NAMES = {
@@ -83,6 +107,14 @@ COUNTRY_NAMES = {
     "HK": "Hong Kong", "TH": "Thailand", "CH": "Switzerland",
     "DE": "Germany", "FR": "France", "JP": "Japan", "CN": "China",
     "AU": "Australia", "CA": "Canada", "IT": "Italy", "NL": "Netherlands",
+    "BE": "Belgium", "ES": "Spain", "SE": "Sweden", "NO": "Norway",
+    "DK": "Denmark", "IE": "Ireland", "PT": "Portugal", "AT": "Austria",
+    "PL": "Poland", "CZ": "Czechia", "GR": "Greece", "IL": "Israel",
+    "TR": "Turkey", "SA": "Saudi Arabia", "QA": "Qatar", "KW": "Kuwait",
+    "BH": "Bahrain", "OM": "Oman", "ZA": "South Africa", "BR": "Brazil",
+    "MX": "Mexico", "AR": "Argentina", "CL": "Chile", "NZ": "New Zealand",
+    "KR": "South Korea", "TW": "Taiwan", "MY": "Malaysia", "ID": "Indonesia",
+    "PH": "Philippines", "VN": "Vietnam", "RO": "Romania", "HU": "Hungary",
 }
 
 PRIORITY_GEO = {
@@ -93,8 +125,16 @@ PRIORITY_GEO = {
     "united kingdom": 14, "london": 14,
     "united states": 14, "new york": 14, "los angeles": 14, "miami": 14,
     "thailand": 12, "bangkok": 12, "switzerland": 12,
-    "france": 10, "germany": 10, "japan": 10,
+    "saudi arabia": 11, "qatar": 11, "kuwait": 11, "bahrain": 11, "oman": 11,
+    "israel": 11, "turkey": 11,
+    "france": 10, "germany": 10, "japan": 10, "south korea": 10,
     "australia": 10, "canada": 10, "china": 10, "italy": 10, "netherlands": 10,
+    "new zealand": 10, "taiwan": 10, "spain": 10, "belgium": 10,
+    "sweden": 9, "norway": 9, "denmark": 9, "ireland": 9, "austria": 9,
+    "portugal": 9, "poland": 8, "czechia": 8, "greece": 8, "hungary": 8,
+    "romania": 8, "south africa": 8, "brazil": 8, "mexico": 8,
+    "argentina": 7, "chile": 7, "malaysia": 9, "indonesia": 8,
+    "philippines": 8, "vietnam": 8,
 }
 
 # Indicative purchasing-power proxy by profession. Not verified income.
@@ -115,6 +155,9 @@ CATEGORY_SQL = f"taxonomy.primary IN ({CATEGORY_LIST})"
 TARGET_COUNTRIES = (
     "US", "GB", "UK", "IN", "AE", "SG", "HK", "TH", "CH",
     "AU", "CA", "FR", "DE", "JP", "CN", "IT", "NL",
+    "BE", "ES", "SE", "NO", "DK", "IE", "PT", "AT", "PL", "CZ", "GR",
+    "IL", "TR", "SA", "QA", "KW", "BH", "OM", "ZA", "BR", "MX", "AR", "CL",
+    "NZ", "KR", "TW", "MY", "ID", "PH", "VN", "RO", "HU",
 )
 COUNTRY_SQL = (
     "upper(addresses[1].country) IN ("
@@ -125,7 +168,23 @@ COUNTRY_SQL = (
 SKIP_NAME = re.compile(
     r"embassy|consulate|high commission|legal aid|ministry of|"
     r"department of|municipality|city council|chamber of commerce|"
-    r"government of|public school",
+    r"government of|public school|public defender|prosecut|county attorney|"
+    r"district attorney|attorney general|university|college|school|"
+    r"foundation|association|commission|state of|city of|county of|"
+    r"public health|retiree|guaranteed automotive",
+    re.I,
+)
+SKIP_LOCAL = re.compile(
+    r"^(jobs?|careers?|hr|press|media|socialmedia|webmaster|web|privacy|"
+    r"legal|billing|accounts?|accounting|directory\w*|noreply|no-?reply|"
+    r"donotreply|facebook|twitter|instagram|linkedin|newsletter|unsubscribe|"
+    r"abuse|postmaster|mailer-daemon)$",
+    re.I,
+)
+FIN_NOISE = re.compile(
+    r"insurance|mortgage|loan|nmls|statefarm|allstate|newyorklife|"
+    r"guaranteed rate|loan officer|vipmtg|fairwaymc|phmloans|grarate|"
+    r"firstcal|phpagency",
     re.I,
 )
 
@@ -152,7 +211,7 @@ def fetch_part(url: str, limit: int) -> list[dict]:
      WHERE {CATEGORY_SQL}
        AND {COUNTRY_SQL}
        AND emails IS NOT NULL AND len(emails) > 0
-     LIMIT {int(limit)}
+     LIMIT {int(min(limit, 30000))}
     """
     cols = [d[0] for d in con.execute(q).description]
     return [dict(zip(cols, r)) for r in con.execute(q).fetchall()]
@@ -195,15 +254,14 @@ def score_row(profession: str, designation: str, country: str, city: str,
     contact = 10 if email else 0
     score = min(100, power + success + luxury + geo_pts + contact)
     if score >= 80:
-        tier = "Tier 1 UHNW potential (indicative)"
+        tier = "Tier 1 indicator"
     elif score >= 65:
-        tier = "Tier 2 HNW potential (indicative)"
+        tier = "Tier 2 indicator"
     else:
-        tier = "Tier 3 affluent professional (indicative)"
+        tier = "Tier 3 indicator"
     reason = (
-        f"profession proxy {power}/30; public business signals {success}/25; "
-        f"luxury-adjacent {luxury}/20; market {geo_pts}/15; published email "
-        f"{contact}/10. Income not verified."
+        f"p{power} s{success} l{luxury} g{geo_pts} e{contact}; "
+        "profession/geo proxy, income unverified"
     )
     return score, tier, reason
 
@@ -280,6 +338,14 @@ def main() -> int:
                 continue
             email = first_email(r.get("emails"))
             if not email or email in seen_emails:
+                continue
+            local, _, domain = email.partition("@")
+            if SKIP_LOCAL.match(local):
+                continue
+            if (domain.endswith(".gov") or domain.endswith(".edu")
+                    or ".gov." in domain or ".edu." in domain):
+                continue
+            if FIN_NOISE.search(name) or FIN_NOISE.search(email):
                 continue
             phone = first_value(r.get("phones"))
             phone_k = phone_key(phone) if phone else ""
