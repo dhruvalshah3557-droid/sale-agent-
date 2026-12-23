@@ -257,8 +257,17 @@ addresses, not LinkedIn scrape, not verified net worth.
   Score is an indicative profession/geo proxy (404 Tier 1, 1,021 Tier 2,
   145 Tier 3). Income is not verified.
 - Generic residential real-estate agencies were dropped; they drowned the list.
-- Do not merge this sheet into `prospects_sheet.csv` and do not auto-send.
-  Trade jewellers stay the primary ICP.
+- Do not merge this sheet into `prospects_sheet.csv`. Trade jewellers stay the
+  primary ICP.
+- 2026-12-23: user approved sending to the professional list. It stays a
+  separate CSV/queue (`--csv data/professional_sheet.csv`) so trade and
+  professional sends never collide, but shares `data/send_state.csv` and the
+  Brevo 300/day cap. `daily-send.yml` sends up to 50 professionals per run
+  first, then the trade batch uses what is left of 300. Sorted by score
+  descending, custom domains before free inboxes. Pruned to 1,497 rows:
+  dropped gov/edu, institutions, mortgage/insurance agents and role-only
+  addresses. Approved template footer now includes the Hong Kong postal
+  address and "reply with unsubscribe" (CAN-SPAM / UK PECR).
 
 ## Auto sheet + discovery (2026-12-13)
 
