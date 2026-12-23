@@ -184,21 +184,33 @@ def sheet_rows(client: httpx.Client, sheet_id: str, token: str,
     return r.json().get("values", [])
 
 
+CHUNK_ROWS = 2000
+
+
+def _chunks(rows: list[list[str]], size: int = CHUNK_ROWS):
+    for i in range(0, len(rows), size):
+        yield rows[i:i + size]
+
+
 def write_rows(client: httpx.Client, sheet_id: str, token: str, tab: str,
                rows: list[list[str]]) -> None:
-    url = f"{SHEETS_API}/{sheet_id}/values/{tab}?valueInputOption=RAW"
-    r = client.put(url, headers={"Authorization": f"Bearer {token}"},
-                   json={"values": rows})
-    r.raise_for_status()
+    """Overwrite a tab, in chunks so large tabs stay under the API payload cap."""
+    for chunk in _chunks(rows):
+        url = (f"{SHEETS_API}/{sheet_id}/values/{tab}"
+               "?valueInputOption=RAW")
+        r = client.put(url, headers={"Authorization": f"Bearer {token}"},
+                       json={"values": chunk})
+        r.raise_for_status()
 
 
 def append_rows(client: httpx.Client, sheet_id: str, token: str, tab: str,
                 rows: list[list[str]]) -> None:
-    url = (f"{SHEETS_API}/{sheet_id}/values/{tab}:append"
-           "?valueInputOption=RAW&insertDataOption=INSERT_ROWS")
-    r = client.post(url, headers={"Authorization": f"Bearer {token}"},
-                    json={"values": rows})
-    r.raise_for_status()
+    for chunk in _chunks(rows):
+        url = (f"{SHEETS_API}/{sheet_id}/values/{tab}:append"
+               "?valueInputOption=RAW&insertDataOption=INSERT_ROWS")
+        r = client.post(url, headers={"Authorization": f"Bearer {token}"},
+                        json={"values": chunk})
+        r.raise_for_status()
 
 
 def main() -> None:
