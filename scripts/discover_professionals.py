@@ -126,6 +126,8 @@ PROFESSION_CATEGORIES = {
     "urgent_care_clinic": ("medical professional", "Urgent care clinic", "Healthcare"),
     "cardiothoracic_surgery": ("medical professional", "Cardiothoracic surgeon", "Healthcare"),
     "real_estate_law": ("law firm", "Real estate law firm", "Legal"),
+    "medical_service_organization": ("medical professional", "Medical service organization", "Healthcare"),
+    "b2b_marketing_consultant": ("business owner", "Marketing consultant", "Consulting"),
 }
 
 COUNTRY_NAMES = {
@@ -186,6 +188,7 @@ POWER_PTS = {
     "optometrist": 16, "orthodontist": 20, "periodontist": 20,
     "oral surgeon": 22, "veterinarian": 12, "property developer": 26,
     "management consultant": 20, "consulting firm": 16,
+    "marketing consultant": 18, "medical service organization": 20,
 }
 
 CATEGORY_LIST = ",".join(f"'{c}'" for c in PROFESSION_CATEGORIES)
