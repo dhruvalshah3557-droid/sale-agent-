@@ -272,6 +272,17 @@ addresses, not LinkedIn scrape, not verified net worth.
   Tier labels/reasons compacted to keep the CSV at 88 MB (GitHub cap 100 MB).
   Totals by construction: 317,313 unique emails, 236k with a website,
   119k free-provider inboxes.
+- 2026-12-23 (4): fixed Overture taxonomy slugs that never matched (used
+  notary_public, orthopedics, oncology, ophthalmology, periodontics,
+  chiropractic, psychiatry, obstetrics_and_gynecology, podiatry,
+  private_equity_firm, tax_office, tax_service, surgery_center, home_developer,
+  real_estate_law, b2b_executive_search_consultants). List now 540,705 unique
+  published business emails, 82 MB, 39 countries. New fields include 12k home
+  developers, 10k chiropractors, plus periodontists, psychiatrists,
+  obstetricians, podiatrists, spine and pediatric surgeons, real-estate and
+  tax lawyers, private equity and tax offices. Tiers: 52,823 T1, 274,129 T2,
+  213,753 T3. Progress reset to the current release so the scheduled
+  auto-discover keeps extending it.
 - 2026-12-23 (3): user said keep finding more. Added surgical, mental-health,
   optometry, dental-specialty, law-specialty, accounting/tax, investing and
   consulting categories, then rescanned both full Overture releases. Sheet is
