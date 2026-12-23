@@ -32,10 +32,10 @@ PROF_CSV = PROJECT_ROOT / "data" / "professional_sheet.csv"
 PROGRESS_PATH = PROJECT_ROOT / "data" / "professional_progress.txt"
 
 HEADER = [
-    "sr no", "person name", "company name", "country", "city", "address",
+    "sr no", "person name", "company name", "country", "city",
     "email address", "contact number", "instagram", "website",
     "profession", "designation", "industry", "source",
-    "source_url", "score", "tier", "score_reason",
+    "score", "tier", "score_reason",
 ]
 COL_COMPANY = HEADER.index("company name")
 COL_EMAIL = HEADER.index("email address")
@@ -99,6 +99,37 @@ PROFESSION_CATEGORIES = {
     "real_estate_developer": ("real estate", "Property developer", "Real estate"),
     "private_equity_firm": ("finance and investment", "Private equity firm", "Finance"),
     "wealth_management": ("finance and investment", "Wealth management", "Finance"),
+    "physical_therapy": ("medical professional", "Physical therapy clinic", "Healthcare"),
+    "optometry": ("medical professional", "Optometrist", "Healthcare"),
+    "medical_spa": ("medical professional", "Medical spa", "Healthcare"),
+    "psychotherapy": ("medical professional", "Psychotherapist", "Healthcare"),
+    "orthodontics": ("dental professional", "Orthodontist", "Healthcare"),
+    "surgery": ("medical professional", "Surgery clinic", "Healthcare"),
+    "divorce_and_family_law": ("law firm", "Family law firm", "Legal"),
+    "employment_law": ("law firm", "Employment law firm", "Legal"),
+    "criminal_defense_law": ("law firm", "Criminal defense law firm", "Legal"),
+    "personal_injury_law": ("law firm", "Personal injury law firm", "Legal"),
+    "immigration_law": ("law firm", "Immigration law firm", "Legal"),
+    "oral_and_maxillofacial_surgery": (
+        "dental professional", "Oral and maxillofacial surgeon", "Healthcare"),
+    "speech_therapy": ("medical professional", "Speech therapy clinic", "Healthcare"),
+    "occupational_therapy": ("medical professional", "Occupational therapy clinic", "Healthcare"),
+    "dialysis_clinic": ("medical professional", "Dialysis clinic", "Healthcare"),
+    "behavioral_or_mental_health_clinic": (
+        "medical professional", "Behavioral health clinic", "Healthcare"),
+    "ip_and_internet_law": ("law firm", "IP and internet law firm", "Legal"),
+    "tax_law": ("law firm", "Tax law firm", "Legal"),
+    "bankruptcy_law": ("law firm", "Bankruptcy law firm", "Legal"),
+    "contract_law": ("law firm", "Contract law firm", "Legal"),
+    "investment_management_company": (
+        "finance and investment", "Investment management", "Finance"),
+    "investing": ("finance and investment", "Investing", "Finance"),
+    "refractive_surgery_or_lasik": (
+        "medical professional", "Refractive surgeon", "Healthcare"),
+    "orthopedic_surgery": ("medical professional", "Orthopedic surgeon", "Healthcare"),
+    "urgent_care_clinic": ("medical professional", "Urgent care clinic", "Healthcare"),
+    "cardiothoracic_surgery": ("medical professional", "Cardiothoracic surgeon", "Healthcare"),
+    "cosmetic_surgery": ("medical professional", "Cosmetic surgeon", "Healthcare"),
 }
 
 COUNTRY_NAMES = {
@@ -146,7 +177,19 @@ POWER_PTS = {
     "property investor": 26, "real estate agency": 16,
     "software company": 20, "it company": 16, "biotech company": 22,
     "engineering firm": 16, "architect": 18, "architectural designer": 16,
-    "business consultant": 14,
+    "business consultant": 14, "medical spa": 22, "surgery clinic": 28,
+    "orthopedic surgeon": 26, "cardiothoracic surgeon": 28,
+    "cosmetic surgeon": 28, "refractive surgeon": 24,
+    "oral and maxillofacial surgeon": 24,
+    "family law firm": 24, "employment law firm": 22,
+    "criminal defense law firm": 22, "personal injury law firm": 24,
+    "immigration law firm": 20, "ip and internet law firm": 24,
+    "tax law firm": 24, "bankruptcy law firm": 20, "contract law firm": 20,
+    "investment management": 26, "private equity firm": 28, "investing": 24,
+    "wealth management": 28, "accountant": 16, "accounting firm": 16,
+    "optometrist": 16, "orthodontist": 20, "periodontist": 20,
+    "oral surgeon": 22, "veterinarian": 12, "property developer": 26,
+    "management consultant": 20, "consulting firm": 16,
 }
 
 CATEGORY_LIST = ",".join(f"'{c}'" for c in PROFESSION_CATEGORIES)
@@ -254,15 +297,12 @@ def score_row(profession: str, designation: str, country: str, city: str,
     contact = 10 if email else 0
     score = min(100, power + success + luxury + geo_pts + contact)
     if score >= 80:
-        tier = "Tier 1 indicator"
+        tier = "T1"
     elif score >= 65:
-        tier = "Tier 2 indicator"
+        tier = "T2"
     else:
-        tier = "Tier 3 indicator"
-    reason = (
-        f"p{power} s{success} l{luxury} g{geo_pts} e{contact}; "
-        "profession/geo proxy, income unverified"
-    )
+        tier = "T3"
+    reason = f"p{power} s{success} l{luxury} g{geo_pts} e{contact}"
     return score, tier, reason
 
 
@@ -367,10 +407,10 @@ def main() -> int:
             score, tier, reason = score_row(
                 profession, designation, country, city, email, website)
             batch.append([
-                "", "", name, country, city, city,
+                "", "", name, country, city,
                 email, phone, "", website,
                 profession, designation, industry, "overture",
-                website, str(score), tier, reason,
+                str(score), tier, reason,
             ])
             if args.limit and added + len(batch) >= args.limit:
                 break
