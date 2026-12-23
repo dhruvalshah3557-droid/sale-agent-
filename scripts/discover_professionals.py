@@ -32,10 +32,9 @@ PROF_CSV = PROJECT_ROOT / "data" / "professional_sheet.csv"
 PROGRESS_PATH = PROJECT_ROOT / "data" / "professional_progress.txt"
 
 HEADER = [
-    "sr no", "person name", "company name", "country", "city",
-    "email address", "contact number", "instagram", "website",
-    "profession", "designation", "industry", "source",
-    "score", "tier", "score_reason",
+    "sr no", "company name", "country", "city",
+    "email address", "contact number", "website",
+    "profession", "designation", "industry", "score", "tier",
 ]
 COL_COMPANY = HEADER.index("company name")
 COL_EMAIL = HEADER.index("email address")
@@ -232,8 +231,9 @@ FIN_NOISE = re.compile(
 )
 
 
-def list_parts() -> list[str]:
-    url = BASE + "?list-type=2&prefix=" + PREFIX + "&max-keys=1000"
+def list_parts(release: str = RELEASE) -> list[str]:
+    prefix = f"release/{release}/theme=places/type=place/"
+    url = BASE + "?list-type=2&prefix=" + prefix + "&max-keys=1000"
     xml = urllib.request.urlopen(url, timeout=60).read().decode()
     keys = re.findall(r"<Key>([^<]+)</Key>", xml)
     return [BASE + k for k in keys if k.endswith(".parquet")]
@@ -336,6 +336,8 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=200)
     ap.add_argument("--csv", default=str(PROF_CSV))
     ap.add_argument("--progress", default=str(PROGRESS_PATH))
+    ap.add_argument("--release", default=RELEASE,
+                    help="Overture release id (default: the pinned RELEASE)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -348,7 +350,7 @@ def main() -> int:
     if progress_path.is_file():
         done = {ln.strip() for ln in progress_path.read_text().splitlines() if ln.strip()}
 
-    parts = list_parts()
+    parts = list_parts(args.release)
     if not parts:
         print("  Overture list returned no parts; will retry next run.", file=sys.stderr)
         return 0
@@ -407,10 +409,9 @@ def main() -> int:
             score, tier, reason = score_row(
                 profession, designation, country, city, email, website)
             batch.append([
-                "", "", name, country, city,
-                email, phone, "", website,
-                profession, designation, industry, "overture",
-                str(score), tier, reason,
+                "", name, country, city,
+                email, phone, website,
+                profession, designation, industry, str(score), tier,
             ])
             if args.limit and added + len(batch) >= args.limit:
                 break
@@ -427,7 +428,7 @@ def main() -> int:
     if args.dry_run:
         print(f"Would add {added} professional business contact(s).")
         for row in out_rows[:8]:
-            print(f"  {row[2]:<40} {row[10]:<24} {row[6]}")
+            print(f"  {row[1]:<40} {row[7]:<24} {row[4]}")
         return 0
 
     if out_rows:
