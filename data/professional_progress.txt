@@ -1,0 +1,16 @@
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00000-38f6937b-ac4b-59f2-ac5e-47ee3b5a3374-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00001-1891bcaa-df8b-55ee-8e3c-68ac8e279ed4-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00002-41b42bc2-3303-5ce2-bb63-101ca4128dfb-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00003-b12678f2-83be-53d9-abff-8fcb97ebb400-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00004-3e8cb3a2-d543-574c-9e99-6d1fd1952796-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00005-e973ebe2-316f-57d7-92d6-f2a3a03d5af4-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00006-8e461ba2-4cc0-53da-b0b0-58b747e10e1c-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00007-407a46bb-4d0a-57c5-970e-619c3fcea706-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00008-1989284b-53df-59af-bc74-a6eb9acd4043-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00009-4649b283-a531-5c97-b62a-64b9267b39ce-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00010-2259a880-cea5-5571-a523-4e2b0b183fad-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00011-dec8bc1f-3359-516a-a862-e4a1efc5c206-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00012-f053aff0-1e3d-5802-b17e-c77ff8b7145b-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00013-5d1e52a5-840c-5f3e-80e6-80006c580ba9-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00014-eaca0026-27cc-5d1d-8b78-6c053ff70ca1-c000.zstd.parquet
+https://overturemaps-us-west-2.s3.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00015-5869a337-1c30-5f8b-b560-94c22616ff97-c000.zstd.parquet
