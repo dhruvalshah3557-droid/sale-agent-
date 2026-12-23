@@ -272,6 +272,16 @@ addresses, not LinkedIn scrape, not verified net worth.
   Tier labels/reasons compacted to keep the CSV at 88 MB (GitHub cap 100 MB).
   Totals by construction: 317,313 unique emails, 236k with a website,
   119k free-provider inboxes.
+- 2026-12-23 (3): user said keep finding more. Added surgical, mental-health,
+  optometry, dental-specialty, law-specialty, accounting/tax, investing and
+  consulting categories, then rescanned both full Overture releases. Sheet is
+  now 490,339 unique published business emails across 39 countries (US 105k,
+  Germany 55k, India 52k, Mexico 40k, Italy 35k, Brazil 32k, Argentina 21k,
+  UK 20k, Vietnam 20k, France 15k). Mix: 142k medical, 89k dental, 79k
+  finance, 60k law, 55k tech, 30k architecture, 24k engineering, 7.3k real
+  estate, 3.7k business owners. Tiers: 51,664 T1 (>=80), 253,721 T2, 184,954
+  T3. CSV schema trimmed to 12 columns and website stores the host only, to
+  stay under GitHub's 100 MB file cap (now 74 MB).
 - 2026-12-23: user approved sending to the professional list. It stays a
   separate CSV/queue (`--csv data/professional_sheet.csv`) so trade and
   professional sends never collide, but shares `data/send_state.csv` and the
