@@ -272,6 +272,11 @@ addresses, not LinkedIn scrape, not verified net worth.
   Tier labels/reasons compacted to keep the CSV at 88 MB (GitHub cap 100 MB).
   Totals by construction: 317,313 unique emails, 236k with a website,
   119k free-provider inboxes.
+- 2026-12-23 (5): added medical_service_organization (7,291) and
+  b2b_marketing_consultant (919). List now 549,042 unique published business
+  emails, 84 MB, 39 countries, 52,823 T1 / 279,155 T2 / 217,064 T3.
+  Remaining untapped Overture categories are mostly non-buyers
+  (real_estate_agent, massage_therapy, public_health_clinic, medical supply).
 - 2026-12-23 (4): fixed Overture taxonomy slugs that never matched (used
   notary_public, orthopedics, oncology, ophthalmology, periodontics,
   chiropractic, psychiatry, obstetrics_and_gynecology, podiatry,
