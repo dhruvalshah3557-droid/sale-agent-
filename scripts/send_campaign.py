@@ -543,6 +543,44 @@ def _domain_mailable(domain: str) -> tuple[bool | None, str]:
         return None, "dns-error"
 
 
+def diversify_professions(queue: list[dict], per_profession: int = 2) -> list[dict]:
+    """Round-robin professions inside each priority band.
+
+    Score order is kept inside a profession. Without this, one specialty
+    (plastic-surgery clinics) fills the whole daily batch.
+    """
+    if len(queue) < 2:
+        return queue
+    bands: dict[int, list[dict]] = {}
+    for c in queue:
+        bands.setdefault(c.get("priority", 0), []).append(c)
+    out: list[dict] = []
+    for prio in sorted(bands):
+        buckets: dict[str, list[dict]] = {}
+        order: list[str] = []
+        for c in bands[prio]:
+            key = (c.get("profession") or c.get("designation") or "").lower() or "_"
+            if key not in buckets:
+                order.append(key)
+                buckets[key] = []
+            buckets[key].append(c)
+        if len(order) <= 1:
+            out.extend(bands[prio])
+            continue
+        idx = {k: 0 for k in order}
+        remaining = sum(len(v) for v in buckets.values())
+        while remaining:
+            for key in order:
+                bucket = buckets[key]
+                n = 0
+                while n < per_profession and idx[key] < len(bucket):
+                    out.append(bucket[idx[key]])
+                    idx[key] += 1
+                    remaining -= 1
+                    n += 1
+    return out
+
+
 def candidates(csv_path: Path, sent: set[str], skip_free: bool = False,
                countries: set[str] | None = None):
     rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
@@ -592,8 +630,11 @@ def candidates(csv_path: Path, sent: set[str], skip_free: bool = False,
         out.append({"email": email, "company": company, "city": city,
                     "country": country, "priority": rank,
                     "first_name": first_name_for(r),
-                    "free": is_free, "score": score})
+                    "free": is_free, "score": score,
+                    "profession": (r.get("profession") or "").strip(),
+                    "designation": (r.get("designation") or "").strip()})
     out.sort(key=lambda c: (c["priority"], -c["score"], c["company"].lower()))
+    out = diversify_professions(out)
     # Hard guarantee: never queue the same address twice in one run, even if
     # the sheet still contains duplicate rows. send_state blocks past sends;
     # this blocks same-run duplicates.
