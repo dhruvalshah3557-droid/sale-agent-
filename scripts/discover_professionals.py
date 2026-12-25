@@ -30,6 +30,7 @@ from discover_osm import core_name, is_chain, phone_key  # noqa: E402
 
 PROF_CSV = PROJECT_ROOT / "data" / "professional_sheet.csv"
 PROGRESS_PATH = PROJECT_ROOT / "data" / "professional_progress.txt"
+MAX_CSV_MB = 95
 
 HEADER = [
     "sr no", "company name", "country", "city",
@@ -254,7 +255,7 @@ def fetch_part(url: str, limit: int) -> list[dict]:
      WHERE {CATEGORY_SQL}
        AND {COUNTRY_SQL}
        AND emails IS NOT NULL AND len(emails) > 0
-     LIMIT {int(min(limit, 30000))}
+     LIMIT {int(min(max(limit, 1), 200000))}
     """
     cols = [d[0] for d in con.execute(q).description]
     return [dict(zip(cols, r)) for r in con.execute(q).fetchall()]
@@ -314,6 +315,15 @@ def first_value(raw: str) -> str:
     return ""
 
 
+def short_website(raw: str) -> str:
+    u = first_value(raw)
+    if not u:
+        return ""
+    u = re.sub(r"^[a-z]+://", "", u, flags=re.I)
+    u = re.sub(r"^www\.", "", u, flags=re.I)
+    return u.split("/")[0].split("?")[0]
+
+
 def load_existing(path: Path) -> tuple[list[list[str]], set[str], set[str], set[str]]:
     if not path.is_file():
         return [], set(), set(), set()
@@ -339,9 +349,20 @@ def main() -> int:
     ap.add_argument("--release", default=RELEASE,
                     help="Overture release id (default: the pinned RELEASE)")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--sort", action="store_true",
+                    help="Rewrite the existing CSV in score-desc order and exit")
     args = ap.parse_args()
 
+    if args.sort:
+        rewrite_sorted(Path(args.csv))
+        print(f"Sorted {args.csv}")
+        return 0
+
     csv_path = Path(args.csv)
+    if csv_path.is_file() and csv_path.stat().st_size >= MAX_CSV_MB * 1024 * 1024:
+        print(f"  {csv_path} is already {csv_path.stat().st_size / 1024 / 1024:.1f} MB "
+              f"(cap {MAX_CSV_MB} MB). Not adding more.", file=sys.stderr)
+        return 0
     progress_path = Path(args.progress)
     existing, seen_names, seen_emails, seen_phones = load_existing(csv_path)
     next_no = (len(existing) - 1 if existing else 0) + 1
@@ -405,7 +426,7 @@ def main() -> int:
 
             city = (r.get("city") or "").strip()
             country = country_name(r.get("country") or "")
-            website = first_value(r.get("websites"))
+            website = short_website(r.get("websites") or "")
             score, tier, reason = score_row(
                 profession, designation, country, city, email, website)
             batch.append([
@@ -440,9 +461,32 @@ def main() -> int:
                 row[0] = str(next_no)
                 next_no += 1
                 w.writerow(row)
+        rewrite_sorted(csv_path)
 
     print(f"Added {added} professional business contact(s) to {csv_path}.")
     return 0
+
+
+def rewrite_sorted(path: Path) -> None:
+    """Renumber sr no and keep the sheet in score-desc, company order."""
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        return
+    def key(r: dict) -> tuple:
+        try:
+            score = -int(r.get("score") or 0)
+        except ValueError:
+            score = 0
+        return (score, (r.get("company name") or "").lower())
+
+    rows.sort(key=key)
+    for i, r in enumerate(rows, 1):
+        r["sr no"] = str(i)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=HEADER, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
 
 
 if __name__ == "__main__":

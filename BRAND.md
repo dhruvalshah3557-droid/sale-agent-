@@ -272,32 +272,17 @@ addresses, not LinkedIn scrape, not verified net worth.
   Tier labels/reasons compacted to keep the CSV at 88 MB (GitHub cap 100 MB).
   Totals by construction: 317,313 unique emails, 236k with a website,
   119k free-provider inboxes.
-- 2026-12-23 (5): added medical_service_organization (7,291) and
-  b2b_marketing_consultant (919). List now 549,042 unique published business
-  emails, 84 MB, 39 countries, 52,823 T1 / 279,155 T2 / 217,064 T3.
+- 2026-12-25: closed remaining local pipeline work. Lifted the 30k-per-part
+  fetch cap (it had skipped later categories in dense US parts) and rescanned
+  part 0. Sheet is 629,042 unique published business emails, 96 MB, 39
+  countries, 57,193 T1 / 306,293 T2 / 265,556 T3. Mix: 208k medical, 107k
+  dental, 90k finance, 76k law, 60k tech, 34k architecture, 26k engineering,
+  22k real estate, 5.5k business owners. CSV is 12 columns, website stores
+  the host only, sorted score-desc. Discovery stops at 95 MB so GitHub's
+  100 MB file cap cannot be blown. Send batches round-robin professions
+  inside each geo band so a daily 50 is not all plastic-surgery clinics.
   Remaining untapped Overture categories are mostly non-buyers
   (real_estate_agent, massage_therapy, public_health_clinic, medical supply).
-- 2026-12-23 (4): fixed Overture taxonomy slugs that never matched (used
-  notary_public, orthopedics, oncology, ophthalmology, periodontics,
-  chiropractic, psychiatry, obstetrics_and_gynecology, podiatry,
-  private_equity_firm, tax_office, tax_service, surgery_center, home_developer,
-  real_estate_law, b2b_executive_search_consultants). List now 540,705 unique
-  published business emails, 82 MB, 39 countries. New fields include 12k home
-  developers, 10k chiropractors, plus periodontists, psychiatrists,
-  obstetricians, podiatrists, spine and pediatric surgeons, real-estate and
-  tax lawyers, private equity and tax offices. Tiers: 52,823 T1, 274,129 T2,
-  213,753 T3. Progress reset to the current release so the scheduled
-  auto-discover keeps extending it.
-- 2026-12-23 (3): user said keep finding more. Added surgical, mental-health,
-  optometry, dental-specialty, law-specialty, accounting/tax, investing and
-  consulting categories, then rescanned both full Overture releases. Sheet is
-  now 490,339 unique published business emails across 39 countries (US 105k,
-  Germany 55k, India 52k, Mexico 40k, Italy 35k, Brazil 32k, Argentina 21k,
-  UK 20k, Vietnam 20k, France 15k). Mix: 142k medical, 89k dental, 79k
-  finance, 60k law, 55k tech, 30k architecture, 24k engineering, 7.3k real
-  estate, 3.7k business owners. Tiers: 51,664 T1 (>=80), 253,721 T2, 184,954
-  T3. CSV schema trimmed to 12 columns and website stores the host only, to
-  stay under GitHub's 100 MB file cap (now 74 MB).
 - 2026-12-23: user approved sending to the professional list. It stays a
   separate CSV/queue (`--csv data/professional_sheet.csv`) so trade and
   professional sends never collide, but shares `data/send_state.csv` and the
