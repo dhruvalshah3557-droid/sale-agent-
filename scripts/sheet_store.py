@@ -19,12 +19,11 @@ CHUNK_ROWS = 2000
 
 
 def _range(tab: str, cell: str = "A1") -> str:
-    escaped = tab.replace("'", "''")
-    return quote(f"'{escaped}'!{cell}", safe="!:$")
+    return f"{tab}!{cell}"
 
 
 def _values_url(sheet_id: str, tab: str) -> str:
-    return f"{SHEETS_API}/{sheet_id}/values/{_range(tab, 'A:ZZ')}"
+    return f"{SHEETS_API}/{sheet_id}/values/{tab}"
 
 
 def _read_local(path: Path) -> list[list[str]]:
@@ -60,7 +59,7 @@ def _replace(client: httpx.Client, sheet_id: str, token: str,
              tab: str, rows: list[list[str]]) -> None:
     ensure_tab(client, sheet_id, token, tab)
     headers = {"Authorization": f"Bearer {token}"}
-    clear_url = f"{SHEETS_API}/{sheet_id}/values/{_range(tab, 'A:ZZ')}:clear"
+    clear_url = f"{SHEETS_API}/{sheet_id}/values/{tab}:clear"
     r = client.post(clear_url, headers=headers, json={})
     r.raise_for_status()
     for start in range(0, len(rows), CHUNK_ROWS):
