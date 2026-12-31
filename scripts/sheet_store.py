@@ -56,9 +56,37 @@ def _pull(client: httpx.Client, sheet_id: str, token: str, tab: str) -> list[lis
     return [[str(cell) for cell in row] for row in r.json().get("values", [])]
 
 
+def _ensure_capacity(client: httpx.Client, sheet_id: str, token: str,
+                     tab: str, rows: list[list[str]]) -> None:
+    r = client.get(f"{SHEETS_API}/{sheet_id}",
+                   headers={"Authorization": f"Bearer {token}"},
+                   params={"fields": "sheets.properties"})
+    r.raise_for_status()
+    props = next((item["properties"] for item in r.json().get("sheets", [])
+                  if item["properties"]["title"] == tab), None)
+    if props is None:
+        raise RuntimeError(f"Google Sheet tab '{tab}' was not created.")
+    grid = props.get("gridProperties", {})
+    row_count = max(int(grid.get("rowCount", 1000)), len(rows), 1)
+    column_count = max(int(grid.get("columnCount", 26)),
+                       max((len(row) for row in rows), default=1), 1)
+    if (row_count > int(grid.get("rowCount", 1000)) or
+            column_count > int(grid.get("columnCount", 26))):
+        body = {"requests": [{"updateSheetProperties": {
+            "properties": {"sheetId": props["sheetId"],
+                           "gridProperties": {"rowCount": row_count,
+                                              "columnCount": column_count}},
+            "fields": "gridProperties.rowCount,gridProperties.columnCount",
+        }}]}
+        r = client.post(f"{SHEETS_API}/{sheet_id}:batchUpdate",
+                        headers={"Authorization": f"Bearer {token}"}, json=body)
+        r.raise_for_status()
+
+
 def _replace(client: httpx.Client, sheet_id: str, token: str,
              tab: str, rows: list[list[str]]) -> None:
     ensure_tab(client, sheet_id, token, tab)
+    _ensure_capacity(client, sheet_id, token, tab, rows)
     headers = {"Authorization": f"Bearer {token}"}
     clear_url = f"{SHEETS_API}/{sheet_id}/values/{_range(tab, 'A:ZZ')}:clear"
     r = client.post(clear_url, headers=headers, json={})
@@ -90,9 +118,20 @@ def main() -> None:
         if args.direction == "pull":
             ensure_tab(client, args.sheet_id, token, args.tab)
             rows = _pull(client, args.sheet_id, token, args.tab)
-            if not rows and args.bootstrap_existing and path.is_file():
-                rows = _read_local(path)
-                if rows:
+            if args.bootstrap_existing and path.is_file():
+                local_rows = _read_local(path)
+                if local_rows:
+                    if not rows:
+                        rows = local_rows
+                    elif path.suffix.lower() == ".txt":
+                        seen = {tuple(row) for row in rows}
+                        rows.extend(row for row in local_rows if tuple(row) not in seen)
+                    else:
+                        header = rows[0]
+                        seen = {tuple(row) for row in rows[1:]}
+                        rows = [header] + rows[1:] + [
+                            row for row in local_rows[1:] if tuple(row) not in seen
+                        ]
                     _replace(client, args.sheet_id, token, args.tab, rows)
             if not rows and args.header:
                 rows = [next(csv.reader([args.header]))]
