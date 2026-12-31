@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install sheet client
-        run: python -m pip install --upgrade pip httpx google-auth
+        run: python -m pip install --upgrade pip httpx google-auth requests
 
       - name: Preserve current lists and campaign state in Google Sheets
         env:
