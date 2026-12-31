@@ -13,7 +13,8 @@ Rules baked in:
     .venv/bin/python scripts/send_campaign.py --via gmail --limit 300 --pause 8
     .venv/bin/python scripts/send_campaign.py --via gmail --wave 2 --pause 8
 
-State lives in data/send_state.csv (timestamp, email, company, status, note).
+The workflow pulls state from the Google Sheet into a temporary local CSV before sending,
+then writes it back to the Sheet. The repository does not persist campaign data.
 """
 
 from __future__ import annotations
@@ -859,7 +860,7 @@ async def _send_test(env, via: str, wave: int, to_email: str,
     local = to_email.split("@", 1)[0]
     subject, html, text = render(local.capitalize() if local.isalpha() else "",
                                  "", html_tpl, text_tpl, subject_tpl)
-    print(f"  TEST via {via}: {to_email}")
+    print(f"  TEST via {via}: recipient loaded")
     print(f"  Subject: {subject}")
     print(f"  Words: {words(text)}")
     if dry_run:
@@ -882,7 +883,7 @@ async def _send_test(env, via: str, wave: int, to_email: str,
                                               client)
         else:
             status = await send_one(env, to_email, subject, html, text, sent_box)
-        print(f"  {status}: {to_email}")
+        print(f"  Test result: {status}")
     finally:
         if sent_box is not None:
             sent_box.close()
@@ -1011,12 +1012,7 @@ def main() -> None:
         print("  Nothing to send.")
         return
 
-    print(f"\n  First {min(3, len(to_send))} in this batch:")
-    for c, s, html, text in to_send[:3]:
-        print(f"    -> {c['company']} <{c['email']}> as {c['first_name']} "
-              f"({words(text)} words)")
-
-    if args.dry_run:
+    print(f"\n  Batch prepared: {len(to_send)} prospect(s).")\n\n    if args.dry_run:
         print(f"\n  DRY RUN: would send {len(to_send)} email(s). Nothing sent.")
         return
 
@@ -1061,8 +1057,7 @@ def main() -> None:
                     }
                     backlog.append(row)
                     append_state(state_path, [row])
-                    print(f"    {status:<7} {c['company']:<30} {c['email']} {note}",
-                          flush=True)
+                    print(f"    {status:<7} prospect result recorded", flush=True)
                     print("  Brevo API key rejected. Stopping this batch.",
                           flush=True)
                     break
@@ -1083,8 +1078,7 @@ def main() -> None:
                 }
                 backlog.append(row)
                 append_state(state_path, [row])
-                print(f"    {status:<7} {c['company']:<30} {c['email']} {note}",
-                      flush=True)
+                print(f"    {status:<7} prospect result recorded", flush=True)
                 if blocked:
                     print("  Sender blocked a message. Stopping this batch.",
                           flush=True)
