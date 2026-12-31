@@ -19,11 +19,12 @@ CHUNK_ROWS = 2000
 
 
 def _range(tab: str, cell: str = "A1") -> str:
-    return f"{tab}!{cell}"
+    escaped = tab.replace("'", "''")
+    return f"'{escaped}'!{cell}"
 
 
 def _values_url(sheet_id: str, tab: str) -> str:
-    return f"{SHEETS_API}/{sheet_id}/values/{tab}"
+    return f"{SHEETS_API}/{sheet_id}/values/{_range(tab, 'A:ZZ')}"
 
 
 def _read_local(path: Path) -> list[list[str]]:
@@ -59,7 +60,7 @@ def _replace(client: httpx.Client, sheet_id: str, token: str,
              tab: str, rows: list[list[str]]) -> None:
     ensure_tab(client, sheet_id, token, tab)
     headers = {"Authorization": f"Bearer {token}"}
-    clear_url = f"{SHEETS_API}/{sheet_id}/values/{tab}:clear"
+    clear_url = f"{SHEETS_API}/{sheet_id}/values/{_range(tab, 'A:ZZ')}:clear"
     r = client.post(clear_url, headers=headers, json={})
     r.raise_for_status()
     for start in range(0, len(rows), CHUNK_ROWS):
@@ -87,6 +88,7 @@ def main() -> None:
     token = access_token(Path(args.key), args.key_json)
     with httpx.Client(timeout=120) as client:
         if args.direction == "pull":
+            ensure_tab(client, args.sheet_id, token, args.tab)
             rows = _pull(client, args.sheet_id, token, args.tab)
             if not rows and args.bootstrap_existing and path.is_file():
                 rows = _read_local(path)
