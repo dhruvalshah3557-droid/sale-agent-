@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           while IFS='|' read -r file tab; do
             if [ -f "$file" ]; then
-              python scripts/sheet_sync.py --csv "$file" --tab "$tab"
+              python scripts/sheet_sync.py --csv "$file" --tab "$tab" --quiet
             fi
           done <<'EOF'
           data/prospects_sheet.csv|Sheet1
