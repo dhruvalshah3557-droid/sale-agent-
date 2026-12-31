@@ -233,6 +233,7 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="Show what would change")
     ap.add_argument("--quiet", action="store_true", help="Do not print row details")
     args = ap.parse_args()
+    args.quiet = args.quiet or os.environ.get('GITHUB_ACTIONS') == 'true'
 
     csv_path = Path(args.csv)
     if not csv_path.is_file():
