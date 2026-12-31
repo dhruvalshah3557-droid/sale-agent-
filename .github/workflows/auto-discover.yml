@@ -6,7 +6,7 @@
 #   2. discovers a bounded batch of private-client channel partners
 #   3. classifies prospects that sell lab-grown stones (website check)
 #   4. syncs all three tabs into the Google Sheet
-#   5. commits the updated CSVs + progress files back, so the next run resumes
+#   5. saves updated prospect lists and progress in Google Sheets
 #
 # Needs the GOOGLE_SERVICE_ACCOUNT_JSON secret and a GOOGLE_SHEET_ID variable
 # (both already set for sheet-sync). Runs are serialised so two batches never
@@ -40,7 +40,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   discover:
@@ -54,6 +54,23 @@ jobs:
           python-version: "3.11"
       - name: Install
         run: python -m pip install --upgrade pip httpx google-auth requests duckdb
+
+      - name: Load prospect data and progress from Google Sheets
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
+        run: |
+          python scripts/sheet_store.py pull --tab "Sheet1" --csv data/prospects_sheet.csv --bootstrap-existing
+          python scripts/sheet_store.py pull --tab "End Consumer" --csv data/end_consumer_sheet.csv --bootstrap-existing
+          python scripts/sheet_store.py pull --tab "Private Client Channel" --csv data/private_client_sheet.csv --bootstrap-existing
+          python scripts/sheet_store.py pull --tab "Lab Grown" --csv data/lab_grown_sheet.csv --bootstrap-existing
+          python scripts/sheet_store.py pull --tab "Luxury Channel" --csv data/luxury_channel_sheet.csv --bootstrap-existing
+          python scripts/sheet_store.py pull --tab "Professionals" --csv data/professional_sheet.csv --bootstrap-existing
+          python scripts/sheet_store.py pull --tab "Lab Grown Seed" --csv data/labgrown_seed.csv --bootstrap-existing
+          python scripts/sheet_store.py pull --tab "Discovery Progress" --csv data/discover_progress.txt --bootstrap-existing
+          python scripts/sheet_store.py pull --tab "Private Client Progress" --csv data/discover_private_clients_progress.txt --bootstrap-existing
+          python scripts/sheet_store.py pull --tab "Professional Progress" --csv data/professional_progress.txt --bootstrap-existing
+          python scripts/sheet_store.py pull --tab "Overture Progress" --csv data/overture_progress.txt --bootstrap-existing
 
       - name: Discover trade prospects (country-wide, contactable)
         continue-on-error: true
@@ -117,23 +134,22 @@ jobs:
           python scripts/merge_extra.py data/private_client_sheet.csv || true
           python scripts/merge_extra.py data/luxury_channel_sheet.csv || true
 
-      - name: Sync all tabs to the sheet
+      - name: Save prospect data and progress to Google Sheets
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
         run: |
-          python scripts/sheet_sync.py --csv data/prospects_sheet.csv --tab "Sheet1" --replace
-          python scripts/sheet_sync.py --csv data/end_consumer_sheet.csv --tab "End Consumer" --replace
-          python scripts/sheet_sync.py --csv data/private_client_sheet.csv --tab "Private Client Channel" --replace
-          if [ -f data/lab_grown_sheet.csv ]; then
-            python scripts/sheet_sync.py --csv data/lab_grown_sheet.csv --tab "Lab Grown" --replace
-          fi
-          if [ -f data/luxury_channel_sheet.csv ]; then
-            python scripts/sheet_sync.py --csv data/luxury_channel_sheet.csv --tab "Luxury Channel" --replace
-          fi
-          if [ -f data/professional_sheet.csv ]; then
-            python scripts/sheet_sync.py --csv data/professional_sheet.csv --tab "Professionals" --replace
-          fi
+          python scripts/sheet_store.py push --tab "Sheet1" --csv data/prospects_sheet.csv
+          python scripts/sheet_store.py push --tab "End Consumer" --csv data/end_consumer_sheet.csv
+          python scripts/sheet_store.py push --tab "Private Client Channel" --csv data/private_client_sheet.csv
+          if [ -f data/lab_grown_sheet.csv ]; then python scripts/sheet_store.py push --tab "Lab Grown" --csv data/lab_grown_sheet.csv; fi
+          if [ -f data/luxury_channel_sheet.csv ]; then python scripts/sheet_store.py push --tab "Luxury Channel" --csv data/luxury_channel_sheet.csv; fi
+          if [ -f data/professional_sheet.csv ]; then python scripts/sheet_store.py push --tab "Professionals" --csv data/professional_sheet.csv; fi
+          if [ -f data/labgrown_seed.csv ]; then python scripts/sheet_store.py push --tab "Lab Grown Seed" --csv data/labgrown_seed.csv; fi
+          if [ -f data/discover_progress.txt ]; then python scripts/sheet_store.py push --tab "Discovery Progress" --csv data/discover_progress.txt; fi
+          if [ -f data/discover_private_clients_progress.txt ]; then python scripts/sheet_store.py push --tab "Private Client Progress" --csv data/discover_private_clients_progress.txt; fi
+          if [ -f data/professional_progress.txt ]; then python scripts/sheet_store.py push --tab "Professional Progress" --csv data/professional_progress.txt; fi
+          if [ -f data/overture_progress.txt ]; then python scripts/sheet_store.py push --tab "Overture Progress" --csv data/overture_progress.txt; fi
 
       - name: Verify tabs
         if: always()
@@ -143,23 +159,3 @@ jobs:
         run: |
           python scripts/sheet_verify.py || true
 
-      - name: Commit progress back
-        run: |
-          git config user.name "colourdiam-autopilot"
-          git config user.email "sales@colourdiam.com"
-          git add -f data/prospects_sheet.csv data/private_client_sheet.csv \
-            data/end_consumer_sheet.csv data/luxury_channel_sheet.csv \
-            data/discover_progress.txt \
-            data/discover_private_clients_progress.txt \
-            data/overture_progress.txt \
-            data/professional_sheet.csv \
-            data/professional_progress.txt 2>/dev/null || true
-          if [ -f data/lab_grown_sheet.csv ]; then
-            git add -f data/lab_grown_sheet.csv || true
-          fi
-          if git diff --cached --quiet; then
-            echo "No new rows this run."
-          else
-            git commit -m "data: autopilot discovery $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push origin sheet-sync
-          fi
