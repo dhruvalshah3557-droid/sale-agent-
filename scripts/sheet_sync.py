@@ -184,7 +184,7 @@ def sheet_rows(client: httpx.Client, sheet_id: str, token: str,
     return r.json().get("values", [])
 
 
-CHUNK_ROWS = 2000
+CHUNK_ROWS = 10000
 
 
 def _chunks(rows: list[list[str]], size: int = CHUNK_ROWS):
@@ -231,6 +231,7 @@ def main() -> None:
     ap.add_argument("--replace", action="store_true",
                     help="Overwrite the tab instead of appending new rows")
     ap.add_argument("--dry-run", action="store_true", help="Show what would change")
+    ap.add_argument("--quiet", action="store_true", help="Do not print row details")
     args = ap.parse_args()
 
     csv_path = Path(args.csv)
@@ -249,20 +250,23 @@ def main() -> None:
         existing = sheet_rows(client, args.sheet_id, token, args.tab)
         if args.replace:
             payload = [header] + new_rows
-            print(f"  Replacing '{args.tab}' with {len(new_rows)} rows.")
+            if not args.quiet:
+                print(f"  Replacing '{args.tab}' with {len(new_rows)} rows.")
             if not args.dry_run:
                 write_rows(client, args.sheet_id, token, args.tab, payload)
-                print("  Done.")
+                if not args.quiet:
+                    print("  Done.")
             return
 
         to_add = plan_append(existing, new_rows, header)
         if not to_add:
             print("  Nothing new to add; the sheet is already up to date.")
             return
-        print(f"  Adding {len(to_add)} new row(s) to '{args.tab}':")
-        for row in to_add:
-            label = row[2] if len(row) > 2 else row[0]
-            print(f"    {row[0]:>3}  {label}")
+        print(f"  Adding {len(to_add)} new row(s) to '{args.tab}'.")
+        if not args.quiet:
+            for row in to_add:
+                label = row[2] if len(row) > 2 else row[0]
+                print(f"    {row[0]:>3}  {label}")
         if args.dry_run:
             return
         if not existing:
